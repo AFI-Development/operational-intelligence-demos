@@ -1,6 +1,6 @@
 # Operational Intelligence Dashboard Demos
 
-Two interactive portfolio projects by Lawrence Rosenthal. Each dashboard brings records, evidence, and approval status into one place so a reviewer can see what is ready, what is missing, and what needs a decision.
+Portfolio projects by Lawrence Rosenthal. Each dashboard brings records, evidence, and approval status into one place so a reviewer can see what is ready, what is missing, and what needs a decision.
 
 ## Try the demos
 
@@ -16,6 +16,14 @@ Both demos run in the browser with fictional data. [View the portfolio overview]
 **Nexus** uses React and TypeScript. Its public demo reads a simulated API response. The [Nexus case study (PDF)](https://lillyfinancial.net/portfolio/files/project-nexus-case-study.pdf) documents the private Cloudflare Worker deployment, invite-only access, and read-only Google Sheets integration. Proposed record changes go through a review queue before the workbook owner applies approved updates.
 
 **Ohio** demonstrates a readiness calculation in JavaScript. The sample shows a move-in total when all required cost inputs are available. Lease terms, utility evidence, and approval each have their own status.
+
+## QuickBooks cleanup and reconciliation diagnostic
+
+This fictional assessment covers one operating checking account and one month for Alder Trace Components, a sample manufacturer. The original **$3,895.00** book-to-bank gap is explained by four proposed book corrections and three timing items. The workpaper projects an adjusted October balance of **$42,442.35** and a **$0.00** residual. The proposed corrections remain pending in the sample.
+
+- [Client-facing diagnostic report (PDF)](quickbooks-cleanup/quickbooks-cleanup-diagnostic.pdf)
+- [Reconciliation workpaper (Excel)](quickbooks-cleanup/quickbooks-reconciliation-workpaper.xlsx)
+- [Read the Lilly Financial case study](https://lillyfinancial.net/portfolio/quickbooks-cleanup/)
 
 ## Design direction
 
