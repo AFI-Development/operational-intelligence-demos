@@ -1,0 +1,22 @@
+# Operational Intelligence Dashboard Demos
+
+Two interactive portfolio projects by Lawrence Rosenthal. Each dashboard brings records, evidence, and approval status into one place so a reviewer can see what is ready, what is missing, and what needs a decision.
+
+## Try the demos
+
+| Project | What to try |
+| --- | --- |
+| [Project Nexus · Referral Partner Network](https://lillyfinancial.net/portfolio/project-nexus/) | [Open the dashboard](https://lillyfinancial.net/portfolio/project-nexus/demo/), filter prospects by state, and open a record. Notice how checking a public source and confirming a state license are tracked separately. |
+| [Project Ohio · Rental Readiness](https://lillyfinancial.net/portfolio/project-ohio/) | Switch between sample rentals. Compare recurring costs, move-in costs, and which lease or utility checks still need evidence before approval. |
+
+Both demos run in the browser with fictional data. [View the portfolio overview](https://lillyfinancial.net/portfolio/).
+
+## How the dashboards work
+
+**Nexus** uses React and TypeScript. Its public demo reads a simulated API response. The [Nexus case study (PDF)](https://lillyfinancial.net/portfolio/files/project-nexus-case-study.pdf) documents the private Cloudflare Worker deployment, invite-only access, and read-only Google Sheets integration. Proposed record changes go through a review queue before the workbook owner applies approved updates.
+
+**Ohio** demonstrates a readiness calculation in JavaScript. The sample shows a move-in total when all required cost inputs are available. Lease terms, utility evidence, and approval each have their own status.
+
+## Design direction
+
+The demos share a pattern for tracking evidence, surfacing gaps, and recording approvals. The proposed next step is a shared dashboard shell with project-specific data adapters, decision rules, and permissions. A manufacturing inventory variance workflow would test the design by comparing cycle counts with ERP records and routing adjustment proposals for review.
