@@ -41,6 +41,14 @@ Eight fictional month-end cases test accounting decisions, amounts, source refer
 - [Portfolio case study (PDF)](accounting-ai-evaluation/accounting-ai-evaluation-and-validation.pdf)
 - [Lilly Financial case study](https://lillyfinancial.net/portfolio/accounting-ai-evaluation/)
 
+## Manufacturing inventory and cost accounting diagnostic
+
+The fictional close covers raw materials, work in process, finished goods, and one closed production job. Physical counts came in $473 below ERP at standard cost. A separate WIP ledger gap was $480. The job cost $585.10 above standard at actual output.
+
+- [Diagnostic report (PDF)](manufacturing-inventory-diagnostic/manufacturing-inventory-and-cost-accounting-diagnostic.pdf)
+- [Inventory and job-cost workpaper (Excel)](manufacturing-inventory-diagnostic/manufacturing-inventory-and-job-cost-workpaper.xlsx)
+- [Lilly Financial case study](https://lillyfinancial.net/portfolio/manufacturing-inventory-diagnostic/)
+
 ## Design direction
 
 The demos share a pattern for tracking evidence, surfacing gaps, and recording approvals. The proposed next step is a shared dashboard shell with project-specific data adapters, decision rules, and permissions. A manufacturing inventory variance workflow would test the design by comparing cycle counts with ERP records and routing adjustment proposals for review.
