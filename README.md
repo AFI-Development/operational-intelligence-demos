@@ -25,6 +25,14 @@ This fictional assessment covers one operating checking account and one month fo
 - [Reconciliation workpaper (Excel)](quickbooks-cleanup/quickbooks-reconciliation-workpaper.xlsx)
 - [Read the Lilly Financial case study](https://lillyfinancial.net/portfolio/quickbooks-cleanup/)
 
+## Vendor payment security and internal controls
+
+This first-payment review follows a vendor bank-detail change at Alder Trace Components, the fictional manufacturer from the [QuickBooks case study](quickbooks-cleanup/). The workpaper checks the vendor master, independent verification, approval, role separation, and the match to the queued draft. Two of nine fictional drafts passed. Seven were held, totaling **$18,242.90**.
+
+- [Controls report and one-page procedure (PDF)](vendor-payment-controls/vendor-payment-security-and-internal-controls.pdf)
+- [Payment release workpaper (Excel)](vendor-payment-controls/vendor-payment-release-workpaper.xlsx)
+- [Lilly Financial case study](https://lillyfinancial.net/portfolio/vendor-payment-controls/)
+
 ## Design direction
 
 The demos share a pattern for tracking evidence, surfacing gaps, and recording approvals. The proposed next step is a shared dashboard shell with project-specific data adapters, decision rules, and permissions. A manufacturing inventory variance workflow would test the design by comparing cycle counts with ERP records and routing adjustment proposals for review.
