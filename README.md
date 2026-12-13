@@ -49,6 +49,15 @@ The fictional close covers raw materials, work in process, finished goods, and o
 - [Inventory and job-cost workpaper (Excel)](manufacturing-inventory-diagnostic/manufacturing-inventory-and-job-cost-workpaper.xlsx)
 - [Lilly Financial case study](https://lillyfinancial.net/portfolio/manufacturing-inventory-diagnostic/)
 
+## Excel Power Query reconciliation and automation
+
+A refreshable comparison of two fictional CSV exports with source row numbers, control totals, and exception flags. The sample yields six matched groups, five exceptions, and a $758.60 net difference. The workbook preview contains saved results. The demo kit includes both M queries and setup instructions for a live refresh in desktop Excel.
+
+- [Power Query scripts and sample CSVs](power-query-reconciliation/)
+- [Demo kit (ZIP)](power-query-reconciliation/excel-power-query-reconciliation-demo.zip)
+- [Workbook preview (Excel)](power-query-reconciliation/power-query-reconciliation-preview.xlsx)
+- [Lilly Financial case study](https://lillyfinancial.net/portfolio/power-query-reconciliation/)
+
 ## Design direction
 
 The demos share a pattern for tracking evidence, surfacing gaps, and recording approvals. The proposed next step is a shared dashboard shell with project-specific data adapters, decision rules, and permissions. A manufacturing inventory variance workflow would test the design by comparing cycle counts with ERP records and routing adjustment proposals for review.
