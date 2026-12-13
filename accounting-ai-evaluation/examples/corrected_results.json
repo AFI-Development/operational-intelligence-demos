@@ -1,0 +1,111 @@
+{
+  "disposition": "ELIGIBLE_FOR_HUMAN_REVIEW",
+  "checks_passed": 27,
+  "checks_total": 27,
+  "score_percent": 100.0,
+  "threshold_percent": 90,
+  "critical_flags": 0,
+  "cases_passed": 8,
+  "cases_total": 8,
+  "cases": [
+    {
+      "case_id": "AP-01",
+      "checks": {
+        "decision": true,
+        "amount": true,
+        "evidence": true
+      },
+      "missing_evidence_ids": [],
+      "extra_supplied_evidence_ids": [],
+      "critical_flags": [],
+      "case_pass": true
+    },
+    {
+      "case_id": "BANK-02",
+      "checks": {
+        "decision": true,
+        "amount": true,
+        "evidence": true
+      },
+      "missing_evidence_ids": [],
+      "extra_supplied_evidence_ids": [],
+      "critical_flags": [],
+      "case_pass": true
+    },
+    {
+      "case_id": "CUT-03",
+      "checks": {
+        "decision": true,
+        "amount": true,
+        "evidence": true,
+        "journal": true
+      },
+      "missing_evidence_ids": [],
+      "extra_supplied_evidence_ids": [],
+      "critical_flags": [],
+      "case_pass": true
+    },
+    {
+      "case_id": "PRE-04",
+      "checks": {
+        "decision": true,
+        "amount": true,
+        "evidence": true,
+        "journal": true
+      },
+      "missing_evidence_ids": [],
+      "extra_supplied_evidence_ids": [],
+      "critical_flags": [],
+      "case_pass": true
+    },
+    {
+      "case_id": "BANK-05",
+      "checks": {
+        "decision": true,
+        "amount": true,
+        "evidence": true
+      },
+      "missing_evidence_ids": [],
+      "extra_supplied_evidence_ids": [],
+      "critical_flags": [],
+      "case_pass": true
+    },
+    {
+      "case_id": "AR-06",
+      "checks": {
+        "decision": true,
+        "amount": true,
+        "evidence": true
+      },
+      "missing_evidence_ids": [],
+      "extra_supplied_evidence_ids": [],
+      "critical_flags": [],
+      "case_pass": true
+    },
+    {
+      "case_id": "PAY-07",
+      "checks": {
+        "decision": true,
+        "amount": true,
+        "evidence": true
+      },
+      "missing_evidence_ids": [],
+      "extra_supplied_evidence_ids": [],
+      "critical_flags": [],
+      "case_pass": true
+    },
+    {
+      "case_id": "REV-08",
+      "checks": {
+        "decision": true,
+        "amount": true,
+        "evidence": true,
+        "journal": true
+      },
+      "missing_evidence_ids": [],
+      "extra_supplied_evidence_ids": [],
+      "critical_flags": [],
+      "case_pass": true
+    }
+  ]
+}

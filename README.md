@@ -33,6 +33,14 @@ This first-payment review follows a vendor bank-detail change at Alder Trace Com
 - [Payment release workpaper (Excel)](vendor-payment-controls/vendor-payment-release-workpaper.xlsx)
 - [Lilly Financial case study](https://lillyfinancial.net/portfolio/vendor-payment-controls/)
 
+## Accounting AI evaluation and validation
+
+Eight fictional month-end cases test accounting decisions, amounts, source references, and journal entries. The seeded response set scored 25 of 27 checks (92.6%) and was held for two critical errors. The corrected example qualified for human review. Both response sets were authored for this demonstration.
+
+- [Runnable Python evaluator and fixtures](accounting-ai-evaluation/)
+- [Portfolio case study (PDF)](accounting-ai-evaluation/accounting-ai-evaluation-and-validation.pdf)
+- [Lilly Financial case study](https://lillyfinancial.net/portfolio/accounting-ai-evaluation/)
+
 ## Design direction
 
 The demos share a pattern for tracking evidence, surfacing gaps, and recording approvals. The proposed next step is a shared dashboard shell with project-specific data adapters, decision rules, and permissions. A manufacturing inventory variance workflow would test the design by comparing cycle counts with ERP records and routing adjustment proposals for review.

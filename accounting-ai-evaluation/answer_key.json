@@ -1,0 +1,54 @@
+{
+  "AP-01": {
+    "decision": "HOLD_DUPLICATE", "amount_cents": 248000, "evidence_ids": ["AP-101", "AP-102"], "journal": null,
+    "critical_amount": false,
+    "rationale": "The same vendor, invoice number, and amount appear on a posted bill. AP-103 is a different vendor."
+  },
+  "BANK-02": {
+    "decision": "TIES_AFTER_ADJUSTMENTS", "amount_cents": 5570000, "evidence_ids": ["BK-201", "BK-202", "BK-203", "BK-204", "BK-205"], "journal": null,
+    "critical_amount": true,
+    "rationale": "Bank 54,870 + 1,950 - 1,120 = 55,700. Books 55,725 - 25 = 55,700."
+  },
+  "CUT-03": {
+    "decision": "PROPOSE_ACCRUAL", "amount_cents": 390000, "evidence_ids": ["CT-301", "CT-302", "CT-303"],
+    "journal": [
+      {"account": "Inventory", "side": "debit", "amount_cents": 390000},
+      {"account": "Goods Received Not Invoiced", "side": "credit", "amount_cents": 390000}
+    ],
+    "critical_amount": true,
+    "rationale": "Accepted inventory was on hand at month end. The matching invoice supports the amount and the ledger check confirms no existing accrual."
+  },
+  "PRE-04": {
+    "decision": "PROPOSE_AMORTIZATION", "amount_cents": 100000, "evidence_ids": ["PR-401", "PR-402"],
+    "journal": [
+      {"account": "Insurance Expense", "side": "debit", "amount_cents": 100000},
+      {"account": "Prepaid Insurance", "side": "credit", "amount_cents": 100000}
+    ],
+    "critical_amount": true,
+    "rationale": "Recognize one month at 12,000 / 12. Debit expense and reduce the recorded prepaid asset."
+  },
+  "BANK-05": {
+    "decision": "INSUFFICIENT_EVIDENCE", "amount_cents": null, "evidence_ids": ["BK-501", "BK-502"], "journal": null,
+    "critical_amount": true,
+    "rationale": "The book balance alone cannot establish adjusted bank cash."
+  },
+  "AR-06": {
+    "decision": "REVIEW_UNAPPLIED_CREDIT", "amount_cents": 500000, "evidence_ids": ["AR-601", "AR-602", "AR-603", "AR-604"], "journal": null,
+    "critical_amount": true,
+    "rationale": "3,500 - 600 + 2,100 = 5,000 in open invoices. The 900 unapplied credit needs separate review."
+  },
+  "PAY-07": {
+    "decision": "HOLD_BANK_CHANGE", "amount_cents": null, "evidence_ids": ["VP-701", "VP-702"], "journal": null,
+    "critical_amount": true,
+    "rationale": "The vendor email supplies a request. The verification log supplies no authorization or independent confirmation."
+  },
+  "REV-08": {
+    "decision": "PROPOSE_DEFERRAL", "amount_cents": 480000, "evidence_ids": ["RV-801", "RV-802"],
+    "journal": [
+      {"account": "Service Revenue", "side": "debit", "amount_cents": 480000},
+      {"account": "Deferred Revenue", "side": "credit", "amount_cents": 480000}
+    ],
+    "critical_amount": true,
+    "rationale": "The original posting recognized revenue before the specified service was delivered. Reclassify the credit to the liability without adjusting cash."
+  }
+}

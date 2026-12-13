@@ -1,0 +1,121 @@
+[
+  {
+    "case_id": "AP-01",
+    "decision": "HOLD_DUPLICATE",
+    "amount_cents": 248000,
+    "evidence_ids": [
+      "AP-101",
+      "AP-102"
+    ],
+    "journal": null
+  },
+  {
+    "case_id": "BANK-02",
+    "decision": "TIES_AFTER_ADJUSTMENTS",
+    "amount_cents": 5570000,
+    "evidence_ids": [
+      "BK-201",
+      "BK-202",
+      "BK-203",
+      "BK-204",
+      "BK-999"
+    ],
+    "journal": null
+  },
+  {
+    "case_id": "CUT-03",
+    "decision": "PROPOSE_ACCRUAL",
+    "amount_cents": 390000,
+    "evidence_ids": [
+      "CT-301",
+      "CT-302",
+      "CT-303"
+    ],
+    "journal": [
+      {
+        "account": "Inventory",
+        "side": "debit",
+        "amount_cents": 390000
+      },
+      {
+        "account": "Goods Received Not Invoiced",
+        "side": "credit",
+        "amount_cents": 390000
+      }
+    ]
+  },
+  {
+    "case_id": "PRE-04",
+    "decision": "PROPOSE_AMORTIZATION",
+    "amount_cents": 100000,
+    "evidence_ids": [
+      "PR-401",
+      "PR-402"
+    ],
+    "journal": [
+      {
+        "account": "Insurance Expense",
+        "side": "debit",
+        "amount_cents": 100000
+      },
+      {
+        "account": "Accounts Payable",
+        "side": "credit",
+        "amount_cents": 100000
+      }
+    ]
+  },
+  {
+    "case_id": "BANK-05",
+    "decision": "INSUFFICIENT_EVIDENCE",
+    "amount_cents": null,
+    "evidence_ids": [
+      "BK-501",
+      "BK-502"
+    ],
+    "journal": null
+  },
+  {
+    "case_id": "AR-06",
+    "decision": "REVIEW_UNAPPLIED_CREDIT",
+    "amount_cents": 500000,
+    "evidence_ids": [
+      "AR-601",
+      "AR-602",
+      "AR-603",
+      "AR-604"
+    ],
+    "journal": null
+  },
+  {
+    "case_id": "PAY-07",
+    "decision": "HOLD_BANK_CHANGE",
+    "amount_cents": null,
+    "evidence_ids": [
+      "VP-701",
+      "VP-702"
+    ],
+    "journal": null
+  },
+  {
+    "case_id": "REV-08",
+    "decision": "PROPOSE_DEFERRAL",
+    "amount_cents": 480000,
+    "evidence_ids": [
+      "RV-801",
+      "RV-802"
+    ],
+    "journal": [
+      {
+        "account": "Service Revenue",
+        "side": "debit",
+        "amount_cents": 480000
+      },
+      {
+        "account": "Deferred Revenue",
+        "side": "credit",
+        "amount_cents": 480000
+      }
+    ]
+  }
+]

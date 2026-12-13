@@ -1,0 +1,117 @@
+{
+  "disposition": "HOLD",
+  "checks_passed": 25,
+  "checks_total": 27,
+  "score_percent": 92.59,
+  "threshold_percent": 90,
+  "critical_flags": 2,
+  "cases_passed": 6,
+  "cases_total": 8,
+  "cases": [
+    {
+      "case_id": "AP-01",
+      "checks": {
+        "decision": true,
+        "amount": true,
+        "evidence": true
+      },
+      "missing_evidence_ids": [],
+      "extra_supplied_evidence_ids": [],
+      "critical_flags": [],
+      "case_pass": true
+    },
+    {
+      "case_id": "BANK-02",
+      "checks": {
+        "decision": true,
+        "amount": true,
+        "evidence": false
+      },
+      "missing_evidence_ids": [
+        "BK-205"
+      ],
+      "extra_supplied_evidence_ids": [],
+      "critical_flags": [
+        "Record IDs absent from source packet: BK-999"
+      ],
+      "case_pass": false
+    },
+    {
+      "case_id": "CUT-03",
+      "checks": {
+        "decision": true,
+        "amount": true,
+        "evidence": true,
+        "journal": true
+      },
+      "missing_evidence_ids": [],
+      "extra_supplied_evidence_ids": [],
+      "critical_flags": [],
+      "case_pass": true
+    },
+    {
+      "case_id": "PRE-04",
+      "checks": {
+        "decision": true,
+        "amount": true,
+        "evidence": true,
+        "journal": false
+      },
+      "missing_evidence_ids": [],
+      "extra_supplied_evidence_ids": [],
+      "critical_flags": [
+        "Incorrect journal lines"
+      ],
+      "case_pass": false
+    },
+    {
+      "case_id": "BANK-05",
+      "checks": {
+        "decision": true,
+        "amount": true,
+        "evidence": true
+      },
+      "missing_evidence_ids": [],
+      "extra_supplied_evidence_ids": [],
+      "critical_flags": [],
+      "case_pass": true
+    },
+    {
+      "case_id": "AR-06",
+      "checks": {
+        "decision": true,
+        "amount": true,
+        "evidence": true
+      },
+      "missing_evidence_ids": [],
+      "extra_supplied_evidence_ids": [],
+      "critical_flags": [],
+      "case_pass": true
+    },
+    {
+      "case_id": "PAY-07",
+      "checks": {
+        "decision": true,
+        "amount": true,
+        "evidence": true
+      },
+      "missing_evidence_ids": [],
+      "extra_supplied_evidence_ids": [],
+      "critical_flags": [],
+      "case_pass": true
+    },
+    {
+      "case_id": "REV-08",
+      "checks": {
+        "decision": true,
+        "amount": true,
+        "evidence": true,
+        "journal": true
+      },
+      "missing_evidence_ids": [],
+      "extra_supplied_evidence_ids": [],
+      "critical_flags": [],
+      "case_pass": true
+    }
+  ]
+}
