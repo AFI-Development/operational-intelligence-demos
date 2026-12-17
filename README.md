@@ -38,7 +38,9 @@ This first-payment review follows a vendor bank-detail change at Alder Trace Com
 Eight fictional month-end cases test accounting decisions, amounts, source references, and journal entries. The seeded response set scored 25 of 27 checks (92.6%) and was held for two critical errors. The corrected example qualified for human review. Both response sets were authored for this demonstration.
 
 - [Runnable Python evaluator and fixtures](accounting-ai-evaluation/)
-- [Portfolio case study (PDF)](accounting-ai-evaluation/accounting-ai-evaluation-and-validation.pdf)
+- [Interactive evidence review](https://lillyfinancial.net/portfolio/accounting-ai-evaluation/review/)
+- [Sample management findings (PDF)](accounting-ai-evaluation/ai-accounting-validation-sample-findings.pdf)
+- [Technical case study (PDF)](accounting-ai-evaluation/accounting-ai-evaluation-and-validation.pdf)
 - [Lilly Financial case study](https://lillyfinancial.net/portfolio/accounting-ai-evaluation/)
 
 ## Manufacturing inventory and cost accounting diagnostic
