@@ -98,3 +98,10 @@ Synthetic Alder Trace projected open receivables, due-date aging, evidence holds
 
 - [Live Lilly demonstration](https://lillyfinancial.net/portfolio/ar-aging-cash-flow-forecast/)
 - [HTML source](managed-ar/AR_Aging_Cash_Flow_Forecast.html)
+
+## Managed Accounts Receivable — Invoice Integrity & Revenue Leakage
+
+Synthetic Alder Trace order-to-billing reconciliation. Identifies potential omitted or duplicate billing, pricing, quantity and adjustment discrepancies and unresolved evidence. Read-only, no live postings or funds.
+
+- [Live Lilly demonstration](https://lillyfinancial.net/portfolio/ar-invoice-integrity-revenue-leakage/)
+- [HTML source](managed-ar/AR_Invoice_Integrity_Revenue_Leakage.html)
