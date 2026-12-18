@@ -77,3 +77,10 @@ The October 31 opening packet contains nine unpaid invoices totaling $20,108.80.
 
 - [Live Lilly AP aging dashboard](https://lillyfinancial.net/portfolio/ap-aging-cash-flow/)
 - [AP aging source](managed-ap/AP_Aging_Cash_Flow_Planning.html)
+
+## Vendor master data and duplicate payment detection
+
+Fictional vendor-master, invoice and staged-payment controls detect normalized and similar vendor identities, shared synthetic destination tokens, repeated invoice references, prior settlements and cumulative overpayment candidates. Eight of 14 vendor records need review; three invoice candidates require investigation; nine of 14 staged drafts totaling $12,840 need review. This is draft face value, not established duplicate loss. Two legitimate split drafts and a residual settlement demonstrate that partial payments are not automatically duplicates.
+
+- [Live Lilly vendor master and duplicate payment dashboard](https://lillyfinancial.net/portfolio/ap-vendor-master-duplicate-payment/)
+- [Vendor master source](managed-ap/AP_Vendor_Master_Duplicate_Payment_Detection.html)
