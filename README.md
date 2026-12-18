@@ -67,5 +67,13 @@ The demos share a pattern for tracking evidence, surfacing gaps, and recording a
 
 Alder Trace's fictional November purchasing packet tests PO authorization, receipt evidence, unit prices, extensions, cumulative matching, and duplicate intake. Five of 14 submissions match ($7,270.00); eight unique invoices are held ($9,977.50); a repeat submission ($1,080.00) is excluded from unique invoice value. Matching is not approval or payment authorization.
 
-- [Interactive three-way matching dashboard](managed-ap/AP_Three_Way_Matching.html)
+- [Live Lilly three-way matching dashboard](https://lillyfinancial.net/portfolio/ap-three-way-matching/)
+- [Three-way matching source](managed-ap/AP_Three_Way_Matching.html)
 - [Managed AP overview](managed-ap/Managed_AP_Operations_Dashboard.html)
+
+## AP aging and cash flow planning
+
+The October 31 opening packet contains nine unpaid invoices totaling $20,108.80. The four-week fictional funding scenario contrasts review-ready AP with all-due stress, independent of actual payment authority. Adjust opening cash, receipts, outflows, and reserve; inspect invoice evidence and export the filtered register.
+
+- [Live Lilly AP aging dashboard](https://lillyfinancial.net/portfolio/ap-aging-cash-flow/)
+- [AP aging source](managed-ap/AP_Aging_Cash_Flow_Planning.html)
