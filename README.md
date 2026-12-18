@@ -128,3 +128,11 @@ Synthetic December service queue with accounting, AP, AR, digital and administra
 - [Live workspace](https://lillyfinancial.net/portfolio/managed-business-services-client-workspace/)
 - [HTML source](managed-business-services/Managed_Business_Services_Client_Workspace.html)
 - [Consolidated Lilly portfolio overview](https://lillyfinancial.net/portfolio/)
+
+
+## 30-Day Onboarding & Controls Readiness Diagnostic
+
+Synthetic module gate assessment, evidence and remediation register, and 30-day plan. Missing evidence and failed controls are distinct; hypothetical scenarios never grant actual authority.
+
+- [Live diagnostic](https://lillyfinancial.net/portfolio/onboarding-controls-readiness-diagnostic/)
+- [HTML source](managed-business-services/Onboarding_Controls_Readiness_Diagnostic.html)
