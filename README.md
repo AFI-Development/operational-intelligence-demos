@@ -84,3 +84,10 @@ Fictional vendor-master, invoice and staged-payment controls detect normalized a
 
 - [Live Lilly vendor master and duplicate payment dashboard](https://lillyfinancial.net/portfolio/ap-vendor-master-duplicate-payment/)
 - [Vendor master source](managed-ap/AP_Vendor_Master_Duplicate_Payment_Detection.html)
+
+## Managed Accounts Receivable — Operations & Cash Application
+
+Synthetic Alder Trace demonstration of receipt matching, duplicate export detection, settlement reconciliation and client-review exceptions. No real customer data, transaction posting, or payment processing.
+
+- [Live Lilly demonstration](https://lillyfinancial.net/portfolio/ar-operations-cash-application/)
+- [HTML source](managed-ar/AR_Operations_Cash_Application.html)
