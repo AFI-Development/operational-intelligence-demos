@@ -2,6 +2,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 const entries = {
+ '/portfolio/monthly-management-review/': 'Monthly_Management_Review_Client_Report.html',
  '/portfolio/onboarding-controls-readiness-diagnostic/': 'Onboarding_Controls_Readiness_Diagnostic.html',
  '/portfolio/outsourced-accounting-department-operations/': 'Outsourced_Accounting_Department_Operations.html',
  '/portfolio/managed-business-services-client-workspace/': 'Managed_Business_Services_Client_Workspace.html',
