@@ -105,3 +105,10 @@ Synthetic Alder Trace order-to-billing reconciliation. Identifies potential omit
 
 - [Live Lilly demonstration](https://lillyfinancial.net/portfolio/ar-invoice-integrity-revenue-leakage/)
 - [HTML source](managed-ar/AR_Invoice_Integrity_Revenue_Leakage.html)
+
+## Managed Accounts Receivable — Customer Master & Credit Controls
+
+Synthetic Alder Trace organizational trade account data, exposure reconciliation, duplicate identity review, and change approval exceptions. No personal credit information, decisions, posting, or custody.
+
+- [Live Lilly demonstration](https://lillyfinancial.net/portfolio/ar-customer-master-credit-controls/)
+- [HTML source](managed-ar/AR_Customer_Master_Credit_Controls.html)
