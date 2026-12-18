@@ -112,3 +112,19 @@ Synthetic Alder Trace organizational trade account data, exposure reconciliation
 
 - [Live Lilly demonstration](https://lillyfinancial.net/portfolio/ar-customer-master-credit-controls/)
 - [HTML source](managed-ar/AR_Customer_Master_Credit_Controls.html)
+
+
+## Outsourced Accounting Department — operations dashboard
+
+Synthetic Alder Trace workflow consolidates historical AP, projected AR, close-readiness tasks and controls without netting distinct periods. Includes review queue and export.
+
+- [Live dashboard](https://lillyfinancial.net/portfolio/outsourced-accounting-department-operations/)
+- [HTML source](managed-business-services/Outsourced_Accounting_Department_Operations.html)
+
+## Managed Business Services — client workspace
+
+Synthetic December service queue with accounting, AP, AR, digital and administration tasks; approval and evidence review; published plan cap comparison and illustrative delivery-cost sensitivity. No real approvals, funds, customer data or system changes.
+
+- [Live workspace](https://lillyfinancial.net/portfolio/managed-business-services-client-workspace/)
+- [HTML source](managed-business-services/Managed_Business_Services_Client_Workspace.html)
+- [Consolidated Lilly portfolio overview](https://lillyfinancial.net/portfolio/)
