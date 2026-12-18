@@ -61,3 +61,11 @@ A refreshable comparison of two fictional CSV exports with source row numbers, c
 ## Design direction
 
 The demos share a pattern for tracking evidence, surfacing gaps, and recording approvals. The proposed next step is a shared dashboard shell with project-specific data adapters, decision rules, and permissions. A manufacturing inventory variance workflow would test the design by comparing cycle counts with ERP records and routing adjustment proposals for review.
+
+
+## AP invoice processing and three-way matching
+
+Alder Trace's fictional November purchasing packet tests PO authorization, receipt evidence, unit prices, extensions, cumulative matching, and duplicate intake. Five of 14 submissions match ($7,270.00); eight unique invoices are held ($9,977.50); a repeat submission ($1,080.00) is excluded from unique invoice value. Matching is not approval or payment authorization.
+
+- [Interactive three-way matching dashboard](managed-ap/AP_Three_Way_Matching.html)
+- [Managed AP overview](managed-ap/Managed_AP_Operations_Dashboard.html)

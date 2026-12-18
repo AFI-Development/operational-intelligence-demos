@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AP Three-Way Matching | Lilly Financial</title><meta name="description" content="Synthetic purchase order, receipt and invoice matching demonstration."><style>
+:root{font-family:Inter,system-ui,sans-serif;color:#192c31;background:#f3f6f5;line-height:1.5}*{box-sizing:border-box}body{margin:0}header{background:#173c41;color:white}.wrap{max-width:1250px;margin:auto;padding:0 28px}.head{min-height:64px;display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{color:white;text-decoration:none;font-weight:800;letter-spacing:.14em}.brand span{font-weight:400}.tag{font-size:12px;color:#d1e8e2;text-align:right}.intro{display:flex;justify-content:space-between;align-items:center;gap:22px;padding:32px 0 20px}.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:12px;color:#447770;font-weight:700}h1{font-size:clamp(29px,4vw,44px);line-height:1.12;letter-spacing:-.04em;margin:8px 0}h2{font-size:19px;margin:0;letter-spacing:-.02em}h3{font-size:15px;margin:0}p{margin:6px 0}.sub{font-size:13px;color:#51686a}.notice{border-left:4px solid #5d9c8e;background:#e5efec;padding:11px 15px;font-weight:700;font-size:13px;min-width:220px}.notice small{font-weight:400}.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}.panel,.kpi{background:#fff;border:1px solid #dce7e4;border-radius:10px;padding:20px;box-shadow:0 2px 4px #233c3310;min-width:0}.panel{margin-bottom:16px}.kpi span,.kpi small{display:block;color:#526a6b;font-size:12px}.kpi strong{font-size:clamp(22px,3vw,32px);letter-spacing:-.04em;display:block;margin:4px 0;font-variant-numeric:tabular-nums}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.bar{display:grid;grid-template-columns:minmax(105px,1fr) 1.6fr 105px;gap:10px;align-items:center;font-size:12px;margin-top:14px}.bar b{text-align:right}.meter{width:100%;height:11px;accent-color:#4d8b7f}.meter.hold{accent-color:#ba6749}.section-head{display:flex;justify-content:space-between;align-items:center;gap:16px}.filters{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0 8px}.filters label{font-size:12px;font-weight:700;flex:1;min-width:140px}input,select,button{font:inherit;color:#193b40}input,select{display:block;width:100%;padding:9px;margin-top:5px;border:1px solid #bdcfca;border-radius:6px;background:white}button{border:1px solid #568a7b;border-radius:6px;background:#e9f3ef;padding:9px 12px;font-weight:650;font-size:12px;cursor:pointer}button:hover{background:#d9ebe4}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #d29839;outline-offset:2px}.table-scroll{overflow-x:auto}table{width:100%;min-width:730px;border-collapse:collapse;font-size:13px}th{text-align:left;text-transform:uppercase;letter-spacing:.03em;font-size:11px;background:#f5f8f7;color:#4d6466;padding:11px 9px;white-space:nowrap}td{padding:11px 9px;border-bottom:1px solid #e1eae7;vertical-align:top}.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.id{padding:0;border:0;background:transparent;text-decoration:underline;color:#235f56;font-size:13px;white-space:nowrap}.vendor{display:block;font-size:12px;color:#51686a}.pill{display:inline-block;padding:3px 8px;border-radius:5px;font-size:11px;font-weight:700;white-space:nowrap}.pass{background:#dceee3;color:#286245}.hold{background:#f7e3d7;color:#8f381f}.dup{background:#ede8f5;color:#624789}.detail{background:#f5faf7;border:1px solid #dce7e4;border-radius:8px;padding:16px;margin-top:18px}.evidence{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}.evidence div{background:white;border:1px solid #dce7e4;padding:12px;border-radius:6px;font-size:12px;overflow-wrap:anywhere}.evidence strong{display:block;color:#356e66;margin-bottom:4px}.detail ul{font-size:13px;padding-left:20px}.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}.flow div{background:#eef4f2;padding:11px;border-radius:7px;font-size:12px}.flow b{display:block;color:#24594f;margin-bottom:4px}footer{padding-bottom:24px!important;font-size:12px;color:#536d70}a{color:#276b60}@media(max-width:800px){.wrap{padding:0 16px}.intro{flex-direction:column;align-items:flex-start}.notice{width:100%}.kpis{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr;gap:0}.panel,.kpi{padding:14px}.evidence,.flow{grid-template-columns:1fr}.section-head{align-items:flex-start}}@media(max-width:400px){.kpi strong{font-size:20px}.bar{grid-template-columns:105px 1fr 82px;gap:6px}}
+</style></head><body><header><div class="wrap head"><a class="brand" href="https://lillyfinancial.net/portfolio/">LILLY <span>FINANCIAL</span></a><span class="tag">Portfolio demonstration · synthetic data</span></div></header>
+<main class="wrap"><div class="intro"><div><div class="eyebrow">Financial operations / Accounts payable</div><h1>Invoice Processing &amp; Three-Way Matching</h1><p class="sub">Alder Trace Components, LLC · November 2026 purchasing sample</p></div><div class="notice">Read-only evidence review<br><small>No posting, payment or approval authority</small></div></div>
+<div class="kpis" id="kpis"></div>
+<div class="grid2"><section class="panel"><h2>Submitted invoice value</h2><p class="sub">Document face value by matching outcome, not AP balances.</p><div id="distribution"></div></section><section class="panel"><h2>How matching works</h2><div class="flow"><div><b>Purchase order</b>Authorized vendor, item, unit price and ordered quantity.</div><div><b>Receiving record</b>Accepted quantity net of returns, as of invoice intake.</div><div><b>Invoice</b>Quantity, price, line extension and document identity.</div></div><p class="sub">Only a match with no open exception advances to separate client approval.</p></section></div>
+<section class="panel"><div class="section-head"><div><h2>Invoice review queue</h2><p class="sub">Select an invoice to inspect the evidence and line-level findings.</p></div><button id="export" type="button">Export filtered CSV</button></div><div class="filters"><label>Matching outcome<select id="state"><option value="">All outcomes</option><option>Matched</option><option>Hold</option><option>Duplicate intake</option></select></label><label>Search invoice, PO, vendor or finding<input type="search" id="search" placeholder="e.g. receipt or PO-1104"></label></div><p class="sub" id="count" aria-live="polite"></p><div class="table-scroll"><table><thead><tr><th>Intake / invoice / vendor</th><th>PO</th><th class="num">Invoice value</th><th>Outcome</th><th>Finding</th></tr></thead><tbody id="rows"></tbody></table></div><div id="detail" class="detail" aria-live="polite"></div></section>
+<section class="panel"><h2>Rules, scope and accounting treatment</h2><p class="sub">Exact price and quantity controls (zero tolerance), USD integer-cent calculations, one PO per invoice and consistent units. Multiple receipt records may support a line; accepted quantities are reduced by returns and prior matched invoices. Intake repeats are excluded from unique invoice value. Unresolved earlier invoices block later invoices against the same PO line. Non-PO bills require a separate authorized exception procedure. These sample purchase documents exclude tax, freight, credits, currency conversion and service acceptance; no live ledger reconciliation is implied.</p><p class="sub">A hold identifies a documentation or matching exception, not necessarily a loss or invalid liability. Management determines accruals and resolves exceptions. Client approval, vendor verification, payment authorization and settlement reconciliation remain separate controls.</p></section></main><footer class="wrap">Lilly Financial Management Services, Inc. · Fictional sample, not an assurance report · <a href="https://lillyfinancial.net/services/#managed-ap">Managed AP services</a></footer>
+<script>
+'use strict';
+const vendors={"VN-003":"Rillstone Packaging LLC","VN-004":"Fallow Creek Cutting Tools LLC","VN-006":"Grey Tern Equipment Service LLC","VN-007":"Ashwater Freight Inc","VN-008":"Slate Hollow Shop Supply LLC","VN-009":"Ember Vale Fixtures LLC"};
+// PO line: [line ID, SKU, ordered units, approved cents/unit].
+const pos=[
+{id:"PO-1101",vendor:"VN-003",lines:[["1","Carton",120,1800],["2","Insert",120,350]]},
+{id:"PO-1102",vendor:"VN-004",lines:[["1","Cutting tool",40,7500]]},
+{id:"PO-1103",vendor:"VN-006",lines:[["1","Bearing",80,4200]]},
+{id:"PO-1104",vendor:"VN-008",lines:[["1","Safety glove",100,1250]]},
+{id:"PO-1105",vendor:"VN-009",lines:[["1","Fixture clamp",24,8500]]},
+{id:"PO-1106",vendor:"VN-003",lines:[["1","Carton",60,1800]]},
+{id:"PO-1107",vendor:"VN-004",lines:[["1","Drill bit",25,3200]]},
+{id:"PO-1108",vendor:"VN-006",lines:[["1","Bearing",30,4200]]},
+{id:"PO-1109",vendor:"VN-009",lines:[["1","Fixture plate",10,11000]]},
+{id:"PO-1110",vendor:"VN-008",lines:[["1","Safety glove",20,1250]]}
+];
+// Receipt: [record, PO, line, accepted units (negative = return), date]
+const receipts=[
+["GR-001","PO-1101","1",120,"2026-11-02"],["GR-002","PO-1101","2",120,"2026-11-02"],
+["GR-003","PO-1102","1",40,"2026-11-03"],["GR-004","PO-1103","1",30,"2026-11-03"],["GR-005","PO-1103","1",50,"2026-11-06"],
+["GR-006","PO-1104","1",70,"2026-11-05"],["GR-007","PO-1105","1",24,"2026-11-06"],["GR-008","PO-1105","1",-4,"2026-11-07"],
+["GR-009","PO-1106","1",60,"2026-11-07"],["GR-010","PO-1107","1",25,"2026-11-08"],["GR-011","PO-1108","1",30,"2026-11-20"],
+["GR-012","PO-1109","1",10,"2026-11-09"],["GR-013","PO-1110","1",20,"2026-11-10"]
+];
+// Invoice line: [PO line ID, invoiced units, billed cents/unit, declared extension cents].
+const invoices=[
+{id:"INT-101",invoice:"NOV-501",vendor:"VN-003",po:"PO-1101",date:"2026-11-04",lines:[["1",120,1800,216000],["2",120,350,42000]]},
+{id:"INT-102",invoice:"NOV-502",vendor:"VN-004",po:"PO-1102",date:"2026-11-04",lines:[["1",40,7800,312000]]},
+{id:"INT-103",invoice:"NOV-503",vendor:"VN-006",po:"PO-1103",date:"2026-11-04",lines:[["1",30,4200,126000]]},
+{id:"INT-104",invoice:"NOV-504",vendor:"VN-006",po:"PO-1103",date:"2026-11-07",lines:[["1",50,4200,210000]]},
+{id:"INT-105",invoice:"NOV-505",vendor:"VN-008",po:"PO-1104",date:"2026-11-07",lines:[["1",100,1250,125000]]},
+{id:"INT-106",invoice:"NOV-506",vendor:"VN-009",po:"PO-1105",date:"2026-11-08",lines:[["1",24,8500,204000]]},
+{id:"INT-107",invoice:"NOV-507",vendor:"VN-003",po:"PO-1106",date:"2026-11-09",lines:[["1",60,1800,108000]]},
+{id:"INT-108",invoice:"NOV-507",vendor:"VN-003",po:"PO-1106",date:"2026-11-10",lines:[["1",60,1800,108000]]},
+{id:"INT-109",invoice:"NOV-509",vendor:"VN-004",po:"PO-1107",date:"2026-11-11",lines:[["1",25,3200,81000]]},
+{id:"INT-110",invoice:"NOV-510",vendor:"VN-006",po:"PO-1108",date:"2026-11-12",lines:[["1",30,4200,126000]]},
+{id:"INT-111",invoice:"NOV-511",vendor:"VN-008",po:"PO-1109",date:"2026-11-12",lines:[["1",10,11000,110000]]},
+{id:"INT-112",invoice:"NOV-512",vendor:"VN-008",po:"",date:"2026-11-13",lines:[["1",15,1250,18750]]},
+{id:"INT-113",invoice:"NOV-513",vendor:"VN-008",po:"PO-1110",date:"2026-11-14",lines:[["1",20,1250,25000]]},
+{id:"INT-114",invoice:"NOV-514",vendor:"VN-006",po:"PO-1103",date:"2026-11-14",lines:[["1",5,4200,21000]]}
+];
+function evaluate(invoices,pos,receipts){
+ const seen=new Map(),used=new Map(),blocked=new Set();
+ return [...invoices].sort((a,b)=>a.date.localeCompare(b.date)||a.id.localeCompare(b.id)).map(i=>{
+ const key=i.vendor+"|"+i.invoice.trim().toUpperCase(),po=pos.find(p=>p.id===i.po),amount=i.lines.reduce((s,l)=>s+l[3],0);
+ const flags=[],lines=[],duplicate=seen.get(key),lineIds=new Set();
+ if(duplicate) flags.push("Repeat vendor invoice; first intake "+duplicate);
+ else seen.set(key,i.id);
+ if(!po) flags.push("Missing purchase order");
+ else if(po.vendor!==i.vendor) flags.push("Vendor differs from authorized PO");
+ for(const [lid,qty,price,extended] of i.lines){
+ const line=po?.lines.find(l=>l[0]===lid),lk=i.po+"|"+lid,rs=receipts.filter(r=>r[1]===i.po&&r[2]===lid&&r[4]<=i.date),net=rs.reduce((s,r)=>s+r[3],0),prior=used.get(lk)||0,lf=[];
+ if(lineIds.has(lid)) lf.push("Repeated PO line within invoice");lineIds.add(lid);
+ if(!line) lf.push("No authorized PO line");
+ else {
+ if(price!==line[3]) lf.push("Unit price differs from PO");
+ if(qty+prior>line[2]) lf.push("Cumulative invoice exceeds ordered quantity");
+ if(qty+prior>net) lf.push(rs.length?"Insufficient net accepted receipts":"No receipt as of intake");
+ if(blocked.has(lk)) lf.push("Earlier unresolved invoice on PO line");
+ }
+ if(!Number.isInteger(qty)||qty<=0||!Number.isInteger(price)||price<0||!Number.isInteger(extended)||qty*price!==extended) lf.push("Invoice extension or numeric input invalid");
+ lines.push({lid,qty,price,extended,line,rs,net,prior,flags:lf});flags.push(...lf);
+ }
+ const state=duplicate?"Duplicate intake":flags.length?"Hold":"Matched";
+ if(state==="Matched") for(const l of lines){const lk=i.po+"|"+l.lid;used.set(lk,(used.get(lk)||0)+l.qty)}
+ if(state==="Hold"&&po) for(const l of lines) blocked.add(i.po+"|"+l.lid);
+ return {...i,poRecord:po,amount,state,flags:[...new Set(flags)],detail:lines};
+ });
+}
+const rows=evaluate(invoices,pos,receipts),$=id=>document.getElementById(id),money=c=>new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"}).format(c/100),sum=a=>a.reduce((s,r)=>s+r.amount,0),esc=v=>String(v??"—").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])),cls=s=>s==="Matched"?"pass":s==="Hold"?"hold":"dup";
+const groups=["Matched","Hold","Duplicate intake"].map(state=>({state,items:rows.filter(r=>r.state===state)}));
+const card=(l,v,t)=>'<div class="kpi"><span>'+l+'</span><strong>'+v+'</strong><small>'+t+'</small></div>';
+function render(){
+ $("kpis").innerHTML=card("Submitted intake",rows.length,"Document submissions")+card("Unique invoice value",money(sum(rows.filter(r=>r.state!=="Duplicate intake"))),"Excludes repeat intake")+card("Matched value",money(sum(groups[0].items)),groups[0].items.length+" invoices · client review only")+card("Held value",money(sum(groups[1].items)),groups[1].items.length+" unique invoices · not established loss");
+ $("distribution").innerHTML=groups.map(g=>'<div class="bar"><span>'+g.state+' ('+g.items.length+')</span><progress class="meter '+(g.state==="Hold"?"hold":"")+'" max="'+sum(rows)+'" value="'+sum(g.items)+'" aria-label="'+g.state+'"></progress><b>'+money(sum(g.items))+'</b></div>').join("");
+}
+let filtered=[];
+function filter(){const state=$("state").value,q=$("search").value.trim().toLowerCase();filtered=rows.filter(r=>(!state||r.state===state)&&(!q||[r.id,r.invoice,r.po,vendors[r.vendor],...r.flags].join(" ").toLowerCase().includes(q)));$("count").textContent=filtered.length+" of "+rows.length+" submissions · "+money(sum(filtered))+" submitted value";$("rows").innerHTML=filtered.map(r=>'<tr><td><button class="id" data-id="'+esc(r.id)+'">'+esc(r.id)+' / '+esc(r.invoice)+'</button><span class="vendor">'+esc(vendors[r.vendor])+'</span></td><td>'+esc(r.po||"No PO")+'</td><td class="num">'+money(r.amount)+'</td><td><span class="pill '+cls(r.state)+'">'+r.state+'</span></td><td>'+esc(r.flags.join("; ")||"Quantity, price and evidence agree")+'</td></tr>').join("");$("rows").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>inspect(rows.find(r=>r.id===b.dataset.id))));if(filtered.length) inspect(filtered[0]);else $("detail").textContent="No matching submissions."}
+function inspect(r){const p=r.poRecord; $("detail").innerHTML='<h3>'+esc(r.id)+' · '+esc(r.invoice)+' <span class="pill '+cls(r.state)+'">'+r.state+'</span></h3><p class="sub">'+esc(vendors[r.vendor])+' · Received '+esc(r.date)+'</p><div class="evidence"><div><strong>Purchase order</strong>'+esc(r.po||"Not supplied")+'<br>'+esc(p? vendors[p.vendor]:"No authorized vendor evidence")+'</div><div><strong>Receiving evidence</strong>'+esc([...new Set(r.detail.flatMap(l=>l.rs.map(x=>x[0]+" ("+(x[3]>0?"+":"")+x[3]+")")))].join(", ")||"None as of intake")+'</div><div><strong>Invoice document</strong>'+esc(r.invoice)+'<br>Face value '+money(r.amount)+'</div></div><div class="table-scroll"><table><thead><tr><th>Line / item</th><th class="num">Ordered</th><th class="num">Net received</th><th class="num">Prior matched</th><th class="num">Billed qty</th><th class="num">PO unit</th><th class="num">Billed unit</th><th>Line finding</th></tr></thead><tbody>'+r.detail.map(l=>'<tr><td>'+esc(l.lid+" / "+(l.line?.[1]||"Unknown"))+'</td><td class="num">'+esc(l.line?.[2])+'</td><td class="num">'+l.net+'</td><td class="num">'+l.prior+'</td><td class="num">'+l.qty+'</td><td class="num">'+(l.line?money(l.line[3]):"—")+'</td><td class="num">'+money(l.price)+'</td><td>'+esc(l.flags.join("; ")||"Line checks passed")+'</td></tr>').join("")+'</tbody></table></div><p><strong>Next step:</strong> '+(r.state==="Matched"?"Route to client approval; still subject to payee and release controls.":r.state==="Duplicate intake"?"Investigate repeated document; do not create another bill.":"Hold matching clearance. Procurement, receiving or AP must resolve evidence and retest; do not authorize payment.")+'</p>'}
+function exportCSV(){const quote=x=>'"'+String(x).replaceAll('"','""')+'"';const csv=[["Intake","Invoice","Vendor","PO","Date","Face value USD","Status","Findings"],...filtered.map(r=>[r.id,r.invoice,vendors[r.vendor],r.po,r.date,(r.amount/100).toFixed(2),r.state,r.flags.join("; ")])].map(r=>r.map(quote).join(",")).join("\r\n");const url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));const a=document.createElement("a");a.href=url;a.download="Alder_Trace_Three_Way_Matching.csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+if(typeof document!=="undefined"){render();filter();$("state").addEventListener("change",filter);$("search").addEventListener("input",filter);$("export").addEventListener("click",exportCSV)}
+if(typeof module!=="undefined")module.exports={evaluate,invoices,pos,receipts,rows};
+</script></body></html>
