@@ -91,3 +91,10 @@ Synthetic Alder Trace demonstration of receipt matching, duplicate export detect
 
 - [Live Lilly demonstration](https://lillyfinancial.net/portfolio/ar-operations-cash-application/)
 - [HTML source](managed-ar/AR_Operations_Cash_Application.html)
+
+## Managed Accounts Receivable — Aging & Cash Flow Forecast
+
+Synthetic Alder Trace projected open receivables, due-date aging, evidence holds, and four-week gross cash receipt scenarios. No live processing, posting, or collection communications.
+
+- [Live Lilly demonstration](https://lillyfinancial.net/portfolio/ar-aging-cash-flow-forecast/)
+- [HTML source](managed-ar/AR_Aging_Cash_Flow_Forecast.html)
