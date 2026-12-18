@@ -6,6 +6,7 @@ Portfolio projects by Lawrence Rosenthal. Each dashboard brings records, evidenc
 
 | Project | What to try |
 | --- | --- |
+| [Monthly Management Review](https://lillyfinancial.net/portfolio/monthly-management-review/) | Review provisional performance, cash scenarios, aging, scope and management actions. |
 | [Project Nexus · Referral Partner Network](https://lillyfinancial.net/portfolio/project-nexus/) | [Open the dashboard](https://lillyfinancial.net/portfolio/project-nexus/demo/), filter prospects by state, and open a record. Notice how checking a public source and confirming a state license are tracked separately. |
 | [Project Ohio · Rental Readiness](https://lillyfinancial.net/portfolio/project-ohio/) | Switch between sample rentals. Compare recurring costs, move-in costs, and which lease or utility checks still need evidence before approval. |
 
