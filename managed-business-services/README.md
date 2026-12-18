@@ -1,0 +1,3 @@
+# Managed Business Services portfolio deployment
+
+Both HTML files are self-contained fictional/read-only simulations. Build the dedicated worker with `node build-worker.mjs`. The generated module is not a new source of truth; always rebuild from the two HTML sources. Worker name: `lilly-managed-business-portfolio`. It has no bindings or secrets. Use exact routes (trailing slash and no-slash variants) for both demos. Preserve the older portfolio worker and its wildcard case-study routes. The portfolio overview lives in the private Lilly website repository's regular static-assets build; do not replace the wildcard worker or add temporary routes for website pages. Deploy only after testing hashes and values. Do not commit credentials or live client records.
