@@ -6,6 +6,7 @@ Portfolio projects by Lawrence Rosenthal. Each dashboard brings records, evidenc
 
 | Project | What to try |
 | --- | --- |
+| [FP&A Driver-Based Annual Budget & Operating Plan](https://lillyfinancial.net/portfolio/fpa-driver-based-annual-budget/) | Model future unit economics, seasonality, scenarios and labor capacity. |
 | [Controller Accounting Controls & Management Risk Register](https://lillyfinancial.net/portfolio/controller-accounting-controls-risk-register/) | Review accounting risks, evidence, remediation and independent internal retests. |
 | [Controller Working Capital & Liquidity Control](https://lillyfinancial.net/portfolio/controller-working-capital-liquidity-control/) | Test 13-week cash forecast, holds, aging and liquidity sensitivities. |
 | [Controller Financial Performance & Variance Analysis](https://lillyfinancial.net/portfolio/controller-financial-performance-variance-analysis/) | Explain operating income changes by volume, mix, pricing, costs and interactive sensitivities. |
