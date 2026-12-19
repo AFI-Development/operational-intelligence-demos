@@ -6,6 +6,7 @@ Portfolio projects by Lawrence Rosenthal. Each dashboard brings records, evidenc
 
 | Project | What to try |
 | --- | --- |
+| [Controller Financial Performance & Variance Analysis](https://lillyfinancial.net/portfolio/controller-financial-performance-variance-analysis/) | Explain operating income changes by volume, mix, pricing, costs and interactive sensitivities. |
 | [Controller Close Governance](https://lillyfinancial.net/portfolio/controller-close-governance/) | Review mandatory close gates, reconciliation evidence, adjustment and role separation. |
 | [Monthly Management Review](https://lillyfinancial.net/portfolio/monthly-management-review/) | Review provisional performance, cash scenarios, aging, scope and management actions. |
 | [Project Nexus · Referral Partner Network](https://lillyfinancial.net/portfolio/project-nexus/) | [Open the dashboard](https://lillyfinancial.net/portfolio/project-nexus/demo/), filter prospects by state, and open a record. Notice how checking a public source and confirming a state license are tracked separately. |
