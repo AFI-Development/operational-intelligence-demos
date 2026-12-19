@@ -142,3 +142,5 @@ Synthetic module gate assessment, evidence and remediation register, and 30-day 
 
 - [Live diagnostic](https://lillyfinancial.net/portfolio/onboarding-controls-readiness-diagnostic/)
 - [HTML source](managed-business-services/Onboarding_Controls_Readiness_Diagnostic.html)
+
+- [Rolling Forecast & Integrated Financial Model](https://lillyfinancial.net/portfolio/fpa-rolling-forecast-integrated-financial-model/) — synthetic linked statements, immutable actuals and rolling forecast scenarios.
