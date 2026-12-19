@@ -146,3 +146,5 @@ Synthetic module gate assessment, evidence and remediation register, and 30-day 
 - [Rolling Forecast & Integrated Financial Model](https://lillyfinancial.net/portfolio/fpa-rolling-forecast-integrated-financial-model/) — synthetic linked statements, immutable actuals and rolling forecast scenarios.
 
 - [Customer & Service-Line Profitability and Capacity Planning](https://lillyfinancial.net/portfolio/fpa-customer-service-line-profitability/) — modeled order contribution, allocated overhead and constrained scheduling.
+
+- [Capital Expenditure & Growth Decision Model](https://lillyfinancial.net/portfolio/fpa-capital-expenditure-growth-decision/) — synthetic incremental cash flow, NPV, payback and sensitivity relative to status quo.
