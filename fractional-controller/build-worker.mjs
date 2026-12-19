@@ -1,7 +1,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-const entries = {'/portfolio/controller-financial-performance-variance-analysis/':'Controller_Financial_Performance_Variance_Analysis.html','/portfolio/controller-close-governance/':'Controller_Close_Governance_Review.html'};
+const entries = {'/portfolio/controller-working-capital-liquidity-control/':'Controller_Working_Capital_Liquidity_Control.html','/portfolio/controller-financial-performance-variance-analysis/':'Controller_Financial_Performance_Variance_Analysis.html','/portfolio/controller-close-governance/':'Controller_Close_Governance_Review.html'};
 const hash=(html,tag)=>{const match=html.match(new RegExp('<'+tag+'>([\\s\\S]*?)</'+tag+'>'));if(!match)throw new Error('Missing '+tag);return "'sha256-"+createHash('sha256').update(match[1]).digest('base64')+"'";};
 const pages=Object.fromEntries(Object.entries(entries).map(([p,f])=>{const html=readFileSync(new URL(f,import.meta.url),'utf8');return [p,{html,script:hash(html,'script'),style:hash(html,'style')}]}));
 const headers={"X-Content-Type-Options":"nosniff","X-Frame-Options":"DENY","Referrer-Policy":"strict-origin-when-cross-origin","Permissions-Policy":"camera=(), microphone=(), geolocation=()","Strict-Transport-Security":"max-age=31536000","Cross-Origin-Opener-Policy":"same-origin","X-Permitted-Cross-Domain-Policies":"none","Cache-Control":"no-cache","Content-Type":"text/html; charset=utf-8"};
