@@ -8,6 +8,12 @@ Eight fictional month-end cases cover duplicate invoices, bank reconciliation, i
 
 The two response files are deliberately authored examples. They show how the checks and release gate behave. They provide no comparative evidence about any commercial model.
 
+## Explore the results
+
+- [Interactive evidence review](https://lillyfinancial.net/portfolio/accounting-ai-evaluation/review/) compares the initial and corrected responses and shows source records, scoring, and reviewer actions for all eight cases.
+- [Offline review](ai-accounting-validation-review.html) is a single HTML file. Download it from GitHub and open it in a browser. The case viewer works without a connection.
+- [Sample management findings (PDF)](ai-accounting-validation-sample-findings.pdf) documents the two corrected findings and the decisions that remain open with management.
+
 ## Reproduce the sample
 
 ```sh
