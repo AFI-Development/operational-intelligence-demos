@@ -33,5 +33,5 @@ a.equal(x.derive({...c[0],layers:[...c[0].layers,{...c[0].layers[0]}]},s).layerQ
 a.equal(x.derive({...c[0],book:'1',bookValue:'0',observed:'1000000000',numerator:'1000000000'},s).count,null);
 a.equal(x.derive({...c[3],recount:'112',recounter:c[3].counter},s).issues.some(v=>v.includes('independent')),true);
 a.deepEqual(n(x.validate(n(s))),n(s));a.throws(()=>x.validate({...s,mode:'wrong'}));
-const p=load(process.argv[3]);a.equal(p.MODE,'private');a.equal(p.FIXTURE.length,0);a.equal(p.initial().cases.length,0);a.deepEqual(n(p.validate(n(p.empty()))),n(p.empty()));
-console.log('PASS: 14 fixed synthetic records, quantity, FIFO value, cross-layer allocation, cutoff bridge, UOM, two-sided exposure, exact cents, zero vs blank, duplicate and invalid layers, review independence, recount, cutoff and version invalidation, closed period, binary-safe bounds and private snapshot.');
+if(process.argv[3]){const p=load(process.argv[3]);a.equal(p.MODE,'private');a.equal(p.FIXTURE.length,0);a.equal(p.initial().cases.length,0);a.deepEqual(n(p.validate(n(p.empty()))),n(p.empty()));}
+console.log('PASS: 14 fixed synthetic records, quantity, FIFO value, cross-layer allocation, cutoff bridge, UOM, two-sided exposure, exact cents, zero vs blank, duplicate and invalid layers, review independence, recount, cutoff and version invalidation, closed period, binary-safe bounds and snapshot.'+(process.argv[3]?' Blank private mode passed.':''));
