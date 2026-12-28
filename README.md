@@ -156,3 +156,12 @@ A self-contained browser demonstration of 12 fictional transactions totaling $14
 
 - [Standalone HTML source (download and open locally)](accounting-ai-evaluation/transaction-intent-classification-review.html)
 - [Reference and scope of the existing AI validation offering](https://lillyfinancial.net/ai-accounting-validation/)
+
+
+## Reconciliation evidence and unsupported adjustments review
+
+Sales enablement / personal technical portfolio. Eight independent fictional bank-account review scenarios and 24 evidence records distinguish arithmetic agreement from evidence sufficiency, missing statement coverage, timing items, unsupported balancing journals and unresolved residuals. Seven submitted examples have zero difference; that is not proof of validity. Authored reference dispositions, supported-only bridge, retest recommendations and local CSV export. No actual AI output, client data, posting or assurance.
+
+- [Standalone HTML source (download and open locally)](accounting-ai-evaluation/reconciliation-evidence-unsupported-adjustments-review.html)
+- [Reproducible Node tests](accounting-ai-evaluation/reconciliation-evidence-review.test.mjs)
+- [Lilly validation approach](https://lillyfinancial.net/ai-accounting-validation/)
