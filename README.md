@@ -235,3 +235,11 @@ Fictional multilevel manufacturing cost-accounting demonstration with 12 item re
 
 - [Standalone HTML source (download and open locally)](manufacturing-accounting/bill-of-materials-standard-cost-rollup-demo.html)
 - [Reproducible Node tests (optional blank master path for private-mode check)](manufacturing-accounting/bill-of-materials-standard-cost-rollup.test.mjs)
+
+
+## Manufacturing production cost and variance analysis
+
+Fictional closed-run cost and performance workpaper reusing the EX-37 stage standards. Nine production records, actual-good-output standard allowance, consumed input cost and usage, direct labor rate and efficiency, variable overhead spending and efficiency, fixed overhead spending and volume, exact standard-to-actual decomposition and separate ERP/GL control-total reconciliation. Distinguishes transferred-in subassembly cost from final-stage labor and overhead to avoid double counting. Evidence/period/revision/overhead budget gates, configurable investigation threshold, independent review and edit invalidation. Illustrative single-output USD model; no WIP, multi-product capacity analysis, actual postings or authenticated reviews.
+
+- [Standalone HTML source (download and open locally)](manufacturing-accounting/manufacturing-production-cost-variance-analysis-demo.html)
+- [Reproducible Node tests (optional blank master path for private-mode check)](manufacturing-accounting/manufacturing-production-cost-variance.test.mjs)
