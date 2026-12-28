@@ -243,3 +243,11 @@ Fictional closed-run cost and performance workpaper reusing the EX-37 stage stan
 
 - [Standalone HTML source (download and open locally)](manufacturing-accounting/manufacturing-production-cost-variance-analysis-demo.html)
 - [Reproducible Node tests (optional blank master path for private-mode check)](manufacturing-accounting/manufacturing-production-cost-variance.test.mjs)
+
+
+## Work-in-process and job cost reconciliation
+
+Fictional ten-job manufacturing close and WIP roll-forward, including the EX-38 completed mount example under an explicitly fictional cost policy. Opening and independent prior-close job balances, material/labor/applied-overhead costs, non-WIP inventory transfers, completed output, returns, authorized loss and adjustment movements, independent closing subledger, quantity/cutoff/duplicate checks and inactivity escalation. Gross movement reconciliation to independently entered GL control-account totals catches mismatches even when ending balances agree. Independent job and package review gates with edit invalidation. Exact integer cents, one USD WIP control account; no actual ERP posting, cost allocation engine, WIP valuation opinion or authenticated approval.
+
+- [Standalone HTML source (download and open locally)](manufacturing-accounting/work-in-process-job-cost-reconciliation-demo.html)
+- [Reproducible Node tests (optional blank master path for private-mode check)](manufacturing-accounting/wip-job-cost-reconciliation.test.mjs)
