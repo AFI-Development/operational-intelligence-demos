@@ -192,3 +192,12 @@ Synthetic sales enablement / technical portfolio example with a private blank op
 - [Standalone HTML source (download and open locally)](accounting-ai-evaluation/insurance-payroll-audit-readiness-evidence-map-demo.html)
 - [Reproducible Node tests](accounting-ai-evaluation/insurance-payroll-evidence-map.test.mjs)
 - [Lilly validation approach](https://lillyfinancial.net/ai-accounting-validation/)
+
+
+## AI financial analysis and KPI validation
+
+Synthetic technical portfolio / sales enablement demonstration with a private blank operational derivative. Twelve explicitly defined KPI checks across revenue growth, profitability, liquidity, budget variance, receivable and inventory days, and operating cash flow; independently entered financial sources, comparable reporting interval gates, method/denominator and period flags, numerical agreement separate from human narrative assessment, local JSON snapshot export/restore. Authored fictional claims and figures, including selected EX-30 figures; does not run an AI model, authenticate sources, offer investment guidance or give independent assurance.
+
+- [Standalone HTML source (download and open locally)](accounting-ai-evaluation/ai-financial-analysis-kpi-validation-demo.html)
+- [Reproducible Node tests](accounting-ai-evaluation/financial-kpi-validation.test.mjs)
+- [Lilly validation approach](https://lillyfinancial.net/ai-accounting-validation/)
