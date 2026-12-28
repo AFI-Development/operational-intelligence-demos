@@ -183,3 +183,12 @@ Synthetic sales demonstration / personal technical portfolio derivative of a pri
 - [Standalone HTML source (download and open locally)](accounting-ai-evaluation/ai-bookkeeping-exception-triage-demo.html)
 - [Reproducible Node tests](accounting-ai-evaluation/bookkeeping-exception-triage.test.mjs)
 - [Lilly validation approach](https://lillyfinancial.net/ai-accounting-validation/)
+
+
+## Insurance and payroll audit readiness evidence map
+
+Synthetic sales enablement / technical portfolio example with a private blank operational derivative. Twelve fictional carrier-request items, independent payroll-to-ledger and verification arithmetic bridges, reviewed reconciling items, contractor service interval and recorded certificate date screening, documented carrier disposition references, owner/duty and submission responsibility questions, conservative management-review gate, and local JSON snapshot export/restore. Carrier examples inform request categories only. No client data, actual audit result, premium calculation, coverage determination, tax preparation, certification or transmission.
+
+- [Standalone HTML source (download and open locally)](accounting-ai-evaluation/insurance-payroll-audit-readiness-evidence-map-demo.html)
+- [Reproducible Node tests](accounting-ai-evaluation/insurance-payroll-evidence-map.test.mjs)
+- [Lilly validation approach](https://lillyfinancial.net/ai-accounting-validation/)
