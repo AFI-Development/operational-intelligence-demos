@@ -148,3 +148,11 @@ Synthetic module gate assessment, evidence and remediation register, and 30-day 
 - [Customer & Service-Line Profitability and Capacity Planning](https://lillyfinancial.net/portfolio/fpa-customer-service-line-profitability/) — modeled order contribution, allocated overhead and constrained scheduling.
 
 - [Capital Expenditure & Growth Decision Model](https://lillyfinancial.net/portfolio/fpa-capital-expenditure-growth-decision/) — synthetic incremental cash flow, NPV, payback and sensitivity relative to status quo.
+
+
+## Transaction intent and classification review
+
+A self-contained browser demonstration of 12 fictional transactions totaling $14,200 in gross face value. Use the source evidence packet to select a review disposition, compare it with the authored reference, and export recorded fictional decisions. Three reference holds represent $1,590 of face value, not loss. The deliberately authored suggestions are not outputs from a live AI model, and no posting, payment, tax or assurance conclusion is made.
+
+- [Standalone HTML source (download and open locally)](accounting-ai-evaluation/transaction-intent-classification-review.html)
+- [Reference and scope of the existing AI validation offering](https://lillyfinancial.net/ai-accounting-validation/)
