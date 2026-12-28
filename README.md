@@ -201,3 +201,12 @@ Synthetic technical portfolio / sales enablement demonstration with a private bl
 - [Standalone HTML source (download and open locally)](accounting-ai-evaluation/ai-financial-analysis-kpi-validation-demo.html)
 - [Reproducible Node tests](accounting-ai-evaluation/financial-kpi-validation.test.mjs)
 - [Lilly validation approach](https://lillyfinancial.net/ai-accounting-validation/)
+
+
+## Accounting automation and workflow regression testing
+
+Executable fictional technical portfolio / sales demonstration and private test-record derivative. Sixteen independently specified cases with 23 execution steps, isolated in-memory reference candidate and five deliberately faulty classroom variants. Tests cover source and input validation, duplicate/replay and identity conflict, period/approval/version boundaries, interruptions before and after simulated commit, exact cents and receipt counts, and exception recovery. Compares fixed expected to observed status, record count, amount and receipt count per step. No live accounting writes, external code execution, payments, client data, authenticated approvals or actual distributed-system/production guarantees.
+
+- [Standalone HTML source (download and open locally)](accounting-ai-evaluation/accounting-automation-workflow-regression-testing-demo.html)
+- [Reproducible Node tests](accounting-ai-evaluation/accounting-automation-regression.test.mjs)
+- [Lilly validation approach](https://lillyfinancial.net/ai-accounting-validation/)
