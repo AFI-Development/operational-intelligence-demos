@@ -219,3 +219,11 @@ Fictional use-case register and human decision-authority matrix with twelve demo
 - [Standalone HTML source (download and open locally)](accounting-ai-evaluation/accounting-ai-governance-human-oversight-demo.html)
 - [Reproducible Node tests](accounting-ai-evaluation/accounting-ai-governance.test.mjs)
 - [Lilly validation approach](https://lillyfinancial.net/ai-accounting-validation/)
+
+
+## Manufacturing inventory variance and adjustment controls
+
+Fictional manufacturing cycle-count and adjustment-control demonstration with 14 count records, ERP quantity and carrying-value reconciliation, whole-base-unit conversion, signed cutoff movement bridge, documented FIFO shortage allocation and separately supported surplus cost, duplicate SKU/location/lot detection, materiality-triggered independent recount, period and evidence gates, independent reviewer and reapproval after edits. Two-sided indicated adjustment exposure excludes held records. Integer USD cents; illustrative FIFO only. Does not determine actual accounting policy, authenticate evidence or approvals, write to an ERP or authorize any posting.
+
+- [Standalone HTML source (download and open locally)](manufacturing-accounting/manufacturing-inventory-variance-adjustment-controls-demo.html)
+- [Reproducible Node tests (supply demo and blank master paths for full suite)](manufacturing-accounting/manufacturing-inventory-variance.test.mjs)
