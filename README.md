@@ -227,3 +227,11 @@ Fictional manufacturing cycle-count and adjustment-control demonstration with 14
 
 - [Standalone HTML source (download and open locally)](manufacturing-accounting/manufacturing-inventory-variance-adjustment-controls-demo.html)
 - [Reproducible Node tests (supply demo and blank master paths for full suite)](manufacturing-accounting/manufacturing-inventory-variance.test.mjs)
+
+
+## Bill of materials and standard cost roll-up
+
+Fictional multilevel manufacturing cost-accounting demonstration with 12 item records. Exact rational quantity and cost computation preserves purchased materials, labor and overhead across subassemblies; documented input-loss scrap, UOM conversion, good-output batch, setup/run hours, overhead driver and fixed batch overhead. Checks effective item revisions, missing and circular dependencies, duplicate lines, source references and ERP baseline comparisons. Independent proposal review is bound to referenced dependency versions and invalidated on edits. Illustrative USD single-facility deterministic discrete BOM only; no actual accounting policy, authenticated approvals, ERP posting or cost release.
+
+- [Standalone HTML source (download and open locally)](manufacturing-accounting/bill-of-materials-standard-cost-rollup-demo.html)
+- [Reproducible Node tests (optional blank master path for private-mode check)](manufacturing-accounting/bill-of-materials-standard-cost-rollup.test.mjs)
