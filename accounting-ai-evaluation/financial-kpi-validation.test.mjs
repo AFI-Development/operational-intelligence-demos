@@ -1,0 +1,16 @@
+import {readFileSync} from 'node:fs';import {strict as a} from 'node:assert';import vm from 'node:vm';
+const file=process.argv[2]||new URL('./ai-financial-analysis-kpi-validation-demo.html',import.meta.url);
+function load(f){const ctx=vm.createContext({Intl});vm.runInContext(readFileSync(f,'utf8').match(/<script>([\s\S]*?)<\/script>/)[1]+';globalThis.api={MODE,FIXTURE,METRICS,initial,empty,calc,evaluate,counts,reviewOK,invalidate,validate,num,days,compatible}',ctx);return ctx.api;}
+const x=load(file),n=o=>JSON.parse(JSON.stringify(o)),st=x.initial();
+a.equal(x.METRICS.length,12);a.equal(new Set(x.METRICS.map(m=>m.id)).size,12);
+a.deepEqual(n(x.METRICS.map(m=>x.calc(m.id,st).value)),[9.09,40,18.33,15.58,3.15,2.22,66700,-4,7.2,11.25,17.25,48000]);
+a.deepEqual(n(x.counts(st)),{count:12,match:7,flag:5,reviewed:0,accepted:0,unknown:0,ready:false});
+a.deepEqual(n(st.claims.filter(c=>x.evaluate(c,st).status==='flag').map(c=>c.id)),['KPI-02','KPI-04','KPI-08','KPI-09','KPI-10']);
+a.equal(x.evaluate(st.claims[3],st).delta,0);a.equal(x.evaluate(st.claims[3],st).status,'flag');a.equal(x.evaluate(st.claims[7],st).delta,13.09);
+const s=n(st);s.periods.prior.end='2026-10-31';a.equal(x.calc('revenueGrowth',s).value,null);s.periods.prior.end='2026-10-30';s.scope.priorRef='';a.equal(x.calc('revenueGrowth',s).value,null);s.scope.priorRef='scope';s.periods.prior.values.revenue='0';a.equal(x.calc('revenueGrowth',s).value,null);s.periods.current.values.credit='0';a.equal(x.calc('dso',s).value,null);s.periods.current.values.liabilities='';a.equal(x.calc('currentRatio',s).value,null);s.periods.current.values.liabilities='0';a.equal(x.calc('workingCapital',s).value,97700);a.equal(x.calc('currentRatio',s).value,null);a.equal(x.num(''),null);a.equal(x.num('0'),0);a.equal(x.num('1.001'),null);
+const v=n(st);const accept={decision:'accept',evidence:'Mock evidence',reviewer:'Mock reviewer',rationale:'Limited statement supported',revision:''};
+Object.assign(v.claims[1],accept);a.equal(x.reviewOK(v.claims[1],v),false);Object.assign(v.claims[0],accept);a.ok(x.reviewOK(v.claims[0],v));a.equal(x.counts(v).reviewed,1);x.invalidate(v);a.equal(x.counts(v).reviewed,0);
+const z=n(st);for(const c of z.claims){Object.assign(c,{value:String(x.calc(c.metric,z).value),period:x.METRICS.find(m=>m.id===c.metric).compare==='current'?'current':'current+'+x.METRICS.find(m=>m.id===c.metric).compare,method:'confirmed',...accept});}a.equal(x.counts(z).ready,true);z.claims[0].decision='hold';z.claims[0].revision='Verify missing support';a.equal(x.counts(z).ready,false);
+a.deepEqual(n(x.validate(n(st))),n(st));const wrong=n(st);wrong.mode='private';a.throws(()=>x.validate(wrong));const forged=n(st);Object.assign(forged.claims[1],accept);a.throws(()=>x.validate(forged));
+if(process.argv[3]){const p=load(process.argv[3]);a.equal(p.MODE,'private');a.equal(Object.keys(p.FIXTURE).length,0);a.equal(p.initial().claims.length,0);a.ok(!p.counts(p.initial()).ready);for(const m of p.METRICS)a.equal(p.calc(m.id,p.initial()).value,null);a.deepEqual(n(p.validate(n(p.initial()))),n(p.initial()));}
+console.log('PASS: 12 KPI calculations; wrong denominator and scope; coincident-value method flag; period mismatch; zero/blank; review gating and invalidation; same-mode snapshot; private blank.');
