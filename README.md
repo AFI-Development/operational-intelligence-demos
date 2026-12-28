@@ -165,3 +165,12 @@ Sales enablement / personal technical portfolio. Eight independent fictional ban
 - [Standalone HTML source (download and open locally)](accounting-ai-evaluation/reconciliation-evidence-unsupported-adjustments-review.html)
 - [Reproducible Node tests](accounting-ai-evaluation/reconciliation-evidence-review.test.mjs)
 - [Lilly validation approach](https://lillyfinancial.net/ai-accounting-validation/)
+
+
+## Financial statement integrity and cross-statement tie-out
+
+Synthetic sales demonstration / personal technical portfolio derivative of a private operational workpaper. 57 independent mapped USD inputs, 38 selected arithmetic checks and six fictional scenarios distinguish equation agreement from trial balance mapping, income, equity, PPE, debt and cash-flow inconsistencies. Offsetting errors and missing inputs are explicitly tested. Editable fictional inputs, exception review and local JSON snapshot export; no client data, live AI, posting or independent assurance. The blank operational master is kept private.
+
+- [Standalone HTML source (download and open locally)](accounting-ai-evaluation/financial-statement-integrity-tie-out-demo.html)
+- [Reproducible Node tests](accounting-ai-evaluation/financial-statement-tie-out.test.mjs)
+- [Lilly validation approach](https://lillyfinancial.net/ai-accounting-validation/)
