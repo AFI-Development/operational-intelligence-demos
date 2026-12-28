@@ -174,3 +174,12 @@ Synthetic sales demonstration / personal technical portfolio derivative of a pri
 - [Standalone HTML source (download and open locally)](accounting-ai-evaluation/financial-statement-integrity-tie-out-demo.html)
 - [Reproducible Node tests](accounting-ai-evaluation/financial-statement-tie-out.test.mjs)
 - [Lilly validation approach](https://lillyfinancial.net/ai-accounting-validation/)
+
+
+## AI bookkeeping exception triage
+
+Synthetic sales demonstration / personal technical portfolio derivative of a private monthly operational workpaper. Twelve fictional findings drawn from prior transaction-intent, reconciliation, financial-statement tie-out fixtures and additional mock bookkeeping observations. Manual source references, duplicate prevention, deterministic priority and due-date queue, evidence requests, assigned ownership, proposed correction/no-change, distinct recorded plan reviewer and retester, failed retest/reopen, documented close-readiness gate and local JSON snapshot replay. No actual AI output, client data, automatic posting, payment, authenticated approval or independent assurance. The public demo uses fabricated evidence; the blank master is kept private.
+
+- [Standalone HTML source (download and open locally)](accounting-ai-evaluation/ai-bookkeeping-exception-triage-demo.html)
+- [Reproducible Node tests](accounting-ai-evaluation/bookkeeping-exception-triage.test.mjs)
+- [Lilly validation approach](https://lillyfinancial.net/ai-accounting-validation/)
