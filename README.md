@@ -210,3 +210,12 @@ Executable fictional technical portfolio / sales demonstration and private test-
 - [Standalone HTML source (download and open locally)](accounting-ai-evaluation/accounting-automation-workflow-regression-testing-demo.html)
 - [Reproducible Node tests](accounting-ai-evaluation/accounting-automation-regression.test.mjs)
 - [Lilly validation approach](https://lillyfinancial.net/ai-accounting-validation/)
+
+
+## Accounting AI governance and human oversight
+
+Fictional use-case register and human decision-authority matrix with twelve demonstration records, scoped risk tiers, evidence requirements, a separate named reviewer, version-bound and expiring approval, incident suspension, independent recovery review and fresh control assessment. Scope or evidence edits invalidate approval. Prohibits autonomous posting, money movement, certification, production changes and restricted data in this workpaper workflow. The readiness label concerns recorded supervised scope only; names and references are not authenticated, and the workpaper does not run an AI model, connect to accounting systems, enforce real permissions or authorize an engagement.
+
+- [Standalone HTML source (download and open locally)](accounting-ai-evaluation/accounting-ai-governance-human-oversight-demo.html)
+- [Reproducible Node tests](accounting-ai-evaluation/accounting-ai-governance.test.mjs)
+- [Lilly validation approach](https://lillyfinancial.net/ai-accounting-validation/)
