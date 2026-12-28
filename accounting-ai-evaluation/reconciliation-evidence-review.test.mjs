@@ -1,0 +1,22 @@
+import {readFileSync} from 'node:fs';
+import {strict as a} from 'node:assert';
+import vm from 'node:vm';
+const file=process.argv[2]||new URL('./reconciliation-evidence-unsupported-adjustments-review.html',import.meta.url);
+const html=readFileSync(file,'utf8');
+const ctx=vm.createContext({Intl});
+vm.runInContext(html.match(/<script>([\s\S]*?)<\/script>/)[1]+';globalThis.api={CASES,OPTIONS,bridge,grossUnsupported,totals,makeCsv,csvCell}',ctx);
+const {CASES,OPTIONS,bridge,grossUnsupported,totals,makeCsv,csvCell}=ctx.api;
+const arr=x=>JSON.parse(JSON.stringify(x));
+a.equal(CASES.length,8);a.equal(new Set(CASES.map(c=>c.id)).size,8);
+a.equal(new Set(CASES.flatMap(c=>c.evidence.map(e=>e[0]))).size,24);
+for (const c of CASES){a.ok(OPTIONS[c.expected]);a.equal(c.evidence.length,3);a.ok(c.retest);for(const i of c.items){a.ok(['Bank','Book'].includes(i.side));a.ok(Number.isSafeInteger(i.amount));}}
+a.deepEqual(arr(CASES.map(c=>bridge(c).residual)),[0,0,0,0,0,0,500,0]);
+a.deepEqual(arr(CASES.map(c=>bridge(c,true).residual)),[0,750,0,0,2500,-800,500,0]);
+a.deepEqual(arr(CASES.map(grossUnsupported)),[0,750,0,0,2500,800,0,2400]);
+a.deepEqual(arr(totals(CASES,{})),{count:8,zeros:7,reviewed:0,unresolved:0,matches:0});
+const records=Object.fromEntries(CASES.map(c=>[c.id,{choice:c.expected,evidence:c.evidence.map(e=>e[0]),note:'=1+1'}]));
+a.deepEqual(arr(totals(CASES,records)),{count:8,zeros:7,reviewed:8,unresolved:6,matches:8});
+a.equal(makeCsv(CASES,records).split('\r\n').length,9);
+a.ok(makeCsv(CASES,records).includes('"\'=1+1"'));
+a.equal(csvCell('x"y'),'"x""y"');a.equal(csvCell('  +1'),'"\'  +1"');
+console.log('PASS: 8 fixtures / 24 unique evidence IDs; both bridge calculations and signed residuals; unsupported gross; disposition totals; CSV safety.');
