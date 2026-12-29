@@ -259,3 +259,10 @@ Fictional three-department, two-shared-service-pool, six-job-line management cos
 
 - [Standalone HTML source (download and open locally)](manufacturing-accounting/manufacturing-overhead-allocation-absorption-demo.html)
 - [Reproducible Node tests (optional blank master path for private-mode check)](manufacturing-accounting/manufacturing-overhead-allocation-absorption.test.mjs)
+
+## Inventory valuation and working capital optimization
+
+Fictional, offline inventory carrying-value and operational planning workpaper for owned usable raw materials and finished goods. Separate independent accounting and operational evidence gates, class-level GL tie-outs, inventory days proxy, ageing, steady-demand reorder/MOQ scenarios and bounded indicative cash recovery. Reported balances, modeled valuation reductions and potential proceeds are distinct. No accounting entry, purchasing or disposal authority; no client data or actual outcomes.
+
+- [Standalone HTML source (download and open locally)](manufacturing-accounting/inventory-valuation-working-capital-optimization-demo.html)
+- [Reproducible Node regression tests](manufacturing-accounting/inventory-valuation-working-capital.test.mjs)
