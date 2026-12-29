@@ -301,3 +301,10 @@ Fictional offline single-policy and audit-invoice reconciliation. Five signed au
 
 - [Standalone fictional HTML source](insurance-premium-audit-readiness/premium-reconciliation-discrepancy-analysis-demo.html)
 - [Reproducible Node regression and DOM smoke tests](insurance-premium-audit-readiness/premium-reconciliation-discrepancy-analysis.test.mjs)
+
+## Payroll-to-general-ledger reconciliation (EX-47)
+
+Fictional offline ordinary cash-pay payroll accrual and separate net-pay settlement workpaper. Seven account allocations, $52,000 gross earnings, $40,000 net pay, $56,000 each GL debit and credit activity, 20 financial controls tying, yet two offsetting $100 posting discrepancies remain held ($200 absolute discrepancy). $39,500 separately evidenced net-pay settlement with $500 documented outstanding at cutoff; no other liability remittances included. Exact cents, signed reversals, independent report and posting controls, distinct source and local management review gates, edit invalidation, same-mode JSON snapshots. No payroll execution, classification, filing, posting, fund movement or assurance. Historical liabilities and migration are separate exhibits.
+
+- [Standalone fictional HTML source](payroll-accounting-reconciliation/payroll-to-general-ledger-reconciliation-demo.html)
+- [Reproducible Node regression and DOM smoke tests](payroll-accounting-reconciliation/payroll-to-general-ledger-reconciliation.test.mjs)
