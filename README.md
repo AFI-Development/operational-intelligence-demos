@@ -336,3 +336,10 @@ Fictional offline historical recovery workpaper: six declared ledger accounts ac
 
 - [Standalone fictional HTML source](financial-remediation-recovery/historical-ledger-reconstruction-opening-balance-recovery-demo.html)
 - [Reproducible Node regression and simulated DOM tests](financial-remediation-recovery/historical-ledger-reconstruction-opening-balance-recovery.test.mjs)
+
+## Financial remediation project management dashboard (EX-52)
+
+Fictional offline eight-item remediation project covering scope, evidence recovery, ledger reconstruction, validation and management handoff. Two reviewed complete, one reviewed noncritical deferral, three held/blocked, one overdue and one critical outstanding. Unique declared scope, prioritized queue, workstream progress, owner and target dates, dependency cycle and prerequisite checks, source/evidence references, independent chronological reviews, no critical deferral and no deferral satisfying a prerequisite. Separate management planning handoff, review invalidation on dataset edits and same-mode restore. Counts overlap and do not represent financial risk or recovery percentage. Not assurance, forensic findings, live posting, payment or recovery certification.
+
+- [Standalone fictional HTML source](financial-remediation-recovery/financial-remediation-project-management-dashboard-demo.html)
+- [Reproducible Node regression and simulated DOM tests](financial-remediation-recovery/financial-remediation-project-management-dashboard.test.mjs)
