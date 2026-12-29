@@ -251,3 +251,11 @@ Fictional ten-job manufacturing close and WIP roll-forward, including the EX-38 
 
 - [Standalone HTML source (download and open locally)](manufacturing-accounting/work-in-process-job-cost-reconciliation-demo.html)
 - [Reproducible Node tests (optional blank master path for private-mode check)](manufacturing-accounting/wip-job-cost-reconciliation.test.mjs)
+
+
+## Manufacturing overhead allocation and absorption
+
+Fictional three-department, two-shared-service-pool, six-job-line management costing demonstration. Direct redistribution by separately evidenced budget/actual service driver shares, independent source cost mapping, planned activity variable rate and normal-capacity fixed rate, exact rational allocation and rates, half-up cent application per job, independent driver and recorded cost tie-outs, actual-to-applied spending/volume/rounding bridge, capacity and idle evidence review and aggregate GL controls. Two offsetting job application errors hold the facility despite aggregate GL agreement. Distinct from EX-38/39 data; connects conceptually to standard/job costing without claiming actual policy, inventory valuation, postings or authenticated approval.
+
+- [Standalone HTML source (download and open locally)](manufacturing-accounting/manufacturing-overhead-allocation-absorption-demo.html)
+- [Reproducible Node tests (optional blank master path for private-mode check)](manufacturing-accounting/manufacturing-overhead-allocation-absorption.test.mjs)
