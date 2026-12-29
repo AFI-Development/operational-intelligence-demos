@@ -392,3 +392,10 @@ Fictional offline accounting-coordination dashboard, first in the Business Disso
 
 - [Standalone fictional HTML source](business-dissolution-wind-down/business-dissolution-jurisdictional-requirements-dashboard-demo.html)
 - [Reproducible Node regression and simulated DOM tests](business-dissolution-wind-down/business-dissolution-jurisdictional-requirements-dashboard.test.mjs)
+
+## Financial wind-down and liability settlement reconciliation (EX-60)
+
+Fictional offline bookkeeping workpaper, second in Business Dissolution & Financial Wind-Down. Scoped credit-positive liability register and one reconciled USD cash account; independent opening/closing liability GL, cash GL and bank controls, declared populations, exact-cent accruals, cash payments, documented noncash reductions and signed adjustments. One-to-one independent bank payment matching, non-liability cash activity, unique evidence locators, separate review layers and two handoff gates: scoped reconciliation and documentary zero-balance candidate. Synthetic four liabilities, six book movements, six bank lines; $27,000 opening liabilities, $500 newly recognized, $20,000 matched payments, $2,000 documented noncash reduction, $5,500 expected and recorded closing. Individual +$100/−$100 residuals ($200 gross, not loss) hold reconciliation despite aggregate tie. Bank opening $30,000, net activity −$15,000 and closing $15,000 tie; two open or unconfirmed liability outcomes plus separate unresolved claims screening hold the close candidate. No legal settlement, tax, creditor priority, solvency determination, posting, payment, distribution or fund custody. Model and simulated DOM tests; native rendering, print and file interactions not independently verified.
+
+- [Standalone fictional HTML source](business-dissolution-wind-down/financial-wind-down-liability-settlement-reconciliation-demo.html)
+- [Reproducible Node regression and simulated DOM tests](business-dissolution-wind-down/financial-wind-down-liability-settlement-reconciliation.test.mjs)
