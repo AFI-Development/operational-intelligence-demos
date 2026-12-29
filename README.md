@@ -378,3 +378,10 @@ Fictional offline accounting launch-readiness workpaper. Declared task inventory
 
 - [Standalone fictional HTML source](business-formation-ownership-transition/new-business-financial-operational-readiness-dashboard-demo.html)
 - [Reproducible Node regression and simulated DOM tests](business-formation-ownership-transition/new-business-financial-operational-readiness-dashboard.test.mjs)
+
+## Ownership transition and capital account reconciliation (EX-58)
+
+Fictional offline management-use book-equity reconciliation, completing the EX-57–58 Business Formation and Ownership Transition Accounting family. One defined ownership class/rights basis, declared owner and movement populations, independent opening and closing GL controls, separate documented ownership shares and exact-cent account roll-forwards. Contributions, distributions, signed documented allocations/adjustments and single balanced book-equity transfers; no inferred allocation from share percentages or purchase consideration. Distinct source/authorization locators, effective dates, independent movement and owner reviews, gross absolute owner-level residuals and management acknowledgement gate. Fictional three owners, five reviewed movements, one independently reviewed owner; $50,000 opening equity and $59,000 expected and recorded closing equity, with +$200/−$200 owner residuals ($400 gross, not loss) holding handoff despite aggregate tie. No legal ownership, valuation, tax basis, allocation-method, assurance, filing, posting, payment or funds custody determination. Model and simulated DOM regression tests; native rendering and file interactions not independently verified.
+
+- [Standalone fictional HTML source](business-formation-ownership-transition/ownership-transition-capital-account-reconciliation-demo.html)
+- [Reproducible Node regression and simulated DOM tests](business-formation-ownership-transition/ownership-transition-capital-account-reconciliation.test.mjs)
