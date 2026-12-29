@@ -371,3 +371,10 @@ Fictional offline internal report completing the EX-53–56 Financial Integrity 
 
 - [Standalone fictional HTML source](financial-integrity-transaction-reconstruction/financial-integrity-findings-professional-referral-report-demo.html)
 - [Reproducible Node regression and simulated DOM tests](financial-integrity-transaction-reconstruction/financial-integrity-findings-professional-referral-report.test.mjs)
+
+## New business financial and operational readiness dashboard (EX-57)
+
+Fictional offline accounting launch-readiness workpaper. Declared task inventory, eight workstreams, adaptable twelve-task starter checklist, scoped required/follow-up classifications, owners, due dates, evidence references and prerequisites. Missing, duplicate and circular dependency checks; independent task disposition separate from prepared status, including reviewed scope exclusions and open actions/referrals. Exact-cent aggregate cash-planning snapshot with explicit unknown/zero, assumptions, defined horizon, management-selected buffer and linked required independent cash-plan review task. Management acknowledgement requires valid scope, complete independent dispositions, all required tasks ready and no in-scope cash shortfall; non-required reviewed open actions remain open. Fictional case: 12 tasks, 8 reviewed, 6 ready or scope-excluded, 5 required held, 2 overdue, 1 proposed referral. Projected ending cash $3,500 versus illustrative $5,000 buffer, $1,500 shortfall. No legal or tax determination, actual funding assurance, authority to operate, filing, posting, payment, fund custody or referral transmission. Model and simulated DOM tests; native browser layout/export/print not verified locally (Chromium binary unavailable).
+
+- [Standalone fictional HTML source](business-formation-ownership-transition/new-business-financial-operational-readiness-dashboard-demo.html)
+- [Reproducible Node regression and simulated DOM tests](business-formation-ownership-transition/new-business-financial-operational-readiness-dashboard.test.mjs)
