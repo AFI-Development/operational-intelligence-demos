@@ -1,0 +1,35 @@
+import assert from "node:assert/strict";import fs from "node:fs";import vm from "node:vm";import {fileURLToPath} from "node:url";
+const path=process.argv[2]||fileURLToPath(new URL("./financial-records-integrity-remediation-diagnostic-demo.html",import.meta.url)),html=fs.readFileSync(path,"utf8"),scripts=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(x=>x[1]),mod={exports:{}};
+vm.runInNewContext(scripts[0],{module:mod});const m=mod.exports,s=()=>m.sample(),a=x=>m.assess(x);let n=0;function t(label,fn){fn();console.log("PASS "+(++n)+" "+label)}
+t("fictional baseline observations",()=>{let z=a(s());assert.equal(z.counts.Discrepancy,2);assert.equal(z.counts["Evidence gap"],2);assert.equal(z.counts["Not tested"],1);assert.equal(z.counts.Agrees,2);assert.equal(z.counts["Not applicable"],1);assert.equal(z.reviewed,4);assert.equal(z.urgent,2);assert(!z.eligible)});
+t("signed differences not pooled",()=>{let z=a(s());assert.equal(z.rows[0].amount,120000);assert.equal(z.rows[3].amount,-20000);assert.equal(z.rows[2].amount,null);assert(!Object.hasOwn(z,"total"))});
+t("blank workpaper has no false handoff",()=>{let z=a(m.blank("private"));assert(z.issues.length);assert(!z.eligible)});
+t("exact signed cents, reject malformed",()=>{assert.equal(m.cents("-0.01"),-1);assert.equal(m.cents("0.10")+m.cents("0.20"),30);for(let x of ["","1e3","1.001","1,000","$1","NaN"])assert.equal(m.cents(x),null)});
+t("unknown reference amount cannot pass",()=>{let x=s();x.rows[0].reference="";assert.equal(a(x).rows[0].amount,null);assert(a(x).rows[0].problems.length)});
+t("quantitative assessment inconsistent with difference",()=>{let x=s();x.rows[0].outcome="Agrees";assert(a(x).rows[0].problems.some(p=>p.includes("conflicts")))});
+t("zero delta cannot be discrepancy",()=>{let x=s();x.rows[0].reference=x.rows[0].recorded;assert(a(x).rows[0].problems.some(p=>p.includes("conflicts")))});
+t("same evidence reference rejected",()=>{let x=s();x.rows[0].sourceRef=x.rows[0].recordRef.toUpperCase();assert(a(x).rows[0].problems.some(p=>p.includes("independent")))});
+t("missing N/A basis rejected",()=>{let x=s();x.rows[5].basis="";assert(!a(x).rows[5].reviewed)});
+t("missing evidence request reference rejected",()=>{let x=s();x.rows[2].recordRef="";assert(a(x).rows[2].problems.some(p=>p.includes("request")))});
+t("evidence gap cannot carry unsupported dollar values",()=>{let x=s();x.rows[2].recorded="100";assert(a(x).rows[2].problems.some(p=>p.includes("Remove amounts")))});
+t("qualitative discrepancy with independent references",()=>{let x=s();Object.assign(x.rows[7],{outcome:"Discrepancy",owner:"Lead",action:"Review signoff",due:"2026-12-29"});assert.equal(a(x).rows[7].problems.length,0);assert.equal(a(x).rows[7].amount,null)});
+t("missing action owner blocks review",()=>{let x=s();x.rows[0].owner="";assert(!a(x).rows[0].reviewed);assert(!m.review(x,0,"Reviewer","2026-12-15"))});
+t("invalid date rejects action",()=>{let x=s();x.rows[0].due="2026-02-31";assert(a(x).rows[0].problems.some(p=>p.includes("target date")))});
+t("overdue target urgent",()=>{let x=s();x.rows[2].due="2026-12-01";assert.equal(a(x).rows[2].priority,"Urgent")});
+t("seven-day cutoff and eight-day planned",()=>{let x=s();x.rows[3].due="2026-12-22";assert.equal(a(x).rows[3].priority,"Urgent");x.rows[3].due="2026-12-23";assert.equal(a(x).rows[3].priority,"Planned")});
+t("declared duplicate rejected case-insensitive",()=>{let x=s();x.scope.population+=",c01";assert(a(x).issues.some(p=>p.includes("Duplicate declared")))});
+t("missing/out-of-scope check rejected",()=>{let x=s();x.rows[0].id="C99";assert(a(x).issues.some(p=>p.includes("Missing declared")));assert(a(x).issues.some(p=>p.includes("Out-of-scope")))});
+t("duplicate check rejected",()=>{let x=s();x.rows[1].id=" c01 ";assert(a(x).issues.some(p=>p.includes("Duplicate check")));assert(!a(x).rows[0].reviewed)});
+t("preparer cannot review",()=>{let x=s();assert(!m.review(x,0," DEMO PREPARER ","2026-12-15"))});
+t("review date before diagnostic rejected",()=>{assert(!m.review(s(),0,"Independent","2026-12-14"))});
+t("not tested cannot be marked reviewed",()=>{assert(!m.review(s(),6,"Independent","2026-12-15"))});
+function ready(){let x=s();Object.assign(x.rows[6],{outcome:"Evidence gap",recordRef:"DEMO prior close evidence request"});for(let i=0;i<x.rows.length;i++)assert(m.review(x,i,"Independent reviewer","2026-12-16"));return x}
+t("reviewed open gaps eligible for planning only",()=>{let x=ready();assert(a(x).eligible);assert(a(x).rows.some(y=>y.unresolved));assert(!a(x).handed)});
+t("distinct management reviewer required",()=>{let x=ready();assert(!m.handoff(x,"Independent reviewer","2026-12-16"));assert(!m.handoff(x,"Demo preparer","2026-12-16"));assert(!m.handoff(x,"Manager","2026-12-15"));assert(m.handoff(x,"Manager","2026-12-16"));assert(a(x).handed);assert(a(x).rows.some(y=>y.unresolved))});
+t("edits invalidate reviews and handoff",()=>{let x=ready();m.handoff(x,"Manager","2026-12-16");m.invalidate(x);assert.equal(a(x).reviewed,0);assert(!a(x).handed)});
+t("restore is same mode and clears reviews",()=>{let x=ready();m.handoff(x,"Manager","2026-12-16");let y=m.restore(JSON.stringify(x),"demo");assert.equal(a(y).reviewed,0);assert(!a(y).handed);assert.throws(()=>m.restore(JSON.stringify(x),"private"))});
+t("malformed snapshots rejected",()=>{let x=s();x.rows[1].blocker="false";assert.throws(()=>m.restore(x,"demo"));assert.throws(()=>m.restore({},"demo"))});
+t("summary preserves open items and signed differences",()=>{let str=m.summary(s());assert(str.includes("$1,200.00"));assert(str.includes("-$200.00"));assert(str.includes("No pooled discrepancy total"));assert(str.includes("Not ready"))});
+t("simulated DOM renders and edit invalidates reviews",()=>{let elements=new Map,listeners={};let get=id=>{if(!elements.has(id))elements.set(id,{textContent:"",innerHTML:"",value:"",disabled:false,dataset:{}});return elements.get(id)};let context={document:{getElementById:get,addEventListener:(k,f)=>listeners[k]=f},confirm:()=>true};vm.createContext(context);vm.runInContext(scripts[0],context);vm.runInContext(scripts[1],context);assert.equal(get("discrepancies").textContent,2);assert.equal(get("reviewed").textContent,"4 / 8");assert(get("tableBody").innerHTML.includes("$1,200.00"));assert(get("approvePackage").disabled);listeners.change({target:{dataset:{group:"scope",index:"0",key:"entity"},value:"<script>bad"}});assert.equal(get("reviewed").textContent,"0 / 8");assert(get("summaryText").textContent.includes("<script>bad"))});
+if(process.argv[3])t("private master starts blank with no active example",()=>{let h=fs.readFileSync(process.argv[3],"utf8");assert(h.includes('const MODE="private"'));assert(h.includes('s=MODE==="demo"?M.sample():M.blank("private")'));assert(h.includes("Private local workpaper"))});
+console.log(n+" checks passed.");
