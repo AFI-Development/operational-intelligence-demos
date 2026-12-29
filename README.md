@@ -385,3 +385,10 @@ Fictional offline management-use book-equity reconciliation, completing the EX-5
 
 - [Standalone fictional HTML source](business-formation-ownership-transition/ownership-transition-capital-account-reconciliation-demo.html)
 - [Reproducible Node regression and simulated DOM tests](business-formation-ownership-transition/ownership-transition-capital-account-reconciliation.test.mjs)
+
+## Business dissolution and jurisdictional requirements (EX-59)
+
+Fictional offline accounting-coordination dashboard, first in the Business Dissolution & Financial Wind-Down family. Fourteen NJ and US federal starter research checkpoints with explicit entity/jurisdiction inventory, case-specific applicability and authority references, source-check dates, documentary evidence, independent reviews, prerequisite graph, overdue follow-ups, referral holds and a documentary-only handoff gate. Additional jurisdiction checkpoints supported; no filing requirements or deadlines inferred. Fictional Maple Bench LLC: eight of fourteen documentary checkpoints cleared (including one reviewed exclusion), six held, three overdue follow-ups, one open professional referral; handoff held. Official NJ and IRS research links reviewed 29 December 2026. No legal closure, tax advice, compliance certification, creditor priority, insolvency decision, filing, payments or funds custody. Model/simulated DOM checks; native browser layout, printing and file interactions not independently verified.
+
+- [Standalone fictional HTML source](business-dissolution-wind-down/business-dissolution-jurisdictional-requirements-dashboard-demo.html)
+- [Reproducible Node regression and simulated DOM tests](business-dissolution-wind-down/business-dissolution-jurisdictional-requirements-dashboard.test.mjs)
