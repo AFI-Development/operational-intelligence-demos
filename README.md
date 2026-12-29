@@ -399,3 +399,10 @@ Fictional offline bookkeeping workpaper, second in Business Dissolution & Financ
 
 - [Standalone fictional HTML source](business-dissolution-wind-down/financial-wind-down-liability-settlement-reconciliation-demo.html)
 - [Reproducible Node regression and simulated DOM tests](business-dissolution-wind-down/financial-wind-down-liability-settlement-reconciliation.test.mjs)
+
+## Final accounting close and records retention package (EX-61)
+
+Fictional offline management-use close package, completing Business Dissolution & Financial Wind-Down. Independently declared post-closing trial balance and final schedule, separate debit/credit totals, account-level exact-cent differences, eight fixed close checkpoints, ten starter record categories and additional scoped record sets; positive inventory/archived counts, externally supplied archive manifest/readback and custody/access evidence, case-specific retention instructions, review dates and preservation holds. No actual files are read, hashed, copied, verified or deleted. Fictional Juniper Studio LLC (separate example from EX-59/60): $17,000 debits and credits on both schedules, offsetting $100 account residuals ($200 gross), six of eight close checkpoints and seven of ten record checkpoints reviewed (one exclusion), one documented preserved active hold, both gates held. Separate management acknowledgement requires both gates and independent reviewer. No legal closure, tax preparation, assurance, destruction authorization, settlement, payment or custody. Model and simulated DOM tests; native rendering/printing/file interactions not independently verified.
+
+- [Standalone fictional HTML source](business-dissolution-wind-down/final-accounting-close-records-retention-package-demo.html)
+- [Reproducible Node regression and simulated DOM tests](business-dissolution-wind-down/final-accounting-close-records-retention-package.test.mjs)
