@@ -350,3 +350,10 @@ Fictional offline USD cash reconstruction for one bank account and defined perio
 
 - [Standalone fictional HTML source](financial-integrity-transaction-reconstruction/financial-transaction-reconstruction-evidence-correlation-demo.html)
 - [Reproducible Node regression and simulated DOM tests](financial-integrity-transaction-reconstruction/financial-transaction-reconstruction-evidence-correlation.test.mjs)
+
+## Financial anomaly and irregularity analysis (EX-54)
+
+Fictional offline accounting screening workpaper for one declared USD cash transaction population. Independent gross cash controls, exact signed cents, configurable individual amount and same-day same-party/direction subthreshold group limits, direction-specific prior-period historical medians with minimum comparison counts and distinct source references, repeated document/party/amount candidates, missing support/authorization/purpose, and missing/invalid comparisons. Ten movements, both gross controls agree, 14 overlapping rule observations across nine affected movements; gross affected volume $9,050, not a loss or finding. Three independent dispositions recorded (one no-signal, one explained with evidence and one open remediation action), seven pending; management handoff blocked. A separate management packet may carry documented unresolved actions/referrals after complete independent review, but never clears them. Dataset edits and same-mode JSON restore clear reviews. Configured signals are prompts for factual human review, not proof of fraud, intent, accuracy, statistical significance or assurance.
+
+- [Standalone fictional HTML source](financial-integrity-transaction-reconstruction/financial-anomaly-irregularity-analysis-demo.html)
+- [Reproducible Node regression and simulated DOM tests](financial-integrity-transaction-reconstruction/financial-anomaly-irregularity-analysis.test.mjs)
