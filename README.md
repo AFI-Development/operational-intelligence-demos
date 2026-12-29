@@ -343,3 +343,10 @@ Fictional offline eight-item remediation project covering scope, evidence recove
 
 - [Standalone fictional HTML source](financial-remediation-recovery/financial-remediation-project-management-dashboard-demo.html)
 - [Reproducible Node regression and simulated DOM tests](financial-remediation-recovery/financial-remediation-project-management-dashboard.test.mjs)
+
+## Financial transaction reconstruction and evidence correlation (EX-53)
+
+Fictional offline USD cash reconstruction for one bank account and defined period. Independent declared bank movement and ledger cash-segment populations, signed exact-cent movement controls, statement roll-forward, independent gross inflow/outflow controls, one-to-many bank-to-ledger trace, separately evidenced cash amounts, unique support allocation segments, date/cutoff rationale, and documented authorized accounting-intent confirmation. All seven aggregate controls agree in the synthetic case, but offsetting -$50 and +$50 movement residuals, unconfirmed deposit purpose and unmapped bank/ledger records remain. Six movements, seven ledger segments, two independently reviewed, four held, one unmapped ledger segment; management handoff blocked. Explicit human evidence review and separate management handoff, review invalidation on edits and same-mode restore. No forensic or fraud conclusion, assurance, certification, posting or payment. Human verification of source authenticity, population completeness, allocations and accounting intent is essential.
+
+- [Standalone fictional HTML source](financial-integrity-transaction-reconstruction/financial-transaction-reconstruction-evidence-correlation-demo.html)
+- [Reproducible Node regression and simulated DOM tests](financial-integrity-transaction-reconstruction/financial-transaction-reconstruction-evidence-correlation.test.mjs)
