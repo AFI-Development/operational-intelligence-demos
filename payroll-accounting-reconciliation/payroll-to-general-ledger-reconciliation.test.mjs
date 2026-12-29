@@ -1,0 +1,40 @@
+import assert from "node:assert/strict";import fs from "node:fs";import vm from "node:vm";import {fileURLToPath} from "node:url";
+const path=process.argv[2]||fileURLToPath(new URL("./payroll-to-general-ledger-reconciliation-demo.html",import.meta.url)),html=fs.readFileSync(path,"utf8"),mod={exports:{}};
+vm.runInNewContext(html.match(/<script>\s*([\s\S]*?)<\/script>/)[1],{module:mod,Intl,Date,JSON,Object,Number,String,Math,Set});const m=mod.exports,s=()=>m.sample(),t=x=>m.totals(x);let n=0;
+function test(name,fn){fn();console.log("PASS "+ ++n+" "+name)}
+test("exact sample totals",()=>{let a=t(s());assert.equal(a.natural.gross,5200000);assert.equal(a.natural.net,4000000);assert.equal(a.debit,5600000);assert.equal(a.credit,5600000);assert.equal(a.net,0);assert.equal(a.absolute,20000)});
+test("all 20 independent control residuals zero",()=>{let a=t(s());assert.equal(a.controls.length,20);assert(a.controls.every(c=>c.residual===0))});
+test("offsetting mapping differences held",()=>{let a=t(s());assert.equal(a.rows[0].d,10000);assert.equal(a.rows[1].d,-10000);assert.equal(a.counts.Held,2);assert.equal(a.counts.Pending,1);assert.equal(a.counts.Reviewed,4);assert(!a.ready)});
+test("bank settlement distinct from accrual",()=>{let x=s();x.scope.bankPaid="39000";let a=t(x);assert.equal(a.debit,5600000);assert.equal(a.controls.at(-2).residual,50000);assert.equal(a.controls.at(-1).residual,50000)});
+test("signed GL settlement mismatch",()=>{let x=s();x.scope.settlementGL="-39500";assert.equal(t(x).controls.at(-1).residual,-7900000)});
+test("outstanding timing requires evidence",()=>{let x=s();x.scope.outstandingRef="";assert(t(x).issues.some(v=>v.includes("bridge")));assert(!t(x).ready)});
+test("over-settlement cannot pass as outstanding",()=>{let x=s();x.scope.outstanding="-500";assert(t(x).issues.some(v=>v.includes("same-direction")))});
+test("outstanding cannot exceed run net",()=>{let x=s();x.scope.outstanding="41000";assert(t(x).issues.some(v=>v.includes("same-direction")))});
+test("gross less deductions, withholding tie to net",()=>{let x=s();x.scope.withholding="9100";assert.equal(t(x).controls[0].residual,-10000)});
+test("employer expense and liability independent",()=>{let x=s();x.scope.employerLiability="4100";assert.equal(t(x).controls[1].residual,-10000)});
+test("independent GL debit total mismatch",()=>{let x=s();x.scope.glDebit="55000";assert.equal(t(x).controls.find(c=>c.label.startsWith("GL debit activity")).residual,100000)});
+test("missing group is unknown even with zero target",()=>{let x=s();x.rows=x.rows.filter(r=>r.group!=="deductions");x.scope.deductions="0";assert.equal(t(x).controls.find(c=>c.label==="Employee deductions liabilities · mapped payroll").residual,null)});
+test("unknown is never zero",()=>{let x=s();x.rows[0].expected="";assert.equal(t(x).absolute,null);assert.equal(t(x).net,null);assert(!t(x).ready)});
+test("exact cents and malformed input",()=>{assert.equal(m.cents("-0.01"),-1);assert.equal(m.cents("0.10")+m.cents("0.20"),30);for(let v of ["1.001","1e3","NaN","","$1","1,000"])assert.equal(m.cents(v),null)});
+test("reject negative debit or credit activity",()=>{let x=s();x.rows[0].debit="-1";assert(t(x).rows[0].issues.some(v=>v.includes("nonnegative")))});
+test("credit reversal supported without loss of gross activity",()=>{let x=s();x.rows[0].debit="45200";x.rows[0].credit="200";assert.equal(t(x).rows[0].gl,4500000);assert.equal(t(x).rows[0].d,0);assert.equal(t(x).debit,5610000);assert.equal(t(x).credit,5620000)});
+test("full reversal preserves signs and zero controls",()=>{let x=s();x.rows.forEach(r=>{[r.debit,r.credit]=[r.credit,r.debit];r.expected=String(-Number(r.expected))});for(let k of [...m.groups.map(g=>g[0]),"bankPaid","settlementGL","outstanding"])x.scope[k]=String(-Number(x.scope[k]));let a=t(x);assert.equal(a.natural.net,-4000000);assert.equal(a.settlement,-3950000);assert(a.controls.every(c=>c.residual===0));assert.equal(a.absolute,20000)});
+test("duplicate allocation IDs case-insensitive",()=>{let x=s();x.rows[1].id="p-01";assert(t(x).rows[0].issues.some(v=>v.includes("duplicate")))});
+test("missing row evidence",()=>{let x=s();x.rows[2].glRef="";assert.equal(t(x).rows[2].stage,"Held")});
+test("separate sources for controls",()=>{let x=s();x.scope.glRef=x.scope.payrollRef;assert(t(x).issues.some(v=>v.includes("separate")))});
+test("invalid dates & missing completion",()=>{let x=s();x.scope.end="2026-02-30";x.scope.complete=false;assert(t(x).issues.length>=2)});
+test("nonzero discrepancies cannot be reviewed",()=>{let x=s();x.rows[0].action="Accepted";assert(!m.reviewRow(x,0,"Reviewer","2026-12-19"))});
+test("row reviewer distinct from preparer and dated after cutoff",()=>{let x=s();assert(!m.reviewRow(x,4," alex example ","2026-12-19"));assert(!m.reviewRow(x,4,"Reviewer","2026-12-16"));assert(!m.reviewRow(x,4,"Reviewer","2026-12-22"));assert(m.reviewRow(x,4,"Reviewer","2026-12-19"))});
+test("scope changes invalidate reviews",()=>{let x=s();m.change(x,"scope",0,"mappingRef","Revised");assert.equal(t(x).counts.Reviewed,0)});
+test("row changes invalidate affected review",()=>{let x=s();m.change(x,"rows",2,"description","Revised");assert.equal(t(x).counts.Reviewed,3)});
+test("snapshot edit invalidates binding",()=>{let x=s();x.rows[2].description="Revised";assert.equal(t(x).rows[2].stage,"Pending")});
+test("duplicate key edits invalidate all reviews",()=>{let x=s();m.change(x,"rows",1,"id","P-11");assert.equal(t(x).counts.Reviewed,0)});
+test("mode and structure validation",()=>{let x=JSON.parse(JSON.stringify(s()));assert(m.validate(x,"demo"));assert(!m.validate(x,"private"));x.rows[0].review={by:"x"};assert(!m.validate(x,"demo"))});
+test("private blank cannot appear reviewed",()=>{let x=m.blank("private");assert(m.validate(x,"private"));assert.equal(t(x).absolute,null);assert(!t(x).ready)});
+function cleared(){let x=s();x.rows[0].debit="45000";x.rows[1].debit="7000";for(let i=0;i<x.rows.length;i++)assert(m.reviewRow(x,i,"Independent reviewer","2026-12-19"));return x}
+test("corrected evidence can hand off; independent manager",()=>{let x=cleared();assert(t(x).ready);assert.equal(t(x).absolute,0);assert(!m.reviewPackage(x,"Independent reviewer","2026-12-20"));assert(!m.reviewPackage(x,"Manager","2026-12-18"));assert(m.reviewPackage(x,"Manager","2026-12-20"));assert(t(x).approved);m.change(x,"rows",1,"description","Revised");assert(!t(x).approved)});
+test("GL mismatch blocks handoff even if all lines reviewed",()=>{let x=cleared();m.change(x,"scope",0,"glDebit","56001");for(let i=0;i<x.rows.length;i++)assert(m.reviewRow(x,i,"Independent reviewer","2026-12-19"));assert.equal(t(x).counts.Reviewed,7);assert(!t(x).ready)});
+function dom(source,mode){let items=new Map(),handlers={};const element=id=>{if(!items.has(id))items.set(id,{id,textContent:"",innerHTML:"",value:"",className:"",click(){},lastElementChild:{open:false}});return items.get(id)};const context=vm.createContext({document:{getElementById:element,addEventListener:(k,f)=>handlers[k]=f},Intl,Date,JSON,Object,Number,String,Math,Set,confirm:()=>true,window:{print(){}},console});for(let x of source.matchAll(/<script>\s*([\s\S]*?)<\/script>/g))vm.runInContext(x[1],context);assert.equal(element("gross").textContent,mode==="demo"?"$52,000.00":"Unknown");assert(element("packageStatus").textContent.includes("held"));assert.equal(typeof element("save").onclick,"function");assert.equal(typeof element("file").onchange,"function");if(mode==="demo"){assert.equal(element("absolute").textContent,"$200.00");handlers.input({target:{dataset:{group:"rows",index:"2",key:"description"},type:"text",value:"Changed"}});assert(element("head2").textContent.endsWith("Pending"));element("reset").onclick();assert(element("head2").textContent.endsWith("Reviewed"))}else{element("addRow").onclick();assert(element("head0").textContent.includes("Held"))}}
+test("public demo simulated DOM initialization/edit/reset",()=>dom(html,"demo"));
+if(process.argv[3])test("private master simulated DOM initialization/add",()=>dom(fs.readFileSync(process.argv[3],"utf8"),"private"));
+console.log(n+" checks passed");
