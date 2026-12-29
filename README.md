@@ -322,3 +322,10 @@ Fictional offline mid-calendar-year cash-pay migration workpaper. Eight non-over
 
 - [Standalone fictional HTML source](payroll-accounting-reconciliation/payroll-system-migration-opening-balance-validation-demo.html)
 - [Reproducible Node regression and DOM smoke tests](payroll-accounting-reconciliation/payroll-system-migration-opening-balance-validation.test.mjs)
+
+## Financial records integrity and remediation diagnostic (EX-50)
+
+Fictional offline intake diagnostic: eight declared controls, two recorded-versus-independent discrepancies ($1,200 and -$200, not pooled), two evidence gaps, one untested check, two agreements and one documented N/A. Four reviewed observations, two urgent actions; planning handoff blocked by unfinished testing/review. Exact cents, comparable-basis references, unknown distinct from zero, unique scope IDs, action owner/target date and independent reviews. Reviewed discrepancies/gaps remain open for remediation planning; a distinct management planning handoff is not correction, an assurance opinion, forensic conclusion, posting, payment or authorization. Same-mode JSON restore clears reviews.
+
+- [Standalone fictional HTML source](financial-remediation-recovery/financial-records-integrity-remediation-diagnostic-demo.html)
+- [Reproducible Node regression and simulated DOM tests](financial-remediation-recovery/financial-records-integrity-remediation-diagnostic.test.mjs)
