@@ -294,3 +294,10 @@ Fictional offline carrier-evidence preparation workpaper. Seven payment allocati
 
 - [Standalone fictional HTML source](insurance-premium-audit-readiness/subcontractor-compliance-insurance-evidence-review-demo.html)
 - [Reproducible Node regression and DOM smoke tests (optional second argument private master for blank-mode smoke)](insurance-premium-audit-readiness/subcontractor-compliance-insurance-evidence.test.mjs)
+
+## Premium reconciliation and discrepancy analysis (EX-46)
+
+Fictional offline single-policy and audit-invoice reconciliation. Five signed audited components total $22,500, equal to documented reference total; two offsetting $100 differences remain held, with $200 absolute discrepancy. Independent audit statement, net audit invoice, carrier open balance and scoped payable GL controls all reconcile; prior billed $20,000, separate invoice adjustment $50, audit invoice $2,550, cash $1,000, post-invoice credit $50, carrier open $1,500 and documented GL bridge $100. Distinct evidence/management gates, signed amount controls, local review invalidation and same-mode JSON. No premium rate calculation, classification, coverage or correctness determination, dispute, payment, posting or certification.
+
+- [Standalone fictional HTML source](insurance-premium-audit-readiness/premium-reconciliation-discrepancy-analysis-demo.html)
+- [Reproducible Node regression and DOM smoke tests](insurance-premium-audit-readiness/premium-reconciliation-discrepancy-analysis.test.mjs)
