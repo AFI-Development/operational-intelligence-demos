@@ -308,3 +308,10 @@ Fictional offline ordinary cash-pay payroll accrual and separate net-pay settlem
 
 - [Standalone fictional HTML source](payroll-accounting-reconciliation/payroll-to-general-ledger-reconciliation-demo.html)
 - [Reproducible Node regression and DOM smoke tests](payroll-accounting-reconciliation/payroll-to-general-ledger-reconciliation.test.mjs)
+
+## Payroll liability and historical discrepancy review (EX-48)
+
+Fictional offline one-entity liability roll-forward for 1–24 closed calendar months and a declared account/segment population. Six account-months over two months, 48 comparisons (four nonzero residuals), final GL and independent bridged balances each $4,900 but two offsetting $200 errors ($400 absolute closing difference); a separately unsupported $100 adjustment holds an otherwise mathematically tied account-month. GL and independent source continuity, remittance versus posting evidence, independent external balance with documented signed cutoff bridge, signed reversals, zero versus unknown, duplicate/missing period detection and dataset-wide review invalidation. Two reviewed, one pending, three held. Local management handoff gate, same-mode JSON, no statutory calculation, filing, delinquency determination, posting, payment or assurance.
+
+- [Standalone fictional HTML source](payroll-accounting-reconciliation/payroll-liability-historical-discrepancy-review-demo.html)
+- [Reproducible Node regression and DOM smoke tests](payroll-accounting-reconciliation/payroll-liability-historical-discrepancy-review.test.mjs)
