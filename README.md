@@ -273,3 +273,10 @@ Fictional, offline manufacturing close capstone: independently entered ERP movem
 
 - [Standalone HTML source (download and open locally)](manufacturing-accounting/manufacturing-close-erp-to-gl-reconciliation-demo.html)
 - [Reproducible Node regression and DOM-binding smoke tests](manufacturing-accounting/manufacturing-close-erp-to-gl-reconciliation.test.mjs)
+
+## Insurance premium audit preparation dashboard (EX-43)
+
+Fictional, offline multi-policy audit coordination dashboard. Three mock audit cases, thirteen carrier request lines, original and carrier-approved extension deadlines, unknown/overdue/due-within-seven-calendar-days tracking, evidence ownership and documented non-applicability, independent evidence reviews and a separate management handoff gate. Unsupported extension does not replace original due date; changes invalidate recorded reviews. Includes same-mode JSON snapshots and a management summary. This is preparation coordination, not a carrier audit, certification, premium or coverage determination, or submission. Use EX-32 for the separate payroll and contractor evidence reconciliation workpaper.
+
+- [Standalone fictional HTML source (download and open locally)](insurance-premium-audit-readiness/insurance-premium-audit-preparation-dashboard-demo.html)
+- [Reproducible Node regression and DOM-binding smoke tests](insurance-premium-audit-readiness/insurance-premium-audit-preparation.test.mjs)
