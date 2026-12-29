@@ -357,3 +357,10 @@ Fictional offline accounting screening workpaper for one declared USD cash trans
 
 - [Standalone fictional HTML source](financial-integrity-transaction-reconstruction/financial-anomaly-irregularity-analysis-demo.html)
 - [Reproducible Node regression and simulated DOM tests](financial-integrity-transaction-reconstruction/financial-anomaly-irregularity-analysis.test.mjs)
+
+## Financial event timeline and documentary evidence register (EX-55)
+
+Fictional offline case chronology and reference register. Explicit day/range/unknown date precision, separate event claims, document creation dates, receipt dates and asserted event dates; ordered display only, unresolved overlapping intervals and undated records preserved. Independently declared event, document and correlation-link populations, documentary version/provenance and availability, optional manually supplied unverified SHA-256, many-to-many relationship with unique event/document pairs, factual locators and source-origin groups. Distinguishes date-consistent support, context, limited precision, conflicting claims and unreceived or invalid sources; corroboration candidates require at least two human-assigned origin groups and no conflicts/gaps, not proof of independence or authenticity. Seven events, eight documents, twelve links, six dated and one undated, three corroboration candidates, one contradictory delivery claim, one requested bank record; two independent reviews (one correlated, one open action), five pending. Management packet blocked. Reviewed open actions/referrals stay open even after eventual handoff. Dataset edits and same-mode JSON restores clear reviews. No document ingestion, forensic chain of custody, causation, fraud conclusion, certification, assurance, posting or payment.
+
+- [Standalone fictional HTML source](financial-integrity-transaction-reconstruction/financial-event-timeline-documentary-evidence-register-demo.html)
+- [Reproducible Node regression and simulated DOM tests](financial-integrity-transaction-reconstruction/financial-event-timeline-documentary-evidence-register.test.mjs)
