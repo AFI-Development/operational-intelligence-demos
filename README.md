@@ -266,3 +266,10 @@ Fictional, offline inventory carrying-value and operational planning workpaper f
 
 - [Standalone HTML source (download and open locally)](manufacturing-accounting/inventory-valuation-working-capital-optimization-demo.html)
 - [Reproducible Node regression tests](manufacturing-accounting/inventory-valuation-working-capital.test.mjs)
+
+## Manufacturing close and ERP-to-GL reconciliation
+
+Fictional, offline manufacturing close capstone: independently entered ERP movement and GL posting pairs, six mapped account controls (opening, gross debits and credits, ending), eight documented close prerequisites, movement-specific and package review gates. Equal-and-opposite posting errors remain held despite balanced independent gross/ending account totals. This bounded two-leg, single-scope example does not connect to an ERP, post journals, close a live period, or provide an audit opinion. All evidence and outcomes are synthetic.
+
+- [Standalone HTML source (download and open locally)](manufacturing-accounting/manufacturing-close-erp-to-gl-reconciliation-demo.html)
+- [Reproducible Node regression and DOM-binding smoke tests](manufacturing-accounting/manufacturing-close-erp-to-gl-reconciliation.test.mjs)
