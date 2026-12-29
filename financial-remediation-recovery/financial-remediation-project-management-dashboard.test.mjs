@@ -1,0 +1,33 @@
+import assert from "node:assert/strict";import fs from "node:fs";import vm from "node:vm";import {fileURLToPath} from "node:url";
+const path=process.argv[2]||fileURLToPath(new URL("./financial-remediation-project-management-dashboard-demo.html",import.meta.url)),html=fs.readFileSync(path,"utf8"),scripts=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(x=>x[1]),mod={exports:{}};vm.runInNewContext(scripts[0],{module:mod});const m=mod.exports,s=()=>m.sample(),a=x=>m.assess(x);let n=0;function t(label,fn){fn();console.log("PASS "+(++n)+" "+label)}
+t("fictional eight-item dashboard",()=>{let z=a(s());assert.equal(z.declared,8);assert.equal(z.completed,2);assert.equal(z.deferred,1);assert.equal(z.blocked,3);assert.equal(z.overdue,1);assert.equal(z.criticalOpen,1);assert(!z.ready)});
+t("blank scope not false complete",()=>{assert(!a(m.blank("private")).ready)});
+t("no scope duplicate",()=>{let x=s();x.scope.population+=", r01";assert(a(x).issues.some(p=>p.includes("Duplicate declared")))});
+t("missing and out-of-scope",()=>{let x=s();x.rows[0].id="R99";assert(a(x).issues.some(p=>p.includes("Missing declared")));assert(a(x).issues.some(p=>p.includes("Out-of-scope")))});
+t("duplicate work item",()=>{let x=s();x.rows[1].id="r01";assert(a(x).issues.some(p=>p.includes("Duplicate work")));assert(!a(x).rows[0].complete)});
+t("unknown prerequisite",()=>{let x=s();x.rows[2].depends="R99";assert(a(x).rows[2].problems.some(p=>p.includes("dependency")))});
+t("duplicate and self dependency",()=>{let x=s();x.rows[2].depends="R03,R03";assert(a(x).rows[2].problems.some(p=>p.includes("dependency")))});
+t("circular chain held",()=>{let x=s();x.rows[0].depends="R03";let z=a(x);assert(z.rows[0].problems.includes("Circular dependency."));assert(z.rows[2].problems.includes("Circular dependency."));assert.equal(z.completed,0)});
+t("transitive prerequisite hold",()=>{let x=s();x.rows[0].reviewer="";let z=a(x);assert(z.rows[2].dependencyHeld);assert(z.rows[7].dependencyHeld);assert(!z.rows[2].complete)});
+t("deferral never satisfies dependency",()=>{let x=s();x.rows[7].depends="R07";assert(a(x).rows[7].dependencyHeld)});
+t("critical deferral rejected",()=>{let x=s();x.rows[6].priority="Critical";assert(!a(x).rows[6].deferred)});
+t("deferral follow-up must be future",()=>{let x=s();x.rows[6].due=x.scope.asOf;assert(a(x).rows[6].problems.some(p=>p.includes("future")))});
+t("deferral evidence and rationale required",()=>{let x=s();x.rows[6].resolution="";assert(!a(x).rows[6].deferred)});
+t("ready item evidence required",()=>{let x=s();x.rows[2].evidence="";assert(!a(x).rows[2].complete)});
+t("blocked item requires blocker",()=>{let x=s();x.rows[1].blocker="";assert(a(x).rows[1].problems.length)});
+t("owner action source and valid dates required",()=>{let x=s();x.rows[1].owner="";x.rows[1].due="2026-02-31";assert(a(x).rows[1].problems.length)});
+t("due today not overdue",()=>{let x=s();x.rows[1].due=x.scope.asOf;assert.equal(a(x).overdue,0)});
+t("owner or lead cannot review",()=>{let x=s();assert(!m.review(x,2,"Demo controller","2026-12-15"));assert(!m.review(x,2,"Demo project lead","2026-12-15"))});
+t("pre-as-of review rejected",()=>{assert(!m.review(s(),2,"Reviewer","2026-12-14"))});
+t("review incomplete prerequisite rejected",()=>{let x=s();Object.assign(x.rows[5],{status:"Ready for review",evidence:"DEMO reference",resolution:"Supported"});assert(!m.review(x,5,"Reviewer","2026-12-15"))});
+t("review date must follow dependency review",()=>{let x=s();assert(m.review(x,0,"Reviewer","2026-12-17"));assert(!a(x).rows[2].complete);assert(!m.review(x,2,"Reviewer","2026-12-16"));assert(m.review(x,2,"Reviewer","2026-12-17"))});
+function ready(){let x=s();for(let i of [1,3,4,5,7])Object.assign(x.rows[i],{status:"Ready for review",blocker:"",evidence:"DEMO evidence "+i,resolution:"Supported action "+i});for(let i of [0,1,2,3,4,5,6,7])assert(m.review(x,i,"Independent","2026-12-16"));return x}
+t("eligible noncritical deferral stays open not complete",()=>{let x=ready(),z=a(x);assert(z.ready);assert.equal(z.completed,7);assert.equal(z.deferred,1);assert(!z.handed)});
+t("management distinct from lead owner and reviewer",()=>{let x=ready();for(let who of ["Demo project lead","Demo AP lead","Independent"])assert(!m.handoff(x,who,"2026-12-16"));assert(!m.handoff(x,"Manager","2026-12-15"));assert(m.handoff(x,"Manager","2026-12-16"));assert(a(x).handed)});
+t("edit invalidation clears reviews",()=>{let x=ready();m.handoff(x,"Manager","2026-12-16");m.invalidate(x);assert.equal(a(x).completed,0);assert(!a(x).handed)});
+t("same-mode snapshot clears reviews",()=>{let x=ready();assert.equal(a(m.restore(JSON.stringify(x),"demo")).completed,0);assert.throws(()=>m.restore(x,"private"))});
+t("malformed snapshot rejected",()=>{let x=s();x.rows[1].owner=123;assert.throws(()=>m.restore(x,"demo"));assert.throws(()=>m.restore({},"demo"))});
+t("summary preserves deferrals and boundaries",()=>{let out=m.summary(s());assert(out.includes("Reviewed deferral"));assert(out.includes("Not ready"));assert(out.includes("not a financial risk estimate"))});
+t("simulated DOM renders dashboard and edit clears reviews",()=>{let els=new Map,listeners={};let get=id=>{if(!els.has(id))els.set(id,{textContent:"",innerHTML:"",value:"",disabled:false,dataset:{}});return els.get(id)};let ctx={document:{getElementById:get,addEventListener:(k,f)=>listeners[k]=f},confirm:()=>true};vm.createContext(ctx);vm.runInContext(scripts[0],ctx);vm.runInContext(scripts[1],ctx);assert.equal(get("complete").textContent,"2 / 8");assert.equal(get("blocked").textContent,3);assert(get("tableBody").innerHTML.includes("Reviewed deferral"));assert(get("approvePackage").disabled);get("filter").value="Overdue";get("filter").onchange();assert(get("tableBody").innerHTML.includes("R02"));assert(!get("tableBody").innerHTML.includes("R01 ·"));listeners.change({target:{dataset:{group:"scope",index:"0",key:"entity"},value:"Changed"}});assert.equal(get("complete").textContent,"0 / 8")});
+if(process.argv[3])t("private master blank mode",()=>{let h=fs.readFileSync(process.argv[3],"utf8");assert(h.includes('const MODE="private"'));assert(h.includes('s=MODE==="demo"?M.sample():M.blank("private")'))});
+console.log(n+" checks passed.");
