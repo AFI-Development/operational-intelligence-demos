@@ -329,3 +329,10 @@ Fictional offline intake diagnostic: eight declared controls, two recorded-versu
 
 - [Standalone fictional HTML source](financial-remediation-recovery/financial-records-integrity-remediation-diagnostic-demo.html)
 - [Reproducible Node regression and simulated DOM tests](financial-remediation-recovery/financial-records-integrity-remediation-diagnostic.test.mjs)
+
+## Historical ledger reconstruction and opening balance recovery (EX-51)
+
+Fictional offline historical recovery workpaper: six declared ledger accounts across two consecutive calendar months, 12 account-months. Independently supported opening anchors, evidence-derived debit and credit activity, prior-period recovered closing continuity, independent closing controls and separate historical roll-forward/continuity comparisons. Recovery debit and credit totals each $10,500 and $8,000 for October and November; all reconstructed opening, closing and activity net controls tie. Historical October opening balances offset ($200 cash and -$200 equity differences); November cash closing differs by $400 and historical receivables activity/close missing. Four legacy discrepancy observations, one unknown (may overlap), zero recovery closing residuals, six reviews recorded; recovery packet handoff blocked pending remaining reviews. Exact cents, declared full trial-balance population, nonnegative activity magnitudes, signed balances, distinct evidence references, documented historical gaps, no automatic balancing plug, explicit independent and management review gates, same-mode JSON restore clears reviews. Account-level workpaper, not a transaction reconstruction engine, audit, forensic conclusion, journal posting, payment or funds authorization.
+
+- [Standalone fictional HTML source](financial-remediation-recovery/historical-ledger-reconstruction-opening-balance-recovery-demo.html)
+- [Reproducible Node regression and simulated DOM tests](financial-remediation-recovery/historical-ledger-reconstruction-opening-balance-recovery.test.mjs)
