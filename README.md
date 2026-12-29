@@ -315,3 +315,10 @@ Fictional offline one-entity liability roll-forward for 1–24 closed calendar m
 
 - [Standalone fictional HTML source](payroll-accounting-reconciliation/payroll-liability-historical-discrepancy-review-demo.html)
 - [Reproducible Node regression and DOM smoke tests](payroll-accounting-reconciliation/payroll-liability-historical-discrepancy-review.test.mjs)
+
+## Payroll system migration and opening balance validation (EX-49)
+
+Fictional offline mid-calendar-year cash-pay migration workpaper. Eight non-overlapping allocations across six distinct measures, 20 independent controls all tying, yet two offsetting $250 gross earnings discrepancies and two offsetting $200 opening-liability discrepancies remain held. Legacy and target YTD gross each $200,000; opening liability balances each $8,000; absolute differences $500 and $400 respectively, not additive. Separate legacy cutoff, target opening, source population, controlled comparison and historical retention/contingency evidence, unique mapping keys, signed amounts, review invalidation, distinct management review and same-mode JSON snapshots. Aggregate reconciliation only, not employee-level or statutory validation, actual migration, payroll processing, go-live approval, filing, posting or payment.
+
+- [Standalone fictional HTML source](payroll-accounting-reconciliation/payroll-system-migration-opening-balance-validation-demo.html)
+- [Reproducible Node regression and DOM smoke tests](payroll-accounting-reconciliation/payroll-system-migration-opening-balance-validation.test.mjs)
