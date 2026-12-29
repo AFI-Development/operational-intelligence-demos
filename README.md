@@ -280,3 +280,10 @@ Fictional, offline multi-policy audit coordination dashboard. Three mock audit c
 
 - [Standalone fictional HTML source (download and open locally)](insurance-premium-audit-readiness/insurance-premium-audit-preparation-dashboard-demo.html)
 - [Reproducible Node regression and DOM-binding smoke tests](insurance-premium-audit-readiness/insurance-premium-audit-preparation.test.mjs)
+
+## Workers' compensation payroll and exposure reconciliation (EX-44)
+
+Fictional offline single-policy workpaper: eight payroll segments, independent gross payroll and wage GL controls, signed documented GL bridge, carrier-specific proposed exposure adjustments and separate reviewed subtotals by jurisdiction and recorded class. Gross $140,000 and GL $140,800 reconcile; five reviewed segments yield $110,550 partial exposure, one pending and two held. Unsupported officer exclusion and missing classification hold the package despite zero residuals. Exact integer cents, independent recorded reviews, edit invalidation, JSON restore and management summary. No actual classification, coverage, premium determination, submission or assurance. Complements EX-43 and EX-32.
+
+- [Standalone fictional HTML source](insurance-premium-audit-readiness/workers-compensation-payroll-exposure-reconciliation-demo.html)
+- [Reproducible Node regression tests](insurance-premium-audit-readiness/workers-compensation-payroll-exposure.test.mjs)
