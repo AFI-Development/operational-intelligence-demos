@@ -287,3 +287,10 @@ Fictional offline single-policy workpaper: eight payroll segments, independent g
 
 - [Standalone fictional HTML source](insurance-premium-audit-readiness/workers-compensation-payroll-exposure-reconciliation-demo.html)
 - [Reproducible Node regression tests](insurance-premium-audit-readiness/workers-compensation-payroll-exposure.test.mjs)
+
+## Subcontractor compliance and insurance evidence review (EX-45)
+
+Fictional offline carrier-evidence preparation workpaper. Seven payment allocations reconcile $85,000 gross to an independent cash control and $87,000 expense GL via a documented $2,000 bridge. Six mock evidence records include adjacent renewal intervals, a date gap, a separately documented fictional carrier response and unresolved worker relationship facts. Four reviewed allocations ($38,500), one pending ($10,000), two held ($36,500); a zero residual does not clear evidence exceptions. Exact cents, separate evidence and management review gates, edit invalidation and same-mode JSON snapshots. Recorded dates compare evidence intervals, not coverage; gross payments are not a premium basis. No legal or insurance determination, exclusion calculation, certification, posting or submission. All data and responses are fictional.
+
+- [Standalone fictional HTML source](insurance-premium-audit-readiness/subcontractor-compliance-insurance-evidence-review-demo.html)
+- [Reproducible Node regression and DOM smoke tests (optional second argument private master for blank-mode smoke)](insurance-premium-audit-readiness/subcontractor-compliance-insurance-evidence.test.mjs)
