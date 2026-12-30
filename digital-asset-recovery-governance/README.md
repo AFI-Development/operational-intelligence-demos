@@ -37,8 +37,18 @@ Fictional Harbor Fern Workshop: five case IDs and seven deliverable IDs reconcil
 
 Run `node --test third-party-administrator-disengagement-handover.test.mjs`. Local 48/48 tests passed, including four simulated DOM checks, private blank-master source parity/startup and EX-68 fictional case, mapping, exclusion and disposition comparison. Private parity skips without private file. Native browser layout, actual disk import/export and printing not independently verified.
 
+## EX-70 — Small Business Security Remediation & Controls Review
+
+- [Standalone fictional demonstration](small-business-security-remediation-controls-review-demo.html)
+- [Node.js regression tests](small-business-security-remediation-controls-review.test.mjs)
+
+Documentary defensive review companion to EX-67–69. Independently declared asset and control-review rosters and review-to-asset mappings, explicit upstream hold and exclusion rosters, evidence references, case-specific review authority, business impact and urgency priorities, accountable owners, overdue follow-ups, reported remediation versus independently corroborated documentary dispositions, residual exposure and management risk acceptance with a scheduled review. Held and excluded assets remain unassessed. No aggregate security score, actual system inspection, technical findings, testing, credential handling, system changes, security certification or authorization to perform recovery.
+
+Fictional Harbor Fern Workshop: nine assets, twelve matched review records; six open (including two authority holds), one excluded, one documentary remediation, three no-action dispositions, one management-accepted exposure, two open P1 business priorities, one overdue follow-up and one reported remediation awaiting review. Independent consolidated review deliberately incomplete.
+
+Run `node --test small-business-security-remediation-controls-review.test.mjs`. Local 54/54 tests passed, including five simulated DOM tests, one private blank-master parity/startup and EX-67 inventory and EX-69 upstream hold/exclusion reconciliations. Private parity skips without private file. Native browser layout, actual disk import/export and printing not independently verified.
+
 ## Planned companion exhibits
-- EX-70 — Small Business Security Remediation & Controls Review
 - EX-71 — Digital Asset Governance & Operational Continuity Dashboard
 
 The consolidated service offering is planned after the family is complete.
