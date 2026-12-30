@@ -48,7 +48,15 @@ Fictional Harbor Fern Workshop: nine assets, twelve matched review records; six 
 
 Run `node --test small-business-security-remediation-controls-review.test.mjs`. Local 54/54 tests passed, including five simulated DOM tests, one private blank-master parity/startup and EX-67 inventory and EX-69 upstream hold/exclusion reconciliations. Private parity skips without private file. Native browser layout, actual disk import/export and printing not independently verified.
 
-## Planned companion exhibits
-- EX-71 — Digital Asset Governance & Operational Continuity Dashboard
+## EX-71 — Digital Asset Governance & Operational Continuity Dashboard
 
-The consolidated service offering is planned after the family is complete.
+- [Standalone fictional demonstration](digital-asset-governance-operational-continuity-dashboard-demo.html)
+- [Node.js regression tests](digital-asset-governance-operational-continuity-dashboard.test.mjs)
+
+Consolidated documentary governance dashboard for EX-67–70. Imports authorized local JSON companion exports, recomputes their original assessment logic and reconciles entity, common evidence cutoff, asset, case and exclusion/hold rosters, case mappings and reported dispositions. One continuity plan row per declared asset; separate authority, owner, dependency, plan evidence, independent review and periodic follow-up. Counts distinct affected asset IDs rather than treating overlapping source records as independent incidents. Documented plans do not clear open upstream matters or accepted risk. No evidence authentication, account access, testing, system actions, recovery guarantee or security certification.
+
+Fictional Harbor Fern Workshop: four workpapers loaded, nine assets and nine plan rows matched, three documented plans, three pending, two held and one excluded. Seven distinct assets need follow-up or have accepted exposure; four are critical, one has an overdue open plan follow-up. Four source consolidated reviews remain incomplete and the dashboard remains draft.
+
+Run `node --test digital-asset-governance-operational-continuity-dashboard.test.mjs`. Local 42/42 tests passed, including five simulated DOM checks, one private blank-master parity/startup and four companion source and assessment parity tests. Private parity skips without private file. Native browser layout, actual disk import/export and printing not independently verified.
+
+The five-exhibit family is complete. EX-71 is the selected fictional showcase for the consolidated commercial service; the other four remain technical portfolio exhibits.
