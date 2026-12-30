@@ -12,4 +12,14 @@ Run the separate regression tests with Node:
 node --test financial-due-diligence-acquisition-readiness-dashboard.test.mjs
 ```
 
-The blank operational master is intentionally not published. EX-63 and EX-64 remain planned.
+The blank operational masters are intentionally not published. EX-64 remains planned.
+
+## EX-63 — [Earnings, Working Capital & Financial Exposure Analysis](earnings-working-capital-financial-exposure-analysis-demo.html)
+
+Companion synthetic review of Harbor Lantern Supply LLC; FY25 and FY26 YTD are not comparable durations and are not annualized. The calculated P2 EBITDA is $88,000 and the provisional reviewed-adjustment bridge is $92,000. Two open adjustment proposals keep earnings review held. Current-asset and liability control discrepancies each equal $500 in the same direction, offsetting in net working capital but yielding $1,000 gross diagnostic discrepancies. P2 provisional operating working capital is $17,000; the two balance controls are not cleared. Three exposure items remain unresolved or unquantified. No aggregate exposure is calculated because items may overlap. All dollar amounts are fictional. Neither workpaper authenticates source records, certifies quality of earnings, values a company, determines legal or tax obligations, or approves an acquisition.
+
+Run regression tests:
+
+```
+node --test earnings-working-capital-financial-exposure-analysis.test.mjs
+```
