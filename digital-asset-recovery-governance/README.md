@@ -26,8 +26,18 @@ Fictional Harbor Fern Workshop: all five case IDs reconcile to declared inventor
 
 Run `node --test authorized-digital-asset-recovery-administrative-transition-dashboard.test.mjs`. Local 44/44 passed, including four simulated DOM tests, one private blank-master parity/startup test and one fictional companion EX-67 inventory reconciliation test. Private parity skips without the private file. Native standalone browser layout, file import/export and printing not independently verified.
 
+## EX-69 — Third-Party Administrator Disengagement & Handover Workpaper
+
+- [Standalone fictional demonstration](third-party-administrator-disengagement-handover-demo.html)
+- [Node.js regression tests](third-party-administrator-disengagement-handover.test.mjs)
+
+Documentary handover companion to EX-67 and EX-68. Independently declared upstream case and deliverable rosters, case-to-asset and deliverable-to-case mappings, outgoing/receiving responsibility records, case authority, entitlement, exclusions, review of documentary receipt and independent acceptance, closure evidence and continuity. Pending or disputed authority and excluded assets are held, and missing or mismapped deliverables block a purported closure. No-change disposition is separate from handover. No account access, sending notices, entitlement decisions, recovery instructions, administrative actions or system modification.
+
+Fictional Harbor Fern Workshop: five case IDs and seven deliverable IDs reconcile; three open cases, two overlapping authority/entitlement holds, one recorded handover and one no-change disposition, two accepted documentary records, one reviewed not-applicable record and four outstanding deliverables. Consolidated review deliberately incomplete.
+
+Run `node --test third-party-administrator-disengagement-handover.test.mjs`. Local 48/48 tests passed, including four simulated DOM checks, private blank-master source parity/startup and EX-68 fictional case, mapping, exclusion and disposition comparison. Private parity skips without private file. Native browser layout, actual disk import/export and printing not independently verified.
+
 ## Planned companion exhibits
-- EX-69 — Third-Party Administrator Disengagement & Handover Workpaper
 - EX-70 — Small Business Security Remediation & Controls Review
 - EX-71 — Digital Asset Governance & Operational Continuity Dashboard
 
