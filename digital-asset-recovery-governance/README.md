@@ -15,9 +15,18 @@ Run `node --test digital-asset-inventory-ownership-verification.test.mjs`. Local
 
 No credentials or secret data belong in the inventory. Actual evidence and authority must be verified independently through authorized documentary and provider processes. No legal ownership decision, access or recovery authorization, intrusive testing, technical exploitation, security certification, or guarantee of recovery.
 
-## Planned companion exhibits
+## EX-68 — Authorized Digital Asset Recovery & Administrative Transition Dashboard
 
-- EX-68 — Authorized Digital Asset Recovery & Administrative Transition Dashboard
+- [Standalone fictional demonstration](authorized-digital-asset-recovery-administrative-transition-dashboard-demo.html)
+- [Node.js regression tests](authorized-digital-asset-recovery-administrative-transition-dashboard.test.mjs)
+
+Documentary case monitoring companion to EX-67: independently declared case, inventory and exclusion rosters, case-specific documentary authority (distinct from inventory-only consent), entitlement holds, provider-reported dispositions, continuity evidence, due dates and independently reviewed client acceptance/closure records. No-change closure is distinct from recorded handoff; pending or disputed entitlement and authority are held, and no account action is authorized by the workpaper. No actual provider identifiers, account access, recovery instructions or credential handling.
+
+Fictional Harbor Fern Workshop: all five case IDs reconcile to declared inventory; three open cases (two overlapping authority/entitlement holds, one awaiting official response), one documented handoff and one no-change closure. Independent consolidated reviewer is deliberately absent. Companion EX-67 inventory roster and excluded asset match; dispute carried forward.
+
+Run `node --test authorized-digital-asset-recovery-administrative-transition-dashboard.test.mjs`. Local 44/44 passed, including four simulated DOM tests, one private blank-master parity/startup test and one fictional companion EX-67 inventory reconciliation test. Private parity skips without the private file. Native standalone browser layout, file import/export and printing not independently verified.
+
+## Planned companion exhibits
 - EX-69 — Third-Party Administrator Disengagement & Handover Workpaper
 - EX-70 — Small Business Security Remediation & Controls Review
 - EX-71 — Digital Asset Governance & Operational Continuity Dashboard
