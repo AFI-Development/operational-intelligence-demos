@@ -1,0 +1,533 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'"><title>EX-71 | Digital Asset Governance &amp; Operational Continuity Dashboard</title><style>
+:root{font-family:Inter,system-ui,Arial,sans-serif;background:#101823;color:#f2f6fb;color-scheme:dark;--bg:#101823;--panel:#192536;--border:#465b72;--accent:#7de1d2;--muted:#c0d0e0;--warn:#ffcd79;--bad:#ffaaa4;--good:#86e6af}*{box-sizing:border-box}body{margin:0}header{background:#172736;border-bottom:1px solid var(--border)}.wrap{max-width:1280px;margin:auto;padding:22px 26px}header .wrap{padding-top:26px;padding-bottom:25px}.brand{font-weight:750;letter-spacing:.08em;text-transform:uppercase;font-size:.83rem;color:var(--accent)}h1{font-size:clamp(1.65rem,3vw,2.6rem);line-height:1.13;margin:12px 0}h2{font-size:1.35rem;margin:0 0 12px}h3{font-size:1.08rem;margin:0 0 10px}p{line-height:1.5;margin:8px 0;color:var(--muted)}.mode{display:inline-block;padding:5px 10px;border:1px solid #7de1d2;border-radius:4px;color:var(--accent);margin:6px 0;font-weight:700}.panel{background:var(--panel);border:1px solid var(--border);border-radius:9px;padding:18px;margin-bottom:18px}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:19px 0}.metric{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:15px;min-width:0}.metric b{display:block;font-size:clamp(1.2rem,2.3vw,1.75rem);overflow-wrap:anywhere;margin-top:8px}.caption{font-size:.88rem;color:var(--muted)}.status{font-weight:750}.good{color:var(--good)}.bad{color:var(--bad)}.pending{color:var(--warn)}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.wide{grid-column:1/-1}.span2{grid-column:span 2}label{font-weight:600;display:block;font-size:.9rem;min-width:0}input,select,textarea{width:100%;margin-top:5px;padding:10px;border:1px solid #65788c;border-radius:5px;background:#0e1928;color:#fff;min-height:42px;font:inherit;font-weight:400}input[type=checkbox]{width:20px;min-height:20px;margin:0 8px 0 0;vertical-align:middle;accent-color:#7de1d2}button{font:inherit;font-weight:700;border:1px solid #79b7c1;border-radius:6px;background:#23404e;color:#fff;padding:9px 13px;cursor:pointer;min-height:40px}button.primary{background:#78e1d1;color:#0c2024;border-color:#78e1d1}button.danger{background:#36282e;border-color:#a96d74}button:disabled{opacity:.55;cursor:not-allowed}:focus-visible{outline:3px solid #ffd07f;outline-offset:3px}a{color:#93e7de}.actions{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.split{display:flex;justify-content:space-between;gap:13px;align-items:center;flex-wrap:wrap}.notice{border-left:4px solid var(--accent);padding:10px 12px;background:#142b36;margin:12px 0;line-height:1.5}.notice.warn{border-color:var(--warn);background:#322c23}.scroll{overflow:auto;border:1px solid var(--border);border-radius:6px}table{border-collapse:collapse;width:100%;min-width:760px;font-size:.92rem}th,td{padding:11px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--border)}th{background:#20354a;color:#e9f5ff;white-space:nowrap}td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}td{overflow-wrap:anywhere}.small{font-size:.9rem}.detail{border:1px solid var(--border);border-radius:7px;background:#142032;margin:10px 0;overflow:hidden}summary{padding:13px;font-weight:720;cursor:pointer;overflow-wrap:anywhere}details[open] summary{border-bottom:1px solid var(--border)}.inside{padding:15px}.review{border-top:1px solid var(--border);margin-top:12px;padding-top:12px}.reviewer{display:grid;grid-template-columns:1fr 1fr auto;align-items:end;gap:10px}.nav{display:flex;gap:15px;flex-wrap:wrap;margin-top:15px}.nav a{text-underline-offset:3px}#message{min-height:1.5rem;color:var(--accent);margin:8px 0;overflow-wrap:anywhere}.footer{font-size:.9rem;padding-top:12px}.rowbar{display:flex;height:11px;border-radius:6px;overflow:hidden;background:#46556a;margin:12px 0}.rowbar span{display:block}.legend{display:flex;gap:18px;flex-wrap:wrap}.compact{margin:6px 0}.subtle{color:var(--muted)}ul{padding-left:23px}li{margin:5px 0}#summaryText{white-space:pre-wrap;overflow-wrap:anywhere;background:#0e1928;border:1px solid var(--border);padding:14px;border-radius:6px;line-height:1.55}.rowstatus{line-height:1.45}.mono{font-variant-numeric:tabular-nums}@media(max-width:900px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.wrap{padding:16px 12px}.panel{padding:13px}.grid,.reviewer{grid-template-columns:1fr}.span2{grid-column:auto}.metric{padding:10px}.metric b{font-size:1.1rem}.actions button{flex:1 0 auto}.scroll{max-width:100%}}@media print{:root{color-scheme:light;background:white;color:#111}body,header,.panel,.metric,#summaryText{background:white!important;color:#111!important}input,select,textarea{background:#fff;color:#111;border:1px solid #777}p,.caption,.subtle,.brand,.mode,a,.status{color:#111!important}.notice{background:white}button,.nav,#message,.no-print{display:none!important}.panel{break-inside:avoid}th{background:#eee;color:#111}.scroll{overflow:visible}table{min-width:0;font-size:10px}.wrap{padding:10px}.detail{display:none}}
+
+.metrics{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}.entry{border:1px solid var(--border);border-radius:7px;background:#142032;padding:14px;margin:10px 0}.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.fields textarea{min-height:86px;resize:vertical}.headrow{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.warn{color:var(--warn)}.result{font-weight:700;overflow-wrap:anywhere}.statusgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px}.statuscard{border:1px solid var(--border);padding:14px;border-radius:7px;background:#142032;overflow-wrap:anywhere}.statuscard h3{line-height:1.35}.statuscard dl{display:grid;grid-template-columns:115px 1fr;gap:6px 9px}.statuscard dt{font-weight:700;color:var(--muted)}.statuscard dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}.printonly{display:none}.no-print summary{color:var(--accent)}.statuschart{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:12px 0}.statuschart .metric b{font-size:1.4rem}.bar{height:12px;display:flex;border-radius:6px;overflow:hidden;background:#46556a}.bar span{display:block}.legend{margin-top:8px}.legend span{display:inline-flex;align-items:center;gap:6px}.legend i{display:inline-block;width:12px;height:12px;border-radius:2px}@media(max-width:800px){.fields{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.fields{grid-template-columns:1fr}.statusgrid{grid-template-columns:1fr}.statuscard dl{grid-template-columns:1fr}.statuscard dd{margin-bottom:6px}.entry{padding:10px}}@media print{.panel{break-inside:auto}.printonly{display:block}.no-print{display:none!important}.statuscard{background:white;break-inside:avoid}.good,.bad,.warn,.result,.statuscard dt{color:#111!important}.statusgrid{grid-template-columns:1fr 1fr}table{font-size:9px;overflow-wrap:anywhere}.scroll{overflow:visible}.bar,.bar span,.legend i{print-color-adjust:exact}}
+</style></head>
+<body><header><div class="wrap"><div class="brand">Lilly Financial Management Services · EX-71</div><h1>Digital Asset Governance &amp; Operational Continuity Dashboard</h1><span id="mode" class="mode"></span><p>Bring inventory, authorization, transition, handover and documentary controls reviews into a single management-use continuity record.</p><nav class="nav"><a href="#scope">Scope</a><a href="#sources">Source workpapers</a><a href="#continuity">Continuity register</a><a href="#review">Management review</a></nav></div></header>
+<main class="wrap"><div id="privacy" class="notice"></div><div class="notice warn"><strong>Documentary review only.</strong> Import only authorized local JSON exports from EX-67–70 with non-secret role aliases and evidence references. Never enter credentials, verification details, technical findings, actual account identifiers, or personal information. No provider access, system inspection, testing, recovery actions, automation, security certification or legal entitlement decision. Independent human evidence review is required.</div>
+<div class="actions no-print"><button id="export" class="primary">Export consolidated JSON</button><button id="import">Import consolidated JSON</button><input id="bundleFile" type="file" accept=".json,application/json" hidden style="display:none"><button id="reset" class="danger">Reset</button><button id="print">Print dashboard</button></div><p id="message" role="status" aria-live="polite"></p>
+<section class="metrics" aria-label="Governance summary"><div class="metric"><span class="caption">Companion workpapers loaded</span><b id="mLoaded">—</b></div><div class="metric"><span class="caption">Companion reviews complete</span><b id="mReviewed">—</b></div><div class="metric"><span class="caption">Continuity coverage (matched asset IDs)</span><b id="mMatched">—</b></div><div class="metric"><span class="caption">Documented plans</span><b id="mDocumented">—</b></div><div class="metric"><span class="caption">Assets needing follow-up, unique IDs</span><b id="mOpen">—</b></div><div class="metric"><span class="caption">Critical assets needing follow-up</span><b id="mCritical">—</b></div><div class="metric"><span class="caption">Held / excluded assets</span><b id="mHeld">—</b></div><div class="metric"><span class="caption">Assets with accepted residual exposure</span><b id="mAccepted">—</b></div></section>
+<section class="panel" id="scope"><h2>Engagement and evidence cutoff</h2><p>Use the same legal entity and common evidence cutoff for all four workpapers. The consolidated review authorization is separate from other engagement consents.</p><div id="scopeFields" class="fields"></div><p id="scopeIssues" class="result"></p></section>
+<section class="panel" id="sources"><h2>Companion workpaper reconciliation</h2><p>Import source exports individually or import a consolidated bundle. Each import is validated against the matching EX-67–70 schema and the original assessment logic is recomputed locally. A successful structural reconciliation does not authenticate evidence. Correct source discrepancies in the authorized source workpaper and re-export.</p><div class="scroll"><table><thead><tr><th>Source</th><th>Recomputed coverage / outstanding matters</th><th>Documentary readiness</th><th class="no-print">Local input</th></tr></thead><tbody id="sourceTable"></tbody></table></div><input id="sourceFile" type="file" accept=".json,application/json" hidden style="display:none"><div id="crossGate" class="notice"></div><p id="crossIssues" class="result"></p><p id="sourceIssues"></p></section>
+<section class="panel" id="continuity"><div class="headrow"><h2>Asset-level continuity and residual matters</h2><button id="addPlan" class="no-print">Add plan row</button></div><p>One plan row per declared EX-67 asset, including explicit exclusions. Upstream gaps and accepted residual exposure carry forward even where a continuity plan is documented. Repeated matters across source workpapers are not added as unique incidents: the dashboard counts distinct affected asset IDs. A documented plan is not an operational resilience guarantee.</p><div id="chart" class="bar" aria-label="Continuity disposition distribution"></div><div id="legend" class="legend"></div><div class="actions no-print"><label style="max-width:280px">Filter continuity register<select id="filter"><option value="all">All asset rows</option><option value="open">Needs follow-up</option><option value="critical">Critical follow-ups</option><option value="hold">Held</option><option value="documented">Documented plans</option><option value="accepted">Accepted exposure</option><option value="excluded">Excluded</option></select></label><span id="filterCount" class="caption"></span></div><div class="scroll" tabindex="0"><table><thead><tr><th>Asset / importance</th><th>Continuity plan / owner</th><th>Upstream matters (not additive)</th><th>Due / periodic review</th><th>Assessment</th></tr></thead><tbody id="planTable"></tbody></table></div><details class="no-print" id="editor"><summary>Edit continuity plan register</summary><div id="planFields"></div></details></section>
+<section class="panel" id="review"><h2>Independent management handoff</h2><div id="reviewGate" class="notice"></div><div id="closureGate" class="notice"></div><p id="overdue" class="result"></p><div class="notice warn">Independent consolidated review may be complete while business gaps, accepted risk or holds remain. A source workpaper being structurally valid is not proof of its assertions. The dashboard does not authorize any access or action. No security, ownership, continuity or recovery guarantee is made.</div><h3>Retained continuity detail</h3><div id="cards" class="statusgrid"></div><div class="printonly" id="printRecord"></div></section><footer><p>EX-71 · Offline standalone dashboard · Confidential when populated. Consolidated exports contain the four source snapshots and plan register; protect local files and printouts. No network or persistent browser storage.</p></footer></main>
+<script>
+const DEMO=true;
+const ex67=(()=>{
+const FORMAT="lilly-ex67-v1";
+const types=["Domain and website","Business email and collaboration","Business listing","Accounting and payroll","CRM and business software","Social and marketing","Cloud and file storage","Other"];
+const authStates=["pending","documented","excluded"];
+const ownershipStates=["not assessed","pending","supported","disputed","third-party service"];
+const controlStates=["not assessed","business control documented","delegated administration","unknown or unavailable"];
+const continuityStates=["not assessed","documented","gap","unknown"];
+const scopeLabels={entity:"Client legal entity / business name",project:"Engagement / inventory purpose",asOf:"Evidence cutoff date",owner:"Client-authorized representative (role or alias)",authRef:"Written inventory authorization reference",scope:"Permitted inventory and review scope",exclusions:"Excluded assets / limits",roster:"Independent expected asset IDs (comma or newline separated)",rosterRef:"Independent source inventory reference",preparer:"Prepared by (role or alias)",reviewer:"Independent reviewer (role or alias)",reviewDate:"Review date",notes:"Handoff instructions and limitations"};
+const assetLabels={id:"Non-secret asset ID",label:"Asset description / role (no live account identifiers)",type:"Asset category",purpose:"Business purpose",criticality:"Business importance",authority:"Inventory authorization",authRef:"Authorization or exclusion evidence reference",ownership:"Recorded ownership / entitlement disposition",claimant:"Claimed entity or provider relationship (role / alias)",ownershipRef:"Documentary evidence reference or gap",corroboration:"Independent corroborating record reference (supported only)",control:"Administrative control disposition",controlRef:"Control evidence reference or gap (no credentials)",continuity:"Continuity documentation disposition",continuityRef:"Continuity evidence reference or gap (no recovery details)",reviewer:"Independent asset reviewer (role or alias)",date:"Evidence review date",owner:"Accountable business owner (role / alias)",action:"Documented next step / referral (no access instructions)",due:"Follow-up due date"};
+const fieldMap={scope:scopeLabels,assets:assetLabels};
+const options={type:types,criticality:["critical","important","routine","unknown"],authority:authStates,ownership:ownershipStates,control:controlStates,continuity:continuityStates};
+const fields=o=>Object.fromEntries(Object.keys(o).map(k=>[k,""]));
+function newAsset(){return {...fields(assetLabels),type:"Other",criticality:"unknown",authority:"pending",ownership:"not assessed",control:"not assessed",continuity:"not assessed"}}
+function blank(){return {format:FORMAT,scope:fields(scopeLabels),assets:[]}}
+function demo(){
+ const d=blank();
+ d.scope={entity:"Harbor Fern Workshop LLC (fictional)",project:"Documentary business digital-asset inventory review",asOf:"2026-12-29",owner:"Fictional business representative",authRef:"SYN-AUTH-01 · inventory-only consent",scope:"Documentary review of declared assets only. No access attempts, account actions, credential handling or system changes.",exclusions:"Individual personal accounts and undeclared assets are excluded. Do not touch the out-of-scope personal workspace.",roster:"DA-01, DA-02, DA-03, DA-04, DA-05, DA-06, DA-07, DA-08, DA-09",rosterRef:"SYN-ROSTER-01 · independent fictional management list",preparer:"Sample inventory preparer",reviewer:"",reviewDate:"",notes:"Fictional references only. Refer ownership disputes and vendor service entitlements to authorized client/provider process; no recovery or transfer authorized."};
+ const base={authority:"documented",authRef:"SYN-AUTH-01",claimant:"Harbor Fern Workshop (fictional)",ownership:"supported",control:"business control documented",continuity:"documented",reviewer:"Sample independent reviewer",date:"2026-12-28",owner:"Sample operations owner",action:"",due:""};
+ const make=(id,label,type,purpose,criticality,extra={})=>({...newAsset(),...base,id,label,type,purpose,criticality,ownershipRef:"SYN-AGR-"+id,corroboration:"SYN-REC-"+id,controlRef:"SYN-CTRL-"+id,continuityRef:"SYN-CONT-"+id,...extra});
+ d.assets=[
+ make("DA-01","Primary business web presence","Domain and website","Public company information","critical"),
+ make("DA-02","Business collaboration service","Business email and collaboration","Communication and records","critical",{control:"delegated administration",continuity:"gap",continuityRef:"SYN-GAP-02 · continuity record incomplete",owner:"Sample business administrator",action:"Ask the authorized business representative and provider to document the administrative arrangement and continuity plan.","due":"2027-01-08"}),
+ make("DA-03","Business directory listing","Business listing","Customer discovery","important",{ownership:"pending",ownershipRef:"SYN-GAP-03 · documentary support incomplete",corroboration:"",control:"unknown or unavailable",controlRef:"SYN-GAP-03 · control not verified",continuity:"unknown",continuityRef:"SYN-GAP-03 · not documented",action:"Obtain appropriate provider and client documentary confirmation through the authorized process.","due":"2027-01-07"}),
+ make("DA-04","Accounting service subscription","Accounting and payroll","Accounting records","critical"),
+ make("DA-05","Customer management service","CRM and business software","Customer records and workflow","important"),
+ make("DA-06","Marketing service page","Social and marketing","Customer communication","important",{ownership:"disputed",ownershipRef:"SYN-CONFLICT-06 · conflicting fictional records",corroboration:"",control:"delegated administration",controlRef:"SYN-CTRL-06 · vendor arrangement stated, not verified as ownership",continuity:"gap",continuityRef:"SYN-GAP-06 · service continuity unresolved",action:"Hold further work; refer disputed entitlement to the authorized representative, provider and qualified adviser as appropriate.","due":"2027-01-09"}),
+ make("DA-07","Managed file-storage subscription","Cloud and file storage","Business files","critical",{ownership:"third-party service",claimant:"Fictional managed-service provider; business service entitlement only",ownershipRef:"SYN-SVC-07 · service agreement reference",corroboration:"",control:"delegated administration",continuity:"documented",action:"Confirm documented client service entitlement and vendor responsibilities; no transfer contemplated.","due":"2027-01-12"}),
+ make("DA-08","Business reporting software","Other","Internal management reporting","routine"),
+ {...newAsset(),id:"DA-09",label:"Personal workspace (excluded)",type:"Other",purpose:"Outside business inventory scope",criticality:"unknown",authority:"excluded",authRef:"SYN-AUTH-01 · explicit exclusion",reviewer:"Sample independent reviewer",date:"2026-12-28",owner:"Sample inventory owner"}
+ ];
+ return d;
+}
+function exact(o,keys){return o!==null&&typeof o==="object"&&!Array.isArray(o)&&Object.keys(o).length===keys.length&&keys.every(k=>Object.hasOwn(o,k)&&typeof o[k]==="string"&&o[k].length<=4000)}
+function valid(d){return !!(d&&typeof d==="object"&&!Array.isArray(d)&&Object.keys(d).length===3&&d.format===FORMAT&&exact(d.scope,Object.keys(scopeLabels))&&Array.isArray(d.assets)&&d.assets.length<=100&&d.assets.every(r=>exact(r,Object.keys(assetLabels))&&Object.entries(options).every(([k,values])=>values.includes(r[k]))))}
+const present=v=>typeof v==="string"&&v.trim().length>0;
+const norm=v=>v.trim().toUpperCase();
+function date(v){return typeof v==="string"&&/^20\d{2}-\d{2}-\d{2}$/.test(v)&&Number.isFinite(Date.parse(v))&&new Date(v).toISOString().slice(0,10)===v}
+function idOK(v){return /^[A-Z0-9][A-Z0-9_-]{0,39}$/.test(norm(v))}
+function ids(v){return v.split(/[,\n;]/).map(norm).filter(Boolean)}
+function assess(d){
+ if(!valid(d))return {scopeIssues:["Invalid schema"],rosterIssues:[],rows:[],expected:0,matched:0,authorized:0,supported:0,control:0,followup:0,excluded:0,disputed:0,ready:false,allClear:false};
+ const s=d.scope,scopeIssues=[],rosterIssues=[];
+ for(const [k,label] of Object.entries(scopeLabels))if(!present(s[k]))scopeIssues.push(label+" missing");
+ if(!date(s.asOf))scopeIssues.push("Invalid evidence cutoff date");
+ if(!date(s.reviewDate)||date(s.asOf)&&s.reviewDate<s.asOf)scopeIssues.push("Review date must be on or after evidence cutoff");
+ if(present(s.reviewer)&&norm(s.reviewer)===norm(s.preparer))scopeIssues.push("Independent reviewer must differ from preparer");
+ const roster=ids(s.roster),expected=new Set(roster),rowIDs=d.assets.map(r=>norm(r.id));
+ if(!roster.length)rosterIssues.push("Expected asset roster required (include explicitly excluded known assets)");
+ if(roster.length>100)rosterIssues.push("Expected roster exceeds 100 IDs");
+ if(roster.some(x=>!idOK(x)))rosterIssues.push("Invalid roster asset ID");
+ if(expected.size!==roster.length)rosterIssues.push("Duplicate expected asset IDs");
+ for(const id of expected)if(rowIDs.filter(x=>x===id).length!==1)rosterIssues.push(id+": missing or duplicate register entry");
+ for(const id of rowIDs)if(!expected.has(id))rosterIssues.push((id||"(blank)") +": not in declared roster");
+ const rows=d.assets.map(r=>{
+  let issues=[];
+  if(!idOK(r.id)||rowIDs.filter(x=>x===norm(r.id)).length!==1)issues.push("Missing, invalid or duplicate asset ID");
+  if(!expected.has(norm(r.id)))issues.push("Asset not reconciled to declared roster");
+  for(const k of ["label","purpose","owner","authRef"])if(!present(r[k]))issues.push(assetLabels[k]+" missing");
+  if(!present(r.reviewer)||norm(r.reviewer)===norm(r.owner)||norm(r.reviewer)===norm(s.preparer))issues.push("Independent asset reviewer required");
+  if(!date(r.date)||date(s.asOf)&&r.date>s.asOf)issues.push("Asset review date missing, invalid or after cutoff");
+  const scopeAuth=present(s.entity)&&present(s.authRef)&&present(s.owner)&&present(s.scope)&&date(s.asOf);
+  if(r.authority==="excluded"||r.authority==="pending"){
+    if(r.ownership!=="not assessed"||r.control!=="not assessed"||r.continuity!=="not assessed"||["claimant","ownershipRef","corroboration","controlRef","continuityRef"].some(k=>present(r[k])))issues.push("Pending or excluded authority must remain unassessed; do not record assessed control or ownership");
+    if(r.authority==="pending"&&(!present(r.action)||!date(r.due)))issues.push("Document authorization follow-up and due date");
+    if(r.authority==="excluded"&&(present(r.action)||present(r.due)))issues.push("Excluded asset must have no action or due date");
+    return {...r,issues,ok:!issues.length,authorized:false,supported:false,controlRecorded:false,clear:false,followup:r.authority==="pending"||issues.length>0,overdue:r.authority==="pending"&&date(r.due)&&date(s.asOf)&&r.due<s.asOf,excluded:r.authority==="excluded"};
+  }
+  if(!scopeAuth)issues.push("Engagement authorization record incomplete");
+  for(const k of ["claimant","ownershipRef","controlRef","continuityRef"])if(!present(r[k]))issues.push(assetLabels[k]+" missing");
+  if(r.ownership==="not assessed")issues.push("Authorized assessment needs an ownership disposition or explicit pending record");
+  if(r.ownership==="supported"&&(!present(r.corroboration)||norm(r.corroboration)===norm(r.ownershipRef)))issues.push("Supported ownership needs distinct corroborating record reference");
+  if(r.control==="not assessed"||r.continuity==="not assessed")issues.push("Authorized assessment needs explicit control and continuity dispositions");
+  const concerns=r.ownership!=="supported"||r.control!=="business control documented"||r.continuity!=="documented"||r.criticality==="unknown";
+  if(concerns&&(!present(r.action)||!date(r.due)))issues.push("Open item needs next step and due date");
+  if(present(r.action)!==present(r.due)||present(r.due)&&!date(r.due))issues.push("Action and valid due date must be paired");
+  const ok=!issues.length,authorized=scopeAuth&&present(r.authRef)&&idOK(r.id)&&rowIDs.filter(x=>x===norm(r.id)).length===1&&expected.has(norm(r.id)),reviewed=present(r.reviewer)&&norm(r.reviewer)!==norm(r.owner)&&norm(r.reviewer)!==norm(s.preparer)&&date(r.date)&&date(s.asOf)&&r.date<=s.asOf,supported=authorized&&reviewed&&r.ownership==="supported"&&present(r.claimant)&&present(r.ownershipRef)&&present(r.corroboration)&&norm(r.corroboration)!==norm(r.ownershipRef),controlRecorded=authorized&&reviewed&&r.control==="business control documented"&&present(r.controlRef),clear=ok&&supported&&controlRecorded&&!concerns;
+  return {...r,issues,ok,authorized,supported,controlRecorded,clear,followup:concerns||!ok||present(r.action),overdue:present(r.action)&&date(r.due)&&date(s.asOf)&&r.due<s.asOf,excluded:false};
+ });
+ const ready=!scopeIssues.length&&!rosterIssues.length&&rows.length>0&&rows.every(r=>r.ok);
+ const allClear=ready&&rows.some(r=>r.authorized)&&rows.every(r=>r.excluded&&r.ok||r.clear&&!r.followup);
+ return {scopeIssues,rosterIssues,rows,expected:expected.size,matched:[...expected].filter(id=>rowIDs.filter(x=>x===id).length===1).length,authorized:rows.filter(r=>r.authorized).length,supported:rows.filter(r=>r.supported).length,control:rows.filter(r=>r.controlRecorded).length,followup:rows.filter(r=>r.followup).length,excluded:rows.filter(r=>r.excluded).length,disputed:rows.filter(r=>r.authorized&&r.ownership==="disputed").length,ready,allClear};
+}
+
+return {demo,blank,valid,assess};
+})();
+const ex68=(()=>{
+const FORMAT="lilly-ex68-v1";
+const scopeLabels={entity:"Client legal entity / business name",purpose:"Case-tracking purpose",asOf:"Evidence cutoff date",representative:"Authorized client representative (role / alias)",engagementRef:"Written documentary coordination scope reference",inventoryRef:"Reviewed inventory / EX-67 reference",inventoryIDs:"Independently declared inventory asset IDs (comma or newline separated)",excludedIDs:"Explicitly excluded inventory IDs (NONE if documented none)",caseIDs:"Independently declared case IDs (comma or newline separated)",caseRosterRef:"Independent case roster reference",limits:"Scope, exclusions and restrictions",preparer:"Prepared by (role / alias)",reviewer:"Independent dashboard reviewer",reviewDate:"Review date",handoff:"Handoff instructions and limitations"};
+const caseLabels={id:"Non-secret case ID",assetID:"Linked inventory asset ID",label:"Case description (no live identifiers)",purpose:"Documented client request / documentary objective",owner:"Accountable coordinator (role / alias)",importance:"Business importance",authority:"Specific authorization disposition",authRef:"Separate case-specific authority evidence / limitation",entitlement:"Recorded entitlement disposition",entitlementRef:"Inventory / provider entitlement evidence or limitation",stage:"Recorded case status",provider:"Provider / authorized-party disposition",providerRef:"Non-secret correspondence reference / limitation",continuity:"Business continuity disposition",continuityRef:"Continuity evidence reference / limitation",outcomeRef:"Documented outcome / no-change closure evidence",acceptanceRef:"Authorized client acceptance reference",reviewer:"Independent case reviewer (role / alias)",reviewDate:"Case review date",closedDate:"Documented closure date (closed only)",followup:"Administrative follow-up or referral (no access instructions)",due:"Follow-up due date"};
+const opts={importance:["critical","important","routine","unknown"],authority:["pending","documented","denied or excluded"],entitlement:["pending","supported ownership","documented service entitlement","disputed","excluded"],stage:["not initiated","provider review recorded","provider response recorded","handoff documented","closed without change"],provider:["not assessed","awaiting official response","official response recorded","not applicable"],continuity:["not assessed","pending","documented","not applicable"]};
+const fields=o=>Object.fromEntries(Object.keys(o).map(k=>[k,""]));
+function newCase(){return {...fields(caseLabels),importance:"unknown",authority:"pending",entitlement:"pending",stage:"not initiated",provider:"not assessed",continuity:"not assessed"}}
+function blank(){return {format:FORMAT,scope:fields(scopeLabels),cases:[]}}
+function demo(){let d=blank();
+ d.scope={entity:"Harbor Fern Workshop LLC (fictional)",purpose:"Documentary coordination and administrative transition review",asOf:"2026-12-29",representative:"Fictional business representative",engagementRef:"SYN-68-ENG-01 · coordination and record review only",inventoryRef:"SYN-EX67-01 · fictional inventory assessment, independently reviewed case references required",inventoryIDs:"DA-01, DA-02, DA-03, DA-04, DA-05, DA-06, DA-07, DA-08, DA-09",excludedIDs:"DA-09",caseIDs:"TR-01, TR-02, TR-03, TR-04, TR-05",caseRosterRef:"SYN-68-ROSTER-01 · fictional independently declared case list",limits:"No account access, entitlement determination, permission changes, recovery instructions, credential handling, transfers or system changes. Official provider and authorized client processes only; personal workspace DA-09 excluded.",preparer:"Sample transition planner",reviewer:"",reviewDate:"",handoff:"Fictional case notes. Keep unresolved entitlement and authorization matters on hold; separately refer to appropriate authorized parties and advisers. No access or transfer authorization."};
+ const base={owner:"Sample case coordinator",importance:"important",authority:"documented",authRef:"SYN-CASE-AUTH",entitlement:"supported ownership",entitlementRef:"SYN-INV-SUP",stage:"not initiated",provider:"not assessed",providerRef:"SYN-NOT-ASSESSED",continuity:"pending",continuityRef:"SYN-CONT-PENDING",reviewer:"Sample independent reviewer",reviewDate:"2026-12-29",outcomeRef:"",acceptanceRef:"",closedDate:"",followup:"Record authorized party's documentary disposition.",due:"2027-01-08"};
+ const row=(id,assetID,label,purpose,extra={})=>({...newCase(),...base,id,assetID,label,purpose,authRef:"SYN-AUTH-"+id,entitlementRef:"SYN-ENT-"+id,...extra});
+ d.cases=[
+ row("TR-01","DA-02","Business collaboration service","Review documented vendor administration and continuity concerns",{importance:"critical",stage:"provider review recorded",provider:"awaiting official response",providerRef:"SYN-CORR-01 · fictional official case correspondence",continuityRef:"SYN-CONT-01 · continuity documentation pending",followup:"Await authorized provider's documented disposition.",due:"2027-01-08"}),
+ row("TR-02","DA-03","Business directory listing","Clarify business entitlement with authorized representative",{authority:"pending",authRef:"SYN-AUTH-GAP-02 · separate authorization not yet documented",entitlement:"pending",entitlementRef:"SYN-EX67-03 · entitlement evidence incomplete",stage:"not initiated",provider:"not assessed",continuity:"not assessed",continuityRef:"SYN-EX67-03 · not assessed",followup:"Hold; refer missing authorization and entitlement to the client representative.",due:"2027-01-07"}),
+ row("TR-03","DA-06","Marketing service page","Document disputed entitlement and referral",{authority:"pending",authRef:"SYN-AUTH-GAP-03 · case authorization not established",entitlement:"disputed",entitlementRef:"SYN-EX67-06 · conflicting fictional records",stage:"not initiated",provider:"not assessed",continuity:"pending",continuityRef:"SYN-EX67-06 · continuity documentation incomplete",followup:"Hold; refer conflicting entitlement evidence to authorized client and adviser.",due:"2027-01-09"}),
+ row("TR-04","DA-07","Managed file-storage subscription","Review managed service responsibilities without changing service control",{importance:"critical",entitlement:"documented service entitlement",entitlementRef:"SYN-EX67-07 · service agreement only",stage:"closed without change",provider:"official response recorded",providerRef:"SYN-CORR-04 · fictional provider service disposition",continuity:"documented",continuityRef:"SYN-CONT-04 · service continuity review",outcomeRef:"SYN-CLOSE-04 · no change to service",acceptanceRef:"SYN-ACCEPT-04 · client accepts no-change disposition",closedDate:"2026-12-29",followup:"",due:""}),
+ row("TR-05","DA-08","Business reporting software","Record provider-assisted administrative handoff reported by authorized client",{importance:"routine",stage:"handoff documented",provider:"official response recorded",providerRef:"SYN-CORR-05 · fictional provider confirmation",continuity:"documented",continuityRef:"SYN-CONT-05 · client continuity confirmation",outcomeRef:"SYN-CLOSE-05 · fictional handoff report",acceptanceRef:"SYN-ACCEPT-05 · authorized client acceptance",closedDate:"2026-12-29",followup:"",due:""})
+ ];
+ return d;
+}
+function exact(o,keys){return o!==null&&typeof o==="object"&&!Array.isArray(o)&&Object.keys(o).length===keys.length&&keys.every(k=>Object.hasOwn(o,k)&&typeof o[k]==="string"&&o[k].length<=4000)}
+function valid(d){return !!(d&&typeof d==="object"&&!Array.isArray(d)&&Object.keys(d).length===3&&d.format===FORMAT&&exact(d.scope,Object.keys(scopeLabels))&&Array.isArray(d.cases)&&d.cases.length<=100&&d.cases.every(r=>exact(r,Object.keys(caseLabels))&&Object.entries(opts).every(([k,vals])=>vals.includes(r[k]))))}
+const present=x=>typeof x==="string"&&x.trim().length>0;
+const norm=x=>x.trim().toUpperCase();
+function date(v){return typeof v==="string"&&/^20\d{2}-\d{2}-\d{2}$/.test(v)&&Number.isFinite(Date.parse(v))&&new Date(v).toISOString().slice(0,10)===v}
+function idOK(v){return /^[A-Z0-9][A-Z0-9_-]{0,39}$/.test(norm(v))}
+function ids(v){return v.split(/[,\n;]/).map(norm).filter(Boolean)}
+function assess(d){
+ const empty={scopeIssues:["Invalid schema"],rosterIssues:[],rows:[],expected:0,matched:0,authorityHolds:0,entitlementHolds:0,holds:0,waiting:0,handoffs:0,noChange:0,closed:0,open:0,overdue:0,ready:false,allClosed:false};
+ if(!valid(d))return empty;
+ const s=d.scope,scopeIssues=[],rosterIssues=[];
+ for(const [k,label] of Object.entries(scopeLabels))if(!present(s[k]))scopeIssues.push(label+" missing");
+ if(!date(s.asOf))scopeIssues.push("Invalid evidence cutoff");
+ if(!date(s.reviewDate)||date(s.asOf)&&s.reviewDate<s.asOf)scopeIssues.push("Independent review date must be on or after cutoff");
+ if(present(s.reviewer)&&norm(s.reviewer)===norm(s.preparer))scopeIssues.push("Independent reviewer must differ from preparer");
+ const expectedRaw=ids(s.caseIDs),inventoryRaw=ids(s.inventoryIDs),excludedRaw=norm(s.excludedIDs)==="NONE"?[]:ids(s.excludedIDs),expected=new Set(expectedRaw),inventory=new Set(inventoryRaw),excluded=new Set(excludedRaw),rowIDs=d.cases.map(r=>norm(r.id));
+ for(const [list,set,l,max] of [[expectedRaw,expected,"Case",100],[inventoryRaw,inventory,"Inventory",100]]){if(!list.length)rosterIssues.push(l+" roster required");if(list.length>max)rosterIssues.push(l+" roster exceeds "+max);if(list.some(x=>!idOK(x)))rosterIssues.push(l+" roster contains invalid ID");if(list.length!==set.size)rosterIssues.push(l+" roster contains duplicate ID")}
+ for(const id of expected)if(rowIDs.filter(x=>x===id).length!==1)rosterIssues.push(id+": missing or duplicate case");
+ for(const id of rowIDs)if(!expected.has(id))rosterIssues.push((id||"(blank)") +": undeclared case");
+ if(!present(s.excludedIDs)||excludedRaw.length!==excluded.size||excludedRaw.some(x=>!idOK(x)||!inventory.has(x)||x==="NONE"))rosterIssues.push("Exclusion roster invalid; document NONE or unique declared inventory IDs");
+ for(const r of d.cases)if(!idOK(r.assetID)||!inventory.has(norm(r.assetID)))rosterIssues.push((norm(r.id)||"(blank)") +": inventory asset ID missing or undeclared");
+ const scopeAuthority=present(s.entity)&&present(s.representative)&&present(s.engagementRef)&&present(s.inventoryRef)&&present(s.limits)&&date(s.asOf);
+ const rows=d.cases.map(r=>{
+  let issues=[];
+  const linked=idOK(r.assetID)&&inventory.has(norm(r.assetID)),assetExcluded=excluded.has(norm(r.assetID)),unique=idOK(r.id)&&expected.has(norm(r.id))&&rowIDs.filter(x=>x===norm(r.id)).length===1;
+  if(!unique)issues.push("Missing, duplicate or undeclared case ID");
+  if(!linked)issues.push("Missing or undeclared inventory asset ID");
+  for(const k of ["label","purpose","owner","authRef","entitlementRef","providerRef","continuityRef"])if(!present(r[k]))issues.push(caseLabels[k]+" missing");
+  const reviewed=present(r.reviewer)&&norm(r.reviewer)!==norm(r.owner)&&norm(r.reviewer)!==norm(s.preparer)&&date(r.reviewDate)&&date(s.asOf)&&r.reviewDate<=s.asOf;
+  if(!reviewed)issues.push("Independent case review/date required, no later than cutoff");
+  const authorityHold=!scopeAuthority||!linked||assetExcluded||!unique||r.authority!=="documented"||!present(r.authRef);
+  const entitlementHold=!linked||assetExcluded||!["supported ownership","documented service entitlement"].includes(r.entitlement)||!present(r.entitlementRef);
+  const hold=authorityHold||entitlementHold;
+  const isHandoff=r.stage==="handoff documented",isNoChange=r.stage==="closed without change",isClosed=isHandoff||isNoChange,providerProgress=["provider review recorded","provider response recorded"].includes(r.stage);
+  if(assetExcluded&&(r.authority!=="denied or excluded"||r.entitlement!=="excluded"||!["not initiated","closed without change"].includes(r.stage)||!["not assessed","not applicable"].includes(r.provider)||!["not assessed","not applicable"].includes(r.continuity)))issues.push("Excluded inventory asset cannot have assessed provider progress, handoff or authorization");
+  if((isHandoff||providerProgress||r.provider==="awaiting official response"||r.provider==="official response recorded"&&!isNoChange)&&hold)issues.push("Reported provider/transition progress conflicts with unresolved authority or entitlement; hold and refer");
+  if(r.stage==="not initiated"&&!["not assessed","not applicable"].includes(r.provider))issues.push("Not initiated conflicts with provider disposition");
+  if(r.stage==="provider review recorded"&&r.provider!=="awaiting official response")issues.push("Provider review status requires awaiting-response record");
+  if(r.stage==="provider response recorded"&&r.provider!=="official response recorded")issues.push("Response-recorded case requires official response disposition");
+  if(isHandoff&&r.provider!=="official response recorded")issues.push("Handoff record requires official disposition evidence");
+  if(isHandoff&&r.continuity!=="documented")issues.push("Handoff record requires documented continuity review");
+  if(isNoChange&&r.provider==="awaiting official response")issues.push("No-change closure conflicts with pending provider response");
+  if(isNoChange&&!["documented","not applicable"].includes(r.continuity))issues.push("No-change closure requires continuity review or documented non-applicability");
+  if(isClosed){
+   for(const k of ["outcomeRef","acceptanceRef"])if(!present(r[k]))issues.push(caseLabels[k]+" missing");
+   if(!date(r.closedDate)||date(s.asOf)&&r.closedDate>s.asOf||date(r.reviewDate)&&r.closedDate>r.reviewDate)issues.push("Closure date missing or after cutoff/case review");
+   if(present(r.followup)||present(r.due))issues.push("Closed case contains unresolved follow-up; keep it open");
+  }else{
+   if([r.outcomeRef,r.acceptanceRef,r.closedDate].some(present))issues.push("Open case must not record completed closure/acceptance");
+   if(!present(r.followup)||!date(r.due))issues.push("Open case requires administrative follow-up/referral and due date");
+  }
+  const ok=!issues.length,closed=ok&&isClosed,overdue=!closed&&date(r.due)&&date(s.asOf)&&r.due<s.asOf;
+  return {...r,linked,unique,assetExcluded,authorityHold,entitlementHold,hold,issues,ok,closed,handoff:closed&&isHandoff,noChange:closed&&isNoChange,waiting:!closed&&r.provider==="awaiting official response"&&!hold,overdue};
+ });
+ const ready=!scopeIssues.length&&!rosterIssues.length&&rows.length>0&&rows.every(r=>r.ok);
+ return {scopeIssues,rosterIssues,rows,expected:expected.size,matched:[...expected].filter(id=>rowIDs.filter(x=>x===id).length===1).length,authorityHolds:rows.filter(r=>r.authorityHold&&!r.closed).length,entitlementHolds:rows.filter(r=>r.entitlementHold&&!r.closed).length,holds:rows.filter(r=>r.hold&&!r.closed).length,waiting:rows.filter(r=>r.waiting).length,handoffs:rows.filter(r=>r.handoff).length,noChange:rows.filter(r=>r.noChange).length,closed:rows.filter(r=>r.closed).length,open:rows.filter(r=>!r.closed).length,overdue:rows.filter(r=>r.overdue).length,ready,allClosed:ready&&rows.every(r=>r.closed)};
+}
+
+return {demo,blank,valid,assess};
+})();
+const ex69=(()=>{
+const FORMAT="lilly-ex69-v1";
+const scopeLabels={entity:"Business / legal entity",asOf:"Evidence cutoff",representative:"Authorized client representative (role / alias)",engagement:"Documentary disengagement scope reference",upstream:"Reviewed EX-68 case register reference",caseRoster:"Declared upstream case IDs",caseMap:"Independent case-to-asset mapping (CASE=ASSET)",itemRoster:"Independently declared handover record IDs",itemMap:"Independent deliverable-to-case mapping (RECORD=CASE)",rosterRef:"Independent roster evidence reference",excluded:"Excluded asset IDs (NONE if none documented)",limits:"Scope, restrictions and exclusions",preparer:"Workpaper preparer (role / alias)",reviewer:"Independent consolidated reviewer",reviewDate:"Consolidated review date",notes:"Residual matters and handoff limitations"};
+const caseLabels={id:"Upstream case ID",asset:"Non-secret inventory asset ID",description:"Service or responsibility description",outgoing:"Outgoing administrator (role / alias)",incoming:"Designated receiving responsibility (role / alias)",authority:"Case-specific authority disposition",authorityRef:"Authority evidence or hold reference",entitlement:"Recorded entitlement",entitlementRef:"Entitlement evidence or hold reference",notice:"Documentary disengagement / service agreement reference",stage:"Reported disposition",continuity:"Continuity disposition",continuityRef:"Continuity evidence or limitation",coordinator:"Accountable coordinator (role / alias)",followup:"Outstanding documentary matter or referral",due:"Follow-up due",closureRef:"Recorded closure evidence",acceptance:"Authorized client acceptance reference",reviewer:"Independent case reviewer (role / alias)",reviewDate:"Case review date",closed:"Closure date"};
+const itemLabels={id:"Declared deliverable ID",caseID:"Linked upstream case ID",description:"Non-secret documentary record description",category:"Record category",status:"Recorded receipt / review status",evidence:"Evidence or limitation reference",recipient:"Receiving responsibility (role / alias)",acceptance:"Independent acceptance / no-change rationale reference",reviewer:"Independent record reviewer (role / alias)",reviewDate:"Record review date",due:"Outstanding review due",followup:"Outstanding documentary matter / referral"};
+const caseOpts={authority:["pending","documented","denied or excluded"],entitlement:["pending","supported ownership","documented service entitlement","disputed","excluded"],stage:["on hold","awaiting documentation","handover recorded","no-change documented"],continuity:["not assessed","pending","documented","not applicable"]};
+const itemOpts={category:["scope and agreement","responsibility acknowledgment","continuity record","service disposition","records receipt","other documentary record"],status:["pending","received for review","accepted","not applicable"]};
+const fields=o=>Object.fromEntries(Object.keys(o).map(k=>[k,""]));
+const newCase=()=>({...fields(caseLabels),authority:"pending",entitlement:"pending",stage:"on hold",continuity:"not assessed"});
+const newItem=()=>({...fields(itemLabels),category:"other documentary record",status:"pending"});
+const blank=()=>({format:FORMAT,scope:fields(scopeLabels),cases:[],items:[]});
+function demo(){
+ const d=blank();
+ d.scope={entity:"Harbor Fern Workshop LLC (fictional)",asOf:"2026-12-29",representative:"Fictional authorized business representative",engagement:"SYN-69-SCOPE · documentary review only",upstream:"SYN-EX68-CASE-REGISTER · recorded fictional dispositions",caseRoster:"TR-01, TR-02, TR-03, TR-04, TR-05",caseMap:"TR-01=DA-02; TR-02=DA-03; TR-03=DA-06; TR-04=DA-07; TR-05=DA-08",itemRoster:"HO-01, HO-02, HO-03, HO-04, HO-05, HO-06, HO-07",itemMap:"HO-01=TR-01; HO-02=TR-01; HO-03=TR-02; HO-04=TR-03; HO-05=TR-04; HO-06=TR-05; HO-07=TR-05",rosterRef:"SYN-69-ROSTER · independently declared documentary records",excluded:"DA-09",limits:"No access, provider request submission, credential handling, transfers, permission changes, account recovery, entitlement determination or system changes. Excluded personal workspace DA-09 stays out of scope.",preparer:"Sample workpaper preparer",reviewer:"",reviewDate:"",notes:"Three matters remain open. Keep disputed and pending authority referrals on hold. No-change closure is not handover. References are fictional."};
+ const row=(id,asset,description,extra)=>({...newCase(),id,asset,description,outgoing:"Sample outgoing service administrator",incoming:"Sample business receiving responsibility",authorityRef:"SYN-69-AUTH-"+id,entitlementRef:"SYN-69-ENT-"+id,notice:"SYN-69-AGR-"+id,coordinator:"Sample handover coordinator",followup:"Review documentary disposition with authorized parties.",due:"2027-01-08",...extra});
+ const done={closureRef:"SYN-69-CLOSE",acceptance:"SYN-69-CLIENT-ACCEPT",reviewer:"Sample independent case reviewer",reviewDate:"2026-12-29",closed:"2026-12-29",followup:"",due:"",continuity:"documented",continuityRef:"SYN-69-CONT-REVIEW"};
+ d.cases=[
+ row("TR-01","DA-02","Business collaboration service",{authority:"documented",entitlement:"supported ownership",stage:"awaiting documentation",continuity:"pending",continuityRef:"SYN-69-CONT-01-PENDING",followup:"Await official documentary disposition; business continuity evidence outstanding."}),
+ row("TR-02","DA-03","Business directory listing",{authority:"pending",entitlement:"pending",continuityRef:"SYN-69-CONT-02-NOT-ASSESSED",followup:"Hold; missing authorization and entitlement referred to client representative.",due:"2027-01-07"}),
+ row("TR-03","DA-06","Marketing service page",{authority:"pending",entitlement:"disputed",continuity:"pending",continuityRef:"SYN-69-CONT-03-PENDING",followup:"Hold; conflicting documentary assertions referred to authorized client and adviser.",due:"2027-01-09"}),
+ row("TR-04","DA-07","Managed file-storage subscription",{...done,authority:"documented",entitlement:"documented service entitlement",stage:"no-change documented",closureRef:"SYN-69-CLOSE-04 · unchanged service responsibilities",acceptance:"SYN-69-ACCEPT-04 · client accepts no-change disposition"}),
+ row("TR-05","DA-08","Business reporting software",{...done,authority:"documented",entitlement:"supported ownership",stage:"handover recorded",closureRef:"SYN-69-CLOSE-05 · fictional administrative responsibility acknowledgment",acceptance:"SYN-69-ACCEPT-05 · authorized client acknowledgment"})
+ ];
+ const item=(id,caseID,description,category,extra={})=>({...newItem(),id,caseID,description,category,evidence:"SYN-EVID-"+id,recipient:"Sample business receiving responsibility",due:"2027-01-08",followup:"Await authorized documentary review.",...extra});
+ const accepted={status:"accepted",reviewer:"Sample independent record reviewer",reviewDate:"2026-12-29",acceptance:"SYN-69-RECORD-ACCEPT",due:"",followup:""};
+ d.items=[
+ item("HO-01","TR-01","Responsibility acknowledgment record","responsibility acknowledgment"),
+ item("HO-02","TR-01","Continuity review record","continuity record",{status:"received for review"}),
+ item("HO-03","TR-02","Authority disposition reference","scope and agreement",{due:"2027-01-07"}),
+ item("HO-04","TR-03","Disputed entitlement referral record","service disposition",{due:"2027-01-09"}),
+ item("HO-05","TR-04","Handover receipt not applicable to documented no-change disposition","service disposition",{...accepted,status:"not applicable",acceptance:"SYN-69-NOCHANGE-05 · independent no-change rationale"}),
+ item("HO-06","TR-05","Fictional receipt of responsibility acknowledgment","responsibility acknowledgment",accepted),
+ item("HO-07","TR-05","Fictional continuity review record","continuity record",accepted)
+ ];
+ return d;
+}
+const present=x=>typeof x==="string"&&x.trim().length>0, norm=x=>x.trim().toUpperCase(), same=(a,b)=>present(a)&&present(b)&&norm(a)===norm(b);
+const ids=x=>x.split(/[,;\n]/).map(norm).filter(Boolean);
+const idOK=x=>/^[A-Z0-9][A-Z0-9_-]{0,39}$/.test(norm(x));
+const date=x=>typeof x==="string"&&/^20\d{2}-\d{2}-\d{2}$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().slice(0,10)===x;
+const exact=(o,keys)=>o!==null&&typeof o==="object"&&!Array.isArray(o)&&Object.keys(o).length===keys.length&&keys.every(k=>Object.hasOwn(o,k)&&typeof o[k]==="string"&&o[k].length<=4000);
+function valid(d){return !!(d&&typeof d==="object"&&!Array.isArray(d)&&Object.keys(d).length===4&&d.format===FORMAT&&exact(d.scope,Object.keys(scopeLabels))&&[["cases",caseLabels,caseOpts],["items",itemLabels,itemOpts]].every(([k,labels,opts])=>Array.isArray(d[k])&&d[k].length<=100&&d[k].every(r=>exact(r,Object.keys(labels))&&Object.entries(opts).every(([f,vs])=>vs.includes(r[f])))))}
+function assess(d){
+ const a={scopeIssues:[],rosterIssues:[],cases:[],items:[],expectedCases:0,matchedCases:0,expectedItems:0,matchedItems:0,holds:0,open:0,closed:0,handovers:0,noChange:0,accepted:0,na:0,pending:0,overdue:0,ready:false,allClosed:false};
+ if(!valid(d)){a.scopeIssues.push("Invalid workpaper schema");return a}
+ const s=d.scope,si=a.scopeIssues,ri=a.rosterIssues;
+ for(const [k,l] of Object.entries(scopeLabels))if(!present(s[k]))si.push(l+" missing");
+ if(!date(s.asOf))si.push("Invalid evidence cutoff");
+ if(!date(s.reviewDate)||!date(s.asOf)||s.reviewDate<s.asOf)si.push("Consolidated review must be dated on or after cutoff");
+ if(same(s.reviewer,s.preparer)||same(s.reviewer,s.representative)||d.cases.some(c=>[c.coordinator,c.outgoing,c.incoming].some(v=>same(v,s.reviewer))))si.push("Consolidated reviewer must be independent");
+ const roster=(raw,rows,label)=>{const list=ids(raw),set=new Set(list);if(!list.length||set.size!==list.length||!list.every(idOK))ri.push("Invalid or duplicate declared "+label+" IDs");const counts=new Map();for(const r of rows){const k=norm(r.id);counts.set(k,(counts.get(k)||0)+1);if(!idOK(r.id)||!set.has(k))ri.push("Undeclared or invalid "+label+" ID: "+(k||"(blank)"))}for(const k of set)if(counts.get(k)!==1)ri.push(label+" "+k+" must have exactly one row");return {list,set,counts,matched:[...set].filter(k=>idOK(k)&&counts.get(k)===1).length}};
+ const cr=roster(s.caseRoster,d.cases,"case"),ir=roster(s.itemRoster,d.items,"deliverable");
+ a.expectedCases=cr.set.size;a.matchedCases=cr.matched;a.expectedItems=ir.set.size;a.matchedItems=ir.matched;
+ let exclusions=ids(s.excluded);if(exclusions.length===1&&exclusions[0]==="NONE")exclusions=[];else if(!exclusions.length||exclusions.includes("NONE")||new Set(exclusions).size!==exclusions.length||!exclusions.every(idOK))ri.push("Invalid or absent exclusion roster");
+ const mapping=(raw,keys,label)=>{
+  const m=new Map();for(const pair of ids(raw)){const parts=pair.split("=").map(norm);if(parts.length!==2||!parts.every(idOK)||!keys.has(parts[0])||m.has(parts[0]))ri.push("Invalid or duplicate "+label+" mapping: "+pair);else m.set(parts[0],parts[1])}
+  if([...keys].some(k=>!m.has(k)))ri.push("Incomplete "+label+" mapping");return m;
+ };
+ const caseMap=mapping(s.caseMap,cr.set,"case-to-asset"),itemMap=mapping(s.itemMap,ir.set,"deliverable-to-case");
+ const cmap=new Map(d.cases.map(c=>[norm(c.id),c]));
+ const hold=c=>!present(s.engagement)||!present(s.upstream)||!idOK(c.asset)||caseMap.get(norm(c.id))!==norm(c.asset)||exclusions.includes(norm(c.asset))||c.authority!=="documented"||!present(c.authorityRef)||!["supported ownership","documented service entitlement"].includes(c.entitlement)||!present(c.entitlementRef);
+ for(const r of d.items){
+  const issues=[],c=cmap.get(norm(r.caseID)),linked=!!c&&cr.set.has(norm(r.caseID))&&cr.counts.get(norm(r.caseID))===1,terminal=["accepted","not applicable"].includes(r.status);
+  if(itemMap.get(norm(r.id))!==norm(r.caseID)){issues.push("Independent deliverable mapping mismatch");ri.push("Deliverable mapping mismatch: "+r.id)}
+  if(!linked){issues.push("Missing or ambiguous upstream case");ri.push("Deliverable "+(r.id||"(blank)")+" has no unique declared case")}
+  if(!idOK(r.id)||!ir.set.has(norm(r.id))||ir.counts.get(norm(r.id))!==1)issues.push("Deliverable roster mismatch");
+  for(const k of ["description","evidence","recipient"])if(!present(r[k]))issues.push(itemLabels[k]+" missing");
+  if(linked&&!same(r.recipient,c.incoming))issues.push("Receiving role differs from case");
+  if(terminal){
+   if(!present(r.acceptance)||!present(r.reviewer)||!date(r.reviewDate)||!date(s.asOf)||r.reviewDate>s.asOf)issues.push("Independent record acceptance / rationale and dated review required by cutoff");
+   if([s.preparer,s.representative,r.recipient,c?.outgoing,c?.coordinator].some(v=>same(r.reviewer,v)))issues.push("Record reviewer not independent");
+   if(present(r.followup)||present(r.due))issues.push("Terminal record retains open follow-up");
+   if(r.status==="accepted"&&(!linked||hold(c)||c.stage==="on hold"||c.stage==="no-change documented"))issues.push("Acceptance held by case authority or disposition");
+   if(r.status==="not applicable"&&(!linked||c.stage!=="no-change documented"))issues.push("Not-applicable only for explicit no-change disposition");
+  }else{
+   if(present(r.acceptance)||present(r.reviewer)||present(r.reviewDate))issues.push("Open record cannot claim final review/acceptance");
+   if(!date(r.due)||!present(r.followup))issues.push("Open record requires follow-up and valid due date");
+   if(linked&&hold(c)&&r.status!=="pending")issues.push("Held case cannot record receipt progress");
+  }
+  const result={...r,issues,ok:!issues.length,accepted:!issues.length&&r.status==="accepted",na:!issues.length&&r.status==="not applicable",terminal:!issues.length&&terminal,overdue:!terminal&&date(r.due)&&date(s.asOf)&&r.due<s.asOf};a.items.push(result);
+ }
+ for(const r of d.cases){
+  const issues=[],blocked=hold(r),terminal=["handover recorded","no-change documented"].includes(r.stage),items=a.items.filter(i=>norm(i.caseID)===norm(r.id));
+  if(!idOK(r.id)||!cr.set.has(norm(r.id))||cr.counts.get(norm(r.id))!==1)issues.push("Case roster mismatch");
+  if(caseMap.get(norm(r.id))!==norm(r.asset)){issues.push("Independent case-to-asset mapping mismatch");ri.push("Case mapping mismatch: "+r.id)}
+  if(!idOK(r.asset))issues.push("Invalid linked inventory asset ID");
+  const expected=[...itemMap].filter(([id,cid])=>cid===norm(r.id)).map(([id])=>id);
+  if(!expected.length||expected.some(id=>items.filter(i=>norm(i.id)===id).length!==1)){issues.push("Expected case deliverable roster incomplete or ambiguous");ri.push("Expected deliverable mapping incomplete for "+r.id)}
+  if(!items.length){issues.push("No declared deliverables linked");ri.push("Case "+(r.id||"(blank)")+" has no deliverables")}
+  for(const k of ["description","outgoing","incoming","authorityRef","entitlementRef","notice","continuityRef","coordinator"])if(!present(r[k]))issues.push(caseLabels[k]+" missing");
+  if(same(r.outgoing,r.incoming))issues.push("Receiving responsibility must be separately identified");
+  if(blocked&&["awaiting documentation","handover recorded"].includes(r.stage))issues.push("Unresolved authority, entitlement or exclusion: hold");
+  if(terminal){
+   if(!present(r.closureRef)||!present(r.acceptance)||!present(r.reviewer)||!date(r.closed)||!date(r.reviewDate)||!date(s.asOf)||r.closed>r.reviewDate||r.reviewDate>s.asOf)issues.push("Closure evidence, client acceptance and independent review dated by cutoff required");
+   if([s.preparer,s.representative,r.outgoing,r.incoming,r.coordinator].some(v=>same(r.reviewer,v)))issues.push("Case reviewer not independent");
+   if(present(r.followup)||present(r.due))issues.push("Closure retains open follow-up");
+   if(!items.length||items.some(i=>!i.terminal||i.reviewDate>r.closed))issues.push("All declared deliverables must have valid disposition by closure");
+   if(r.stage==="handover recorded"&&(r.continuity!=="documented"||items.some(i=>!i.accepted)))issues.push("Handover requires documented continuity and accepted deliverables");
+   if(r.stage==="no-change documented"&&(!["documented","not applicable"].includes(r.continuity)||items.some(i=>!i.na)))issues.push("No-change requires continuity disposition and documented not-applicable records");
+  }else{
+   if([r.closureRef,r.acceptance,r.reviewer,r.reviewDate,r.closed].some(present))issues.push("Open case cannot claim closure/acceptance");
+   if(!date(r.due)||!present(r.followup))issues.push("Open case requires follow-up and valid due date");
+   if(r.stage==="on hold"&&!blocked)issues.push("Hold must have unresolved authority, entitlement or exclusion; otherwise record awaiting documentation");
+  }
+  a.cases.push({...r,issues,ok:!issues.length,hold:blocked,closedOK:terminal&&!issues.length,handover:r.stage==="handover recorded"&&!issues.length,noChange:r.stage==="no-change documented"&&!issues.length,overdue:!terminal&&date(r.due)&&date(s.asOf)&&r.due<s.asOf,itemCount:items.length});
+ }
+ a.closed=a.cases.filter(r=>r.closedOK).length;a.open=a.cases.length-a.closed;a.holds=a.cases.filter(r=>r.hold&&!r.closedOK).length;a.handovers=a.cases.filter(r=>r.handover).length;a.noChange=a.cases.filter(r=>r.noChange).length;a.accepted=a.items.filter(r=>r.accepted).length;a.na=a.items.filter(r=>r.na).length;a.pending=a.items.length-a.accepted-a.na;a.overdue=a.cases.filter(r=>r.overdue).length+a.items.filter(r=>r.overdue).length;
+ a.ready=!si.length&&!ri.length&&a.cases.length>0&&a.cases.every(r=>r.ok)&&a.items.every(r=>r.ok);a.allClosed=a.ready&&a.open===0;return a
+}
+
+return {demo,blank,valid,assess};
+})();
+const ex70=(()=>{
+const FORMAT="lilly-ex70-v1";
+const scopeLabels={entity:"Business / legal entity",asOf:"Evidence cutoff",representative:"Authorized client representative (role / alias)",engagement:"Written documentary controls-review scope reference",inventoryRef:"EX-67 or reviewed inventory reference",transitionRef:"EX-68/69 or reviewed transition register reference",assets:"Declared non-secret asset IDs",excluded:"Excluded asset IDs (NONE if documented none)",held:"Upstream authority / entitlement hold asset IDs (NONE if documented none)",reviewRoster:"Independently declared control-review IDs",reviewMap:"Independent review-to-asset mapping (REVIEW=ASSET)",rosterRef:"Independent scope / review roster evidence reference",limits:"Scope, restrictions and limitations",preparer:"Workpaper preparer (role / alias)",reviewer:"Independent consolidated reviewer",reviewDate:"Consolidated review date",notes:"Handoff limitations and residual matters"};
+const rowLabels={id:"Control-review ID",asset:"Linked inventory asset ID",domain:"Control domain",description:"Business control objective",authority:"Documentary review authority",authorityRef:"Authority / exclusion / hold evidence reference",observation:"Documentary observation",observationRef:"Evidence reference or limitation (no live details)",impact:"Business impact",urgency:"Business urgency",disposition:"Recorded treatment disposition",owner:"Accountable control owner (role / alias)",followup:"Outstanding documentary matter / referral",due:"Follow-up due",treatmentRef:"Recorded treatment, no-action rationale or exclusion reference",verificationRef:"Independent documentary corroboration / review reference",reviewer:"Independent control reviewer (role / alias)",reviewDate:"Control review date",residual:"Residual business exposure",acceptance:"Authorized management acceptance / acknowledgment reference",closureDate:"Recorded disposition date",revisit:"Next management review date (accepted exposure only)"};
+const opts={domain:["Governance and responsibilities","Account and access governance","Financial data protection","Information handling","Records continuity","Vendor oversight","Incident readiness","Other business control"],authority:["pending","documented","excluded"],observation:["not assessed","adequate documentation","documentary gap","not applicable"],impact:["not rated","limited","material","severe"],urgency:["not rated","routine","time-sensitive","immediate"],disposition:["open","reported remediation","documented remediation","documented no action","accepted risk","hold","excluded"],residual:["not assessed","low","moderate","high"]};
+const fields=o=>Object.fromEntries(Object.keys(o).map(k=>[k,""]));
+const newRow=()=>({...fields(rowLabels),domain:"Other business control",authority:"pending",observation:"not assessed",impact:"not rated",urgency:"not rated",disposition:"hold",residual:"not assessed"});
+const blank=()=>({format:FORMAT,scope:fields(scopeLabels),rows:[]});
+function demo(){
+ const d=blank();
+ d.scope={entity:"Harbor Fern Workshop LLC (fictional)",asOf:"2026-12-29",representative:"Fictional authorized business representative",engagement:"SYN-70-SCOPE · documentary controls review only",inventoryRef:"SYN-EX67-01 · fictional inventory",transitionRef:"SYN-EX68-CASE-REGISTER / SYN-EX69-ROSTER · fictional transition workpapers",assets:"DA-01, DA-02, DA-03, DA-04, DA-05, DA-06, DA-07, DA-08, DA-09",excluded:"DA-09",held:"DA-03, DA-06",reviewRoster:"CR-01, CR-02, CR-03, CR-04, CR-05, CR-06, CR-07, CR-08, CR-09, CR-10, CR-11, CR-12",reviewMap:"CR-01=DA-01; CR-02=DA-02; CR-03=DA-02; CR-04=DA-03; CR-05=DA-04; CR-06=DA-05; CR-07=DA-06; CR-08=DA-07; CR-09=DA-08; CR-10=DA-09; CR-11=DA-01; CR-12=DA-04",rosterRef:"SYN-70-ROSTER · independently declared fictional review scope",limits:"Documentary business-control review only. No live system access, tests, credential collection, technical discovery, account recovery, changes or certification. Upstream held DA-03/06; personal workspace DA-09 excluded.",preparer:"Sample controls preparer",reviewer:"",reviewDate:"",notes:"Review open continuity and documentation gaps with authorized owners. Accepted risk remains subject to management review. Fictional evidence references are not authenticated."};
+ const base={authority:"documented",observation:"documentary gap",impact:"material",urgency:"time-sensitive",disposition:"open",owner:"Sample control owner",followup:"Refer documentary gap to authorized control owner.",due:"2027-01-08",residual:"not assessed"};
+ const row=(id,asset,domain,description,extra={})=>({...newRow(),...base,id,asset,domain,description,authorityRef:"SYN-70-AUTH-"+id,observationRef:"SYN-70-OBS-"+id,...extra});
+ const done={treatmentRef:"SYN-70-TREATMENT",verificationRef:"SYN-70-INDEPENDENT-REVIEW",reviewer:"Sample independent control reviewer",reviewDate:"2026-12-29",acceptance:"SYN-70-MGMT-ACK",closureDate:"2026-12-29",followup:"",due:"",residual:"low"};
+ const adequate={...done,observation:"adequate documentation",impact:"not rated",urgency:"not rated",disposition:"documented no action"};
+ const hold={authority:"pending",observation:"not assessed",impact:"not rated",urgency:"not rated",disposition:"hold",followup:"Hold; refer absent authorization or disputed entitlement to authorized parties.",due:"2027-01-07"};
+ d.rows=[
+ row("CR-01","DA-01","Governance and responsibilities","Document business accountability for public web presence",adequate),
+ row("CR-02","DA-02","Account and access governance","Document delegated administrative responsibility",{impact:"severe",urgency:"time-sensitive",observationRef:"SYN-EX69-HO-01 · responsibility acknowledgment outstanding",followup:"Await authorized responsibility acknowledgment."}),
+ row("CR-03","DA-02","Records continuity","Review continuity documentation for business collaboration records",{impact:"severe",urgency:"immediate",observationRef:"SYN-EX69-HO-02 · continuity record not accepted",followup:"Refer outstanding continuity documentation to designated owner.",due:"2026-12-28"}),
+ row("CR-04","DA-03","Governance and responsibilities","Document authority and business responsibility",hold),
+ row("CR-05","DA-04","Financial data protection","Review documentary approval of financial information safeguards",{...done,impact:"material",urgency:"time-sensitive",disposition:"documented remediation",treatmentRef:"SYN-70-REMED-05 · reported correction confirmed in fictional documentary review",verificationRef:"SYN-70-CORR-05 · distinct independent record reference"}),
+ row("CR-06","DA-05","Information handling","Review information-handling responsibility and recorded exception",{...done,impact:"limited",urgency:"routine",disposition:"accepted risk",residual:"moderate",treatmentRef:"SYN-70-RISK-06 · documented limited exception",acceptance:"SYN-70-MGMT-RISK-06 · fictional explicit risk acceptance",revisit:"2027-03-31"}),
+ row("CR-07","DA-06","Vendor oversight","Document administrative responsibility while entitlement is disputed",{...hold,due:"2027-01-09",observationRef:"SYN-EX69-HO-04 · conflicting entitlement records; not assessed"}),
+ row("CR-08","DA-07","Vendor oversight","Review provider responsibility and continuity documentation",{...adequate,observationRef:"SYN-EX69-TR-04 · unchanged service responsibility; documentary review only"}),
+ row("CR-09","DA-08","Governance and responsibilities","Review received administrative responsibility acknowledgment",{...adequate,observationRef:"SYN-EX69-HO-06 · fictional accepted responsibility record"}),
+ row("CR-10","DA-09","Other business control","Personal workspace outside business review scope",{authority:"excluded",authorityRef:"SYN-EX67-DA-09 · explicit exclusion",observation:"not assessed",observationRef:"SYN-EX67-DA-09 · not assessed",impact:"not rated",urgency:"not rated",disposition:"excluded",treatmentRef:"SYN-70-EXCL-10 · excluded from review",followup:"",due:""}),
+ row("CR-11","DA-01","Incident readiness","Review existence of assigned incident coordination responsibility",{observation:"not assessed",impact:"not rated",urgency:"not rated",observationRef:"SYN-70-EVIDENCE-PENDING-11",followup:"Obtain authorized documentary evidence of responsibility.",due:"2027-01-08"}),
+ row("CR-12","DA-04","Records continuity","Review reported improvement to records-continuity documentation",{disposition:"reported remediation",treatmentRef:"SYN-70-REPORTED-12 · owner-reported documentary correction only",observationRef:"SYN-70-OBS-12 · baseline gap",followup:"Obtain independent documentary corroboration before closure.",due:"2027-01-12"})
+ ];
+ return d;
+}
+const present=x=>typeof x==="string"&&x.trim().length>0,norm=x=>x.trim().toUpperCase(),same=(a,b)=>present(a)&&present(b)&&norm(a)===norm(b);
+const ids=x=>x.split(/[,;\n]/).map(norm).filter(Boolean);
+const idOK=x=>/^[A-Z0-9][A-Z0-9_-]{0,39}$/.test(norm(x));
+const date=x=>typeof x==="string"&&/^20\d{2}-\d{2}-\d{2}$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().slice(0,10)===x;
+const exact=(o,keys)=>o!==null&&typeof o==="object"&&!Array.isArray(o)&&Object.keys(o).length===keys.length&&keys.every(k=>Object.hasOwn(o,k)&&typeof o[k]==="string"&&o[k].length<=4000);
+function valid(d){return !!(d&&typeof d==="object"&&!Array.isArray(d)&&Object.keys(d).length===3&&d.format===FORMAT&&exact(d.scope,Object.keys(scopeLabels))&&Array.isArray(d.rows)&&d.rows.length<=100&&d.rows.every(r=>exact(r,Object.keys(rowLabels))&&Object.entries(opts).every(([k,v])=>v.includes(r[k]))))}
+function priority(r){
+ const i=["limited","material","severe"].indexOf(r.impact),u=["routine","time-sensitive","immediate"].indexOf(r.urgency);
+ if(r.observation!=="documentary gap"||i<0||u<0)return "Unrated";
+ return [["P4","P3","P2"],["P3","P2","P1"],["P2","P1","P1"]][i][u];
+}
+function assess(d){
+ const a={scopeIssues:[],rosterIssues:[],rows:[],expected:0,matched:0,assets:0,open:0,holds:0,excluded:0,remediated:0,noAction:0,accepted:0,unassessed:0,reported:0,priorityOpen:0,overdue:0,revisitDue:0,ready:false,allDisposed:false,allResolved:false};
+ if(!valid(d)){a.scopeIssues.push("Invalid workpaper schema");return a}
+ const s=d.scope,si=a.scopeIssues,ri=a.rosterIssues;
+ for(const [k,l] of Object.entries(scopeLabels))if(!present(s[k]))si.push(l+" missing");
+ if(!date(s.asOf))si.push("Invalid evidence cutoff");
+ if(!date(s.reviewDate)||!date(s.asOf)||s.reviewDate<s.asOf)si.push("Consolidated review must be dated on or after cutoff");
+ if([s.preparer,s.representative,...d.rows.map(r=>r.owner)].some(v=>same(s.reviewer,v)))si.push("Consolidated reviewer must be independent");
+ function setOf(raw,label,allowNone=false){const list=ids(raw);if(allowNone&&list.length===1&&list[0]==="NONE")return {set:new Set(),ok:true};const set=new Set(list),ok=list.length>0&&list.length===set.size&&list.every(idOK)&&!set.has("NONE");if(!ok)ri.push("Invalid, missing or duplicate "+label+" roster");return {set,ok}}
+ const assets=setOf(s.assets,"asset"),excluded=setOf(s.excluded,"exclusion",true),held=setOf(s.held,"upstream hold",true),reviews=setOf(s.reviewRoster,"control-review");
+ let boundaryOK=assets.ok&&excluded.ok&&held.ok;
+ for(const id of [...excluded.set,...held.set])if(!assets.set.has(id)){ri.push("Excluded or held asset not in declared inventory: "+id);boundaryOK=false}
+ for(const id of excluded.set)if(held.set.has(id)){ri.push("Asset cannot be both excluded and held: "+id);boundaryOK=false}
+ const map=new Map();for(const pair of ids(s.reviewMap)){const parts=pair.split("=").map(norm);if(parts.length!==2||!parts.every(idOK)||!reviews.set.has(parts[0])||!assets.set.has(parts[1])||map.has(parts[0]))ri.push("Invalid or duplicate review-to-asset mapping: "+pair);else map.set(parts[0],parts[1])}
+ for(const id of reviews.set)if(!map.has(id))ri.push("Missing independent review mapping: "+id);
+ for(const id of assets.set)if(![...map.values()].includes(id))ri.push("Declared asset has no review or explicit exclusion record: "+id);
+ const counts=new Map();for(const r of d.rows){let id=norm(r.id);counts.set(id,(counts.get(id)||0)+1);if(!idOK(r.id)||!reviews.set.has(id))ri.push("Undeclared or invalid review ID: "+(id||"(blank)"))}
+ for(const id of reviews.set)if(counts.get(id)!==1)ri.push("Review "+id+" must have exactly one row");
+ a.expected=reviews.set.size;a.matched=[...reviews.set].filter(id=>idOK(id)&&counts.get(id)===1).length;a.assets=assets.set.size;
+ for(const r of d.rows){
+  const issues=[],id=norm(r.id),asset=norm(r.asset),isExcluded=excluded.set.has(asset),isHeld=held.set.has(asset),mapped=map.get(id)===asset&&assets.set.has(asset),authorityHold=!boundaryOK||!mapped||!present(s.engagement)||!present(s.inventoryRef)||!present(s.transitionRef)||isHeld||r.authority!=="documented"||!present(r.authorityRef);
+  const terminal=["documented remediation","documented no action","accepted risk"].includes(r.disposition);
+  if(!idOK(r.id)||!reviews.set.has(id)||counts.get(id)!==1)issues.push("Review roster mismatch");
+  if(!mapped){issues.push("Independent review-to-asset mapping mismatch");ri.push("Review mapping mismatch: "+id)}
+  for(const k of ["description","authorityRef","observationRef","owner"])if(!present(r[k]))issues.push(rowLabels[k]+" missing");
+  if(isExcluded){
+   if(r.authority!=="excluded"||r.disposition!=="excluded"||r.observation!=="not assessed")issues.push("Excluded asset must stay unassessed and excluded");
+   if(!present(r.treatmentRef))issues.push("Explicit exclusion rationale required");
+   if([r.followup,r.due,r.verificationRef,r.reviewer,r.reviewDate,r.acceptance,r.closureDate,r.revisit].some(present)||r.residual!=="not assessed")issues.push("Excluded record cannot claim review, treatment or acceptance");
+  }else{
+   if(r.disposition==="excluded"||r.authority==="excluded")issues.push("Excluded disposition requires independently declared exclusion");
+   if(authorityHold&&(r.disposition!=="hold"||r.observation!=="not assessed"))issues.push("Unresolved authority, upstream hold or scope: do not assess or close");
+   if(!authorityHold&&r.disposition==="hold")issues.push("Hold requires unresolved authority or scope");
+   if(r.observation==="documentary gap"){if(r.impact==="not rated"||r.urgency==="not rated")issues.push("Gap requires business impact and urgency ratings")}
+   else if(r.impact!=="not rated"||r.urgency!=="not rated")issues.push("Only documentary gaps receive priority ratings");
+   if(terminal){
+    if(!present(r.treatmentRef)||!present(r.verificationRef)||!present(r.acceptance)||!present(r.reviewer)||!date(r.reviewDate)||!date(r.closureDate)||!date(s.asOf)||r.reviewDate>r.closureDate||r.closureDate>s.asOf)issues.push("Treatment, independent corroboration, review, management acknowledgment and dated disposition required by cutoff");
+    if(same(r.verificationRef,r.observationRef)||same(r.verificationRef,r.treatmentRef))issues.push("Independent corroboration must be a distinct reference");
+    if([s.preparer,s.representative,r.owner].some(v=>same(r.reviewer,v)))issues.push("Control reviewer must be independent");
+    if(present(r.followup)||present(r.due))issues.push("Disposition cannot retain open follow-up");
+    if(r.disposition==="documented no action"&&!["adequate documentation","not applicable"].includes(r.observation))issues.push("No-action disposition requires adequate or not-applicable documentary observation");
+    if(r.disposition!=="documented no action"&&r.observation!=="documentary gap")issues.push("Remediation or accepted risk requires a documented baseline gap");
+    if(r.disposition==="documented no action"&&r.observation==="not applicable"){if(r.residual!=="not assessed")issues.push("Not-applicable review cannot assert a residual rating")}
+    else if(r.residual==="not assessed")issues.push("Residual exposure rating required");
+    if(r.residual==="high"&&r.disposition!=="accepted risk")issues.push("High residual exposure requires unresolved follow-up or explicit management risk acceptance");
+    if(r.disposition==="accepted risk"){if(!date(r.revisit)||!date(r.closureDate)||r.revisit<=r.closureDate)issues.push("Accepted risk requires a future management review date relative to disposition");if(r.residual==="not assessed")issues.push("Accepted risk requires residual rating")}
+    else if(present(r.revisit))issues.push("Risk revisit reserved for management-accepted risk");
+   }else{
+    if(!present(r.followup)||!date(r.due))issues.push("Open review requires follow-up and valid due date");
+    if([r.verificationRef,r.reviewer,r.reviewDate,r.acceptance,r.closureDate,r.revisit].some(present)||r.residual!=="not assessed")issues.push("Open or held record cannot claim final verification, residual rating or acceptance");
+    if(r.disposition==="reported remediation"&&(r.observation!=="documentary gap"||!present(r.treatmentRef)))issues.push("Reported remediation requires baseline gap and reported treatment reference");
+    if(r.disposition!=="reported remediation"&&present(r.treatmentRef))issues.push("Open or held record cannot claim treatment disposition");
+   }
+  }
+  if(isExcluded&&(r.impact!=="not rated"||r.urgency!=="not rated"))issues.push("Excluded records cannot be rated");
+  const ok=!issues.length,closed=ok&&terminal,excludedOK=ok&&isExcluded&&r.disposition==="excluded",accepted=closed&&r.disposition==="accepted risk",open=!closed&&!excludedOK;
+  a.rows.push({...r,issues,ok,closed,excludedOK,accepted,open,hold:open&&!isExcluded&&authorityHold,priority:priority(r),overdue:open&&!isExcluded&&date(r.due)&&date(s.asOf)&&r.due<s.asOf,revisitDue:accepted&&date(s.asOf)&&r.revisit<=s.asOf});
+ }
+ a.open=a.rows.filter(r=>r.open).length;a.holds=a.rows.filter(r=>r.hold).length;a.excluded=a.rows.filter(r=>r.excludedOK).length;a.remediated=a.rows.filter(r=>r.closed&&r.disposition==="documented remediation").length;a.noAction=a.rows.filter(r=>r.closed&&r.disposition==="documented no action").length;a.accepted=a.rows.filter(r=>r.accepted).length;a.unassessed=a.rows.filter(r=>r.open&&r.observation==="not assessed").length;a.reported=a.rows.filter(r=>r.ok&&r.disposition==="reported remediation").length;a.priorityOpen=a.rows.filter(r=>r.open&&r.priority==="P1").length;a.overdue=a.rows.filter(r=>r.overdue).length;a.revisitDue=a.rows.filter(r=>r.revisitDue).length;
+ a.ready=!si.length&&!ri.length&&a.rows.length>0&&a.rows.every(r=>r.ok);a.allDisposed=a.ready&&a.open===0;a.allResolved=a.allDisposed&&a.accepted===0;return a;
+}
+
+return {demo,blank,valid,assess};
+})();
+
+const FORMAT="lilly-ex71-v1",sources={ex67,ex68,ex69,ex70};
+const scopeLabels={entity:"Business / legal entity",asOf:"Common evidence cutoff",representative:"Authorized client representative (role / alias)",scopeRef:"Separate continuity review authorization reference",scope:"Scope and limitations",sourcesRef:"Documentary reference to independently supplied source bundle",preparer:"Dashboard preparer (role / alias)",reviewer:"Independent consolidated reviewer",reviewDate:"Review date",notes:"Management handoff and residual matters"};
+const planLabels={asset:"Declared asset ID",authority:"Continuity-review authority",authorityRef:"Separate authority / hold / exclusion reference",owner:"Accountable continuity owner (role / alias)",dependency:"Business process dependency (no live identifiers)",status:"Documentary continuity plan status",planRef:"Continuity plan reference or limitation",reviewer:"Independent plan reviewer (role / alias)",reviewDate:"Plan review date",followup:"Open documentary matter / referral",due:"Follow-up due",nextReview:"Next periodic management review (documented plan)"};
+const planOpts={authority:["pending","documented","excluded"],status:["pending","documented","hold","excluded"]};
+const fields=o=>Object.fromEntries(Object.keys(o).map(k=>[k,""]));
+const newPlan=()=>({...fields(planLabels),authority:"pending",status:"hold"});
+const blank=()=>({format:FORMAT,scope:fields(scopeLabels),sources:{ex67:null,ex68:null,ex69:null,ex70:null},plans:[]});
+function demo(){
+ const d=blank();for(const k of Object.keys(sources))d.sources[k]=sources[k].demo();
+ d.scope={entity:"Harbor Fern Workshop LLC (fictional)",asOf:"2026-12-29",representative:"Fictional authorized business representative",scopeRef:"SYN-71-SCOPE · documentary continuity review only",scope:"Inventory, case, deliverable and defensive controls documentary review. Held matters remain unassessed and personal workspace DA-09 excluded. No access, testing, recovery, changes, credential handling or certification.",sourcesRef:"SYN-EX67–70 · independently declared fictional workpaper references",preparer:"Sample dashboard preparer",reviewer:"",reviewDate:"",notes:"Upstream consolidated reviews are intentionally incomplete. Retain open records, accepted residual risk and excluded assets separately; no operational readiness guarantee."};
+ const row=(asset,dependency,extra={})=>({...newPlan(),asset,dependency,authority:"documented",authorityRef:"SYN-71-AUTH-"+asset,owner:"Sample continuity owner",status:"pending",planRef:"SYN-71-PLAN-"+asset+" · documentation pending",followup:"Review continuity documentation with authorized owner.",due:"2027-01-08",...extra});
+ const done={status:"documented",reviewer:"Sample independent plan reviewer",reviewDate:"2026-12-29",followup:"",due:"",nextReview:"2027-03-31"};
+ const held={authority:"pending",status:"hold",followup:"Hold; refer unresolved authority and entitlement to authorized parties.",due:"2027-01-07"};
+ d.plans=[
+ row("DA-01","Public company information",{followup:"Review outstanding incident coordination record."}),
+ row("DA-02","Business communication and records",{followup:"Review outstanding continuity and administrative responsibility records.",due:"2026-12-28"}),
+ row("DA-03","Customer discovery",held),
+ row("DA-04","Accounting record continuity",{followup:"Independent documentary corroboration of reported continuity improvement remains outstanding.",due:"2027-01-12"}),
+ row("DA-05","Customer records and workflow",{...done,planRef:"SYN-71-PLAN-05 · plan reviewed, accepted exposure monitored separately"}),
+ row("DA-06","Customer communication",{...held,due:"2027-01-09"}),
+ row("DA-07","Business records service",{...done,planRef:"SYN-71-PLAN-07 · provider continuity documentation; no change to service"}),
+ row("DA-08","Internal management reporting",{...done,planRef:"SYN-71-PLAN-08 · fictional continuity responsibility acknowledgment"}),
+ row("DA-09","Outside business scope",{authority:"excluded",status:"excluded",authorityRef:"SYN-EX67-DA-09 · explicit exclusion",planRef:"SYN-71-EXCL-09 · no assessment",followup:"",due:""})
+ ];return d;
+}
+const present=x=>typeof x==="string"&&x.trim().length>0,norm=x=>x.trim().toUpperCase(),same=(a,b)=>present(a)&&present(b)&&norm(a)===norm(b);
+const ids=x=>x.split(/[,;\n]/).map(norm).filter(Boolean),idOK=x=>/^[A-Z0-9][A-Z0-9_-]{0,39}$/.test(norm(x));
+const date=x=>typeof x==="string"&&/^20\d{2}-\d{2}-\d{2}$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().slice(0,10)===x;
+const exact=(o,keys)=>o!==null&&typeof o==="object"&&!Array.isArray(o)&&Object.keys(o).length===keys.length&&keys.every(k=>Object.hasOwn(o,k)&&typeof o[k]==="string"&&o[k].length<=4000);
+function valid(d){return !!(d&&typeof d==="object"&&Object.keys(d).length===4&&d.format===FORMAT&&exact(d.scope,Object.keys(scopeLabels))&&d.sources&&typeof d.sources==="object"&&!Array.isArray(d.sources)&&Object.keys(d.sources).length===4&&Object.keys(sources).every(k=>Object.hasOwn(d.sources,k)&&(d.sources[k]===null||sources[k].valid(d.sources[k])))&&Array.isArray(d.plans)&&d.plans.length<=100&&d.plans.every(r=>exact(r,Object.keys(planLabels))&&Object.entries(planOpts).every(([k,v])=>v.includes(r[k]))))}
+const setOf=x=>new Set(ids(x)),optionalSet=x=>norm(x)==="NONE"?new Set():setOf(x),eqSet=(a,b)=>a.size===b.size&&[...a].every(x=>b.has(x));
+const mapRows=(rows,k="id")=>new Map(rows.map(r=>[norm(r[k]),r]));
+function assess(d){
+ const a={scopeIssues:[],sourceIssues:[],crossIssues:[],sourceSummaries:[],rows:[],expected:0,matched:0,loaded:0,reviewedSources:0,excluded:0,holds:0,documented:0,pending:0,openAssets:0,acceptedAssets:0,criticalOpen:0,overdue:0,reviewDue:0,ready:false,allClear:false};
+ if(!valid(d)){a.scopeIssues.push("Invalid dashboard schema");return a}
+ const s=d.scope,si=a.scopeIssues;
+ for(const [k,l] of Object.entries(scopeLabels))if(!present(s[k]))si.push(l+" missing");
+ if(!date(s.asOf))si.push("Invalid evidence cutoff");
+ if(!date(s.reviewDate)||!date(s.asOf)||s.reviewDate<s.asOf)si.push("Consolidated review date must be on or after cutoff");
+ if([s.preparer,s.representative,...d.plans.map(p=>p.owner)].some(v=>same(s.reviewer,v)))si.push("Consolidated reviewer must be independent");
+ const x={};
+ for(const k of Object.keys(sources)){const v=d.sources[k];if(!v){a.sourceIssues.push(k.toUpperCase()+" not loaded");a.sourceSummaries.push({name:k.toUpperCase(),loaded:false,ready:false,totals:"Not loaded"});continue}
+  const q=sources[k].assess(v);x[k]=q;a.loaded++;if(q.ready)a.reviewedSources++;
+  if(!same(v.scope.entity,s.entity))a.crossIssues.push(k.toUpperCase()+" entity differs from dashboard");
+  if(v.scope.asOf!==s.asOf||!date(v.scope.asOf))a.crossIssues.push(k.toUpperCase()+" cutoff differs from dashboard");
+  if(q.rosterIssues.length)a.sourceIssues.push(k.toUpperCase()+" roster exceptions: "+q.rosterIssues.join("; "));
+  if(!q.ready)a.sourceIssues.push(k.toUpperCase()+" independent review / source documentation incomplete");
+  if(date(s.reviewDate)&&date(v.scope.reviewDate)&&s.reviewDate<v.scope.reviewDate)a.sourceIssues.push(k.toUpperCase()+" source review postdates dashboard review");
+  const totals=k==="ex67"?q.matched+"/"+q.expected+" assets; "+q.followup+" follow-ups; "+q.excluded+" excluded":k==="ex68"?q.matched+"/"+q.expected+" cases; "+q.open+" open; "+q.holds+" holds":k==="ex69"?q.matchedCases+"/"+q.expectedCases+" cases; "+q.matchedItems+"/"+q.expectedItems+" deliverables; "+q.open+" open cases; "+q.pending+" outstanding deliverables":q.matched+"/"+q.expected+" reviews; "+q.open+" open; "+q.accepted+" accepted risk";
+  a.sourceSummaries.push({name:k.toUpperCase(),loaded:true,ready:q.ready,totals,issues:q.scopeIssues.concat(q.rosterIssues,...(q.rows||q.cases||[]).filter(r=>!r.ok).map(r=>[r.id+": "+r.issues.join("; ")]),...(q.items||[]).filter(r=>!r.ok).map(r=>[r.id+": "+r.issues.join("; ")]))});
+ }
+ const inventory=d.sources.ex67,trans=d.sources.ex68,hand=d.sources.ex69,ctrl=d.sources.ex70;
+ const aset=inventory?setOf(inventory.scope.roster):new Set(),inv=mapRows(x.ex67?.rows||[]),excl=new Set((x.ex67?.rows||[]).filter(r=>r.authority==="excluded").map(r=>norm(r.id)));
+ const cr=mapRows(x.ex68?.rows||[]),hr=mapRows(x.ex69?.cases||[]);
+ const holds=new Set((x.ex68?.rows||[]).filter(r=>r.hold&&!r.closed&&!r.assetExcluded).map(r=>norm(r.assetID)));
+ for(const r of x.ex69?.cases||[])if(r.hold&&!r.closedOK&&!excl.has(norm(r.asset)))holds.add(norm(r.asset));
+ for(const r of x.ex67?.rows||[])if(r.authority==="pending"||(!r.excluded&&["pending","disputed","not assessed"].includes(r.ownership)))holds.add(norm(r.id));
+ if(inventory&&trans){
+  if(!eqSet(aset,setOf(trans.scope.inventoryIDs)))a.crossIssues.push("EX-68 inventory roster differs from EX-67");
+  if(!eqSet(excl,optionalSet(trans.scope.excludedIDs)))a.crossIssues.push("EX-68 exclusion roster differs from EX-67");
+ }
+ if(trans&&hand){
+  if(!eqSet(setOf(trans.scope.caseIDs),setOf(hand.scope.caseRoster)))a.crossIssues.push("EX-69 case roster differs from EX-68");
+  if(!eqSet(optionalSet(trans.scope.excludedIDs),optionalSet(hand.scope.excluded)))a.crossIssues.push("EX-69 exclusion roster differs from EX-68");
+  const stage={"not initiated":"on hold","provider review recorded":"awaiting documentation","provider response recorded":"awaiting documentation","handoff documented":"handover recorded","closed without change":"no-change documented"};
+  for(const [id,r] of cr){const h=hr.get(id);if(!h||norm(h.asset)!==norm(r.assetID)||h.authority!==r.authority||h.entitlement!==r.entitlement||h.stage!==stage[r.stage])a.crossIssues.push("EX-68/69 case mapping or reported disposition differs: "+id)}
+ }
+ if(inventory&&ctrl){
+  if(!eqSet(aset,setOf(ctrl.scope.assets)))a.crossIssues.push("EX-70 asset roster differs from EX-67");
+  if(!eqSet(excl,optionalSet(ctrl.scope.excluded)))a.crossIssues.push("EX-70 exclusion roster differs from EX-67");
+ }
+ if(inventory&&trans&&hand&&ctrl&&!eqSet(holds,optionalSet(ctrl.scope.held)))a.crossIssues.push("EX-70 upstream hold roster differs from reconciled EX-67–69 records");
+ const counts=new Map();for(const p of d.plans){let id=norm(p.asset);counts.set(id,(counts.get(id)||0)+1);if(!aset.has(id)||!idOK(p.asset))a.crossIssues.push("Undeclared continuity asset: "+(id||"(blank)"))}
+ for(const id of aset)if(counts.get(id)!==1)a.crossIssues.push("Continuity asset "+id+" must have exactly one plan row");
+ a.expected=aset.size;a.matched=[...aset].filter(id=>counts.get(id)===1).length;
+ const boundaryOK=a.loaded===4&&!a.crossIssues.length&&Object.values(x).every(q=>!q.rosterIssues.length)&&present(s.scopeRef)&&present(s.sourcesRef);
+ for(const p of d.plans){const id=norm(p.asset),r=inv.get(id),isExcluded=excl.has(id),isHeld=holds.has(id)||!boundaryOK||p.authority!=="documented"||!present(p.authorityRef);
+  const issues=[],cases=(x.ex68?.rows||[]).filter(v=>norm(v.assetID)===id),hc=(x.ex69?.cases||[]).filter(v=>norm(v.asset)===id),items=(x.ex69?.items||[]).filter(v=>hc.some(c=>norm(c.id)===norm(v.caseID))),controls=(x.ex70?.rows||[]).filter(v=>norm(v.asset)===id);
+  const inventoryOpen=!!r&&r.followup,caseOpen=cases.filter(v=>!v.closed).length,handoverOpen=hc.filter(v=>!v.closedOK).length,deliverableOpen=items.filter(v=>!v.terminal).length,controlOpen=controls.filter(v=>v.open).length,accepted=controls.filter(v=>v.accepted).length;
+  const flags=[];if(inventoryOpen)flags.push("Inventory follow-up");if(caseOpen)flags.push(caseOpen+" transition case(s)");if(handoverOpen)flags.push(handoverOpen+" handover case(s)");if(deliverableOpen)flags.push(deliverableOpen+" deliverable(s)");if(controlOpen)flags.push(controlOpen+" open controls review(s)");if(accepted)flags.push(accepted+" accepted exposure(s)");
+  if(!r||!aset.has(id)||counts.get(id)!==1)issues.push("Independent inventory/plan roster mismatch");
+  for(const k of ["authorityRef","owner","dependency","planRef"])if(!present(p[k]))issues.push(planLabels[k]+" missing");
+  if(isExcluded){if(p.authority!=="excluded"||p.status!=="excluded"||[p.reviewer,p.reviewDate,p.followup,p.due,p.nextReview].some(present))issues.push("Excluded asset must remain excluded and unassessed")}
+  else {
+   if(p.status==="excluded"||p.authority==="excluded")issues.push("Exclusion not supported by inventory");
+   if(isHeld&&p.status!=="hold")issues.push("Authority, upstream or scope hold: no plan disposition");
+   if(!isHeld&&p.status==="hold")issues.push("Hold requires unresolved authority or scope");
+   if(p.status==="documented"){
+    if(!present(p.reviewer)||!date(p.reviewDate)||!date(s.asOf)||p.reviewDate>s.asOf||!date(p.nextReview)||p.nextReview<=p.reviewDate)issues.push("Independent plan review and later periodic review date required");
+    if([s.preparer,s.representative,p.owner].some(v=>same(p.reviewer,v)))issues.push("Plan reviewer must be independent");
+    if(present(p.followup)||present(p.due))issues.push("Documented plan retains open plan follow-up");
+    if(r?.continuity!=="documented"||cases.some(v=>v.continuity!=="documented"&&v.continuity!=="not applicable")||hc.some(v=>v.continuity!=="documented"&&v.continuity!=="not applicable"))issues.push("Upstream continuity disposition unresolved");
+   }else if(!present(p.followup)||!date(p.due)||[p.reviewer,p.reviewDate,p.nextReview].some(present))issues.push("Open plan needs follow-up and valid due date; no final review claim");
+  }
+  const ok=!issues.length,documented=ok&&p.status==="documented",excludedOK=ok&&isExcluded&&p.status==="excluded",hold=!excludedOK&&isHeld,needsFollowup=!excludedOK&&(!documented||flags.length>0);
+  a.rows.push({...p,label:r?.label||"Unknown asset",criticality:r?.criticality||"unknown",issues,ok,documented,excludedOK,hold,needsFollowup,flags,inventoryOpen,caseOpen,handoverOpen,deliverableOpen,controlOpen,accepted,overdue:!documented&&!excludedOK&&date(p.due)&&date(s.asOf)&&p.due<s.asOf,reviewDue:documented&&date(s.asOf)&&p.nextReview<=s.asOf});
+ }
+ a.excluded=a.rows.filter(r=>r.excludedOK).length;a.holds=a.rows.filter(r=>r.hold).length;a.documented=a.rows.filter(r=>r.documented).length;a.pending=a.rows.length-a.excluded-a.holds-a.documented;const affected=new Set(a.rows.filter(r=>r.needsFollowup&&aset.has(norm(r.asset))).map(r=>norm(r.asset)));for(const id of aset)if(counts.get(id)!==1&&!excl.has(id))affected.add(id);a.openAssets=affected.size;a.acceptedAssets=new Set((x.ex70?.rows||[]).filter(r=>r.accepted&&aset.has(norm(r.asset))).map(r=>norm(r.asset))).size;a.criticalOpen=[...affected].filter(id=>inv.get(id)?.criticality==="critical").length;a.overdue=a.rows.filter(r=>r.overdue).length;a.reviewDue=a.rows.filter(r=>r.reviewDue).length;
+ a.ready=!si.length&&!a.sourceIssues.length&&!a.crossIssues.length&&a.loaded===4&&a.rows.length>0&&a.rows.every(r=>r.ok);a.allClear=a.ready&&a.openAssets===0&&a.reviewDue===0;return a;
+}
+
+let state=DEMO?demo():blank(),filter="all",sourceTarget="";
+const $=id=>document.getElementById(id),esc=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])),tr=a=>"<tr>"+a.map(x=>"<td>"+esc(x)+"</td>").join("")+"</tr>";
+const fieldMap={scope:scopeLabels,plans:planLabels};
+function field(g,i,k,v){const a=' data-group="'+g+'" data-index="'+i+'" data-key="'+k+'"',ch=g==="plans"?planOpts[k]:null;const c=ch?'<select'+a+'>'+ch.map(o=>'<option value="'+esc(o)+'"'+(o===v?' selected':'')+'>'+esc(o)+'</option>').join("")+'</select>':["scope","notes","scopeRef","sourcesRef","authorityRef","dependency","planRef","followup"].includes(k)?'<textarea maxlength="4000"'+a+'>'+esc(v)+'</textarea>':'<input maxlength="4000"'+a+' value="'+esc(v)+'"'+(["asOf","reviewDate","due","nextReview"].includes(k)?' type="date"':"")+'>';
+return '<label>'+esc(fieldMap[g][k])+c+'</label>'}
+function editors(){$("scopeFields").innerHTML=Object.keys(scopeLabels).map(k=>field("scope",0,k,state.scope[k])).join("");$("planFields").innerHTML=state.plans.map((r,i)=>'<div class="entry"><div class="headrow"><h3>'+esc(r.asset||"New continuity row")+'</h3><button class="danger" data-delete="plans" data-index="'+i+'">Remove row</button></div><div class="fields">'+Object.keys(planLabels).map(k=>field("plans",i,k,r[k])).join("")+'</div></div>').join("")}
+function gate(id,ok,msg){let n=$(id);n.className="notice "+(ok?"good":"warn");n.textContent=msg}
+const review=r=>!r.ok?r.issues.join("; "):r.excludedOK?"Explicitly excluded · not reviewed":r.hold?"Hold · no plan disposition":r.documented?(r.needsFollowup?"Plan documented; upstream matters remain":"Plan documentation present"):"Plan documentation pending";
+function show(r){return filter==="all"||filter==="open"&&r.needsFollowup||filter==="critical"&&r.needsFollowup&&r.criticality==="critical"||filter==="hold"&&r.hold||filter==="documented"&&r.documented||filter==="accepted"&&r.accepted||filter==="excluded"&&r.excludedOK}
+function card(r){return '<article class="statuscard"><h3>'+esc(r.asset+" · "+r.label)+'</h3><dl>'+Object.entries(planLabels).map(([k,l])=>'<dt>'+esc(l)+'</dt><dd>'+esc(r[k]||"—")+'</dd>').join("")+'<dt>Upstream matters</dt><dd>'+esc(r.flags.join("; ")||"None recorded")+'</dd></dl><p class="result">'+esc(review(r))+'</p></article>'}
+function render(){const a=assess(state);$("mLoaded").textContent=a.loaded+" / 4";$("mReviewed").textContent=a.reviewedSources+" / 4";$("mMatched").textContent=a.matched+" / "+a.expected;$("mDocumented").textContent=a.documented;$("mOpen").textContent=a.openAssets;$("mCritical").textContent=a.criticalOpen;$("mHeld").textContent=a.holds+" / "+a.excluded;$("mAccepted").textContent=a.acceptedAssets;
+$("scopeIssues").textContent=a.scopeIssues.join(" · ")||"Scope and independent reviewer fields present.";
+$("sourceTable").innerHTML=a.sourceSummaries.map((r,i)=>'<tr><td>'+esc(r.name)+'</td><td>'+esc(r.totals)+'</td><td>'+esc(r.ready?"Reviewed documentary fields present":r.loaded?"Draft / incomplete":"Not loaded")+'</td><td class="no-print"><button data-source="'+esc(r.name.toLowerCase())+'">Import '+esc(r.name)+'</button> <button class="danger" data-clear="'+esc(r.name.toLowerCase())+'">Clear</button></td></tr>').join("");
+gate("crossGate",a.loaded===4&&!a.crossIssues.length,"Cross-workpaper reconciliation: "+(a.loaded===4&&!a.crossIssues.length?"entity, cutoff, rosters, mapped cases and hold/exclusion references reconcile":"HOLD — missing sources or reconciliation exceptions"));
+$("crossIssues").textContent=a.crossIssues.join(" · ");$("sourceIssues").textContent=a.sourceIssues.join(" · ");
+const slices=[["Documented plan",a.documented,"#86e6af"],["Hold",a.holds,"#ffaaa4"],["Pending / invalid",a.pending,"#ffcd79"],["Excluded",a.excluded,"#75869b"]],n=a.rows.length;$("chart").innerHTML=n?slices.filter(x=>x[1]>0).map(x=>'<span style="width:'+100*x[1]/n+'%;background:'+x[2]+'"></span>').join(""):"";$("legend").innerHTML=slices.map(x=>'<span><i style="background:'+x[2]+'"></i>'+esc(x[0])+': '+x[1]+'</span>').join("");
+const list=a.rows.filter(show);$("filterCount").textContent="Showing "+list.length+" of "+a.rows.length+" plan rows; totals include all rows.";$("planTable").innerHTML=list.map(r=>tr([r.asset+" · "+r.label+" · "+r.criticality,r.status+" · "+r.owner,r.flags.join("; ")||"None recorded",(r.due||r.nextReview||"—")+(r.overdue?" · Overdue":r.reviewDue?" · Periodic review due":""),review(r)])).join("");
+gate("reviewGate",a.ready,a.ready?"DOCUMENTATION COMPLETE for independent human management handoff; no operational action authorized.":"DRAFT — source review, reconciliation, scope or plan requirements remain unresolved.");
+gate("closureGate",a.allClear,a.allClear?"No outstanding documentary matters detected by the loaded workpapers; excluded assets remain unassessed. No resilience guarantee.":a.openAssets+" unique asset(s) with open plan/upstream matters or accepted exposure; separate from documentary review completeness.");
+$("overdue").textContent=a.overdue+" overdue open plan follow-up(s); "+a.reviewDue+" documented plan periodic review(s) due as of cutoff. Upstream record-specific due dates retained in source workpapers.";$("cards").innerHTML=a.rows.map(card).join("");$("printRecord").innerHTML="<h3>Scope and source review</h3>"+Object.entries(state.scope).map(([k,v])=>"<p><strong>"+esc(scopeLabels[k])+":</strong> "+esc(v)+"</p>").join("")+a.sourceSummaries.map(r=>"<p><strong>"+esc(r.name)+":</strong> "+esc((r.issues||[]).join("; ")||r.totals)+"</p>").join("");
+}
+function rerender(){editors();render()}function msg(t){$("message").textContent=t}
+document.addEventListener("input",e=>{const {group,index,key}=e.target.dataset;if(!Object.hasOwn(fieldMap,group)||!Object.hasOwn(fieldMap[group],key))return;const r=group==="scope"?state.scope:state.plans[Number(index)];if(r){r[key]=e.target.value;render()}});
+document.addEventListener("click",e=>{let t=e.target.closest("button");if(!t)return;let {source,clear}=t.dataset;if(Object.hasOwn(sources,source)){sourceTarget=source;$("sourceFile").click()}else if(Object.hasOwn(sources,clear)){state.sources[clear]=null;render();msg("Source cleared; reconciliation is now incomplete.")}else if(t.dataset.delete==="plans"){let i=Number(t.dataset.index);if(Number.isInteger(i)&&i>=0&&i<state.plans.length){state.plans.splice(i,1);rerender()}}});
+$("sourceFile").onchange=async()=>{try{let f=$("sourceFile").files[0];if(!f||f.size>4*1024*1024||!Object.hasOwn(sources,sourceTarget))throw Error("Missing or oversized source");let d=JSON.parse(await f.text());if(!sources[sourceTarget].valid(d))throw Error("Incorrect companion format or invalid fields");state.sources[sourceTarget]=d;render();msg("Source imported; assessment recomputed locally.")}catch(e){msg("Source import rejected: "+e.message)}finally{$("sourceFile").value="";sourceTarget=""}};
+$("filter").onchange=()=>{filter=$("filter").value;render()};$("addPlan").onclick=()=>{if(state.plans.length>=100){msg("100-row limit.");return}state.plans.push(newPlan());rerender();$("editor").open=true};
+$("export").onclick=()=>{const b=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});if(b.size>20*1024*1024){msg("Bundle exceeds 20 MiB import limit.");return}const u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download="EX-71-"+(DEMO?"fictional-demo":"private-workpaper")+".json";a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);msg("Export requested; protect the consolidated local copy.")};
+$("import").onclick=()=>$("bundleFile").click();$("bundleFile").onchange=async()=>{try{let f=$("bundleFile").files[0];if(!f||f.size>20*1024*1024)throw Error("Missing or oversized bundle");let d=JSON.parse(await f.text());if(!valid(d))throw Error("Incorrect bundle format or invalid fields");state=d;filter="all";$("filter").value="all";rerender();msg("Bundle imported; assessments recomputed.")}catch(e){msg("Bundle import rejected: "+e.message)}finally{$("bundleFile").value=""}};
+$("reset").onclick=()=>{if(confirm("Discard unsaved session changes and reset?")){state=DEMO?demo():blank();filter="all";$("filter").value="all";rerender();msg("Reset complete.")}};
+$("print").onclick=()=>{filter="all";$("filter").value="all";render();window.print()};$("mode").textContent=DEMO?"Fictional demonstration · no client data":"Private operational master · blank";$("privacy").textContent=DEMO?"Synthetic data only. Do not enter real client information in the public demonstration.":"Authorized local workstation only. References are self-reported and not authenticated.";rerender();
+</script></body></html>
