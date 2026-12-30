@@ -12,7 +12,7 @@ Run the separate regression tests with Node:
 node --test financial-due-diligence-acquisition-readiness-dashboard.test.mjs
 ```
 
-The blank operational masters are intentionally not published. EX-64 remains planned.
+The blank operational masters are intentionally not published. The three technical exhibits are complete.
 
 ## EX-63 — [Earnings, Working Capital & Financial Exposure Analysis](earnings-working-capital-financial-exposure-analysis-demo.html)
 
@@ -22,4 +22,14 @@ Run regression tests:
 
 ```
 node --test earnings-working-capital-financial-exposure-analysis.test.mjs
+```
+
+## EX-64 — [Financial Due Diligence Findings & Risk Report](financial-due-diligence-findings-risk-report-demo.html)
+
+The fictional Harbor Lantern Supply LLC companion report maps 11 source issues to six consolidated findings; five have documented independent review, four remain unresolved, and report handoff stays in draft until the missing review is completed. Source traceability and report handoff are distinct from resolution of financial issues or approval of an acquisition. Quantified, diagnostic, unquantified and recorded balances are not aggregated; evidence references are manually entered and not authenticated. Open issues and referrals remain visible. This is a synthetic management-use example, not a client engagement, audit, assurance opinion, valuation, legal or tax determination, or investment recommendation.
+
+Run regression tests:
+
+```
+node --test financial-due-diligence-findings-risk-report.test.mjs
 ```
